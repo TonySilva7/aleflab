@@ -11,9 +11,10 @@ Todo conteúdo em hebraico dos níveis 1 a 4, além da aula (spec 6.1 a 6.8), ve
 | Id | Fonte | Licença (conforme a página) | Atribuição | Serve para |
 |---|---|---|---|---|
 | S-001 | **Open Scriptures Hebrew Bible (OSHB)**, https://github.com/openscriptures/morphhb | Lemas e morfologia: **CC BY 4.0**. O texto do Códice de Leningrado (WLC) "permanece em domínio público". | Creditar "Open Scriptures Hebrew Bible Project" | Texto de versículos, lemas e morfologia (partículas, raízes, formas) |
-| S-002 | **STEPBible-Data**, https://github.com/STEPBible/STEPBible-Data | **CC BY 4.0** | Creditar "STEP Bible", com link para www.STEPBible.org | Texto etiquetado do Antigo Testamento (TAHOT) e léxico breve (TBESH, baseado no BDB resumido) |
+| S-002 | **STEPBible-Data**, https://github.com/STEPBible/STEPBible-Data | **CC BY 4.0** | Creditar "STEP Bible", com link para www.STEPBible.org | Texto etiquetado do Antigo Testamento (TAHOT). **Não usar o léxico breve (TBESH)**: o cabeçalho dele diz que as definições vêm do "Abridged BDB" da Online Bible e que é preciso pedir permissão a ela antes de usá-las em um projeto |
 | S-003 | **Open Scriptures HebrewLexicon**, https://github.com/openscriptures/HebrewLexicon | Arquivos: **CC BY 4.0**. O texto de Brown, Driver, Briggs e do dicionário de Strong "permanece em domínio público". | Creditar "Open Scriptures Hebrew Bible Project" | Léxico (BDB e Strong) para significados |
-| S-004 | **Gesenius' Hebrew Grammar** (ed. Kautzsch, trad. Cowley, 2ª ed. inglesa, 1910), https://en.wikisource.org/wiki/Gesenius%27_Hebrew_Grammar | Domínio público, segundo a página (a obra é de 1910; **confirmar o texto exato da página antes de citar literalmente**). A transcrição na Wikisource está **incompleta**. | Citar obra, edição e seção | Conferir regras gramaticais. É texto acadêmico: serve para **verificar a exatidão**, não para o tom (o texto do site é reescrito em linguagem simples) |
+| S-005 | **Unicode Character Database** (nomes dos caracteres hebraicos), https://www.unicode.org/license.txt | **Unicode License V3** (permissiva; exige manter o aviso de direitos "Copyright © 1991-2026 Unicode, Inc." junto da documentação) | Manter o aviso de direitos (este arquivo o referencia) | Nomes das letras e dos sinais, e os próprios caracteres (gerados dos pontos de código, nunca digitados) |
+| S-004 | **Gesenius' Hebrew Grammar** (ed. Kautzsch, trad. Cowley, 2ª ed. inglesa, 1910), https://en.wikisource.org/wiki/Gesenius%27_Hebrew_Grammar | Domínio público, segundo a página (a obra é de 1910; **confirmar o texto exato da página antes de citar literalmente**). As seções usadas até agora (§5, §6, §8, §12 a §14, §16, §26, §30, §35, §39, §40, §79, §80, §87, §89, §101, §102, §104, §111, §117, §119, §126, §128, §142) estão completas na Wikisource. | Citar obra, edição e seção | Conferir regras gramaticais. É texto acadêmico: serve para **verificar a exatidão**, não para o tom (o texto do site é reescrito em linguagem simples) |
 
 ## Ressalvas
 - **Significados em inglês → pt-BR:** léxicos como S-003 trazem glosas em inglês. A tradução para o português é nossa, portanto **rascunho**, e a glosa original é citada no item.
@@ -24,3 +25,18 @@ Todo conteúdo em hebraico dos níveis 1 a 4, além da aula (spec 6.1 a 6.8), ve
 ## Fontes ainda não verificadas (não usar até concluir)
 - **Wikibooks, "Biblical Hebrew":** a URL consultada retornou 404 (não foi possível ler a licença nem o conteúdo). Procurar o endereço correto antes de considerar.
 - Qualquer outra gramática, curso ou site: só entra depois do passo 1 acima.
+
+## Seções do Gesenius já lidas e onde foram usadas
+- **§5** (letras, nomes, sons, formas finais, valores): módulo Alfabeto.
+- **§6** (guturais, sibilantes, ש e שׂ): módulo Tipos de consoantes.
+- **§8, §10** (sinais das vogais, meias-vogais): módulo Vogais.
+- **§12, §13, §14, §16** (dagesh forte e leve, mapik, maqef): módulo Marcadores.
+- **§26** ("uma sílaba normalmente começa com uma consoante"): lição de Vogais.
+- Ainda não usadas, já baixadas para os próximos níveis: §30, §35, §39, §40, §79, §80, §87, §89, §101, §102, §104, §111, §117, §119, §126, §128, §142.
+
+## Como os dados foram obtidos
+Os arquivos das fontes são baixados para uma pasta temporária (nunca entram no repositório) e lidos por scripts; o resultado, com a fonte citada, é o que fica em `src/content/`. Quando a Wikisource limita as requisições (erro 429), espera-se e tenta-se de novo.
+
+## Aviso de direitos do Unicode
+Os dados do Unicode usados aqui (nomes de caracteres) estão sob a Unicode License V3, "Copyright © 1991-2026 Unicode, Inc.". Texto completo: https://www.unicode.org/license.txt.
+

@@ -30,6 +30,11 @@ O conteúdo inicial foi reconstituído a partir da transcrição de uma aula (se
 - [ ] **Trilha** (`src/content/curriculum/modules.ts`, `levels.ts`): títulos, objetivos e resumos dos 18 módulos, escritos em linguagem simples para a trilha (sem hebraico); conferir o sentido
 - [ ] **Módulo "Sílabas e guturais"**: depois de revisar a aula inteira, mudar `status` para `"revisado"` e tirar o aviso de rascunho
 
+- [ ] **Nível 1, Alfabeto** (`src/content/level1/alphabet.ts`): os sons em linguagem simples (ex.: tzadi, ayin, chet, qof, tet), escritos a partir da coluna de pronúncia do Gesenius §5 e §6
+- [ ] **Nível 1, Vogais** (`signs.ts`): o segol está na família "E e I", mas o Gesenius §8 o lista também na família do A; conferir a simplificação. Sons de "pá", "pé", "mês" etc.
+- [ ] **Nível 1, Marcadores** (`signs.ts`): descrições do dagesh forte, dagesh leve, mapik, maqef, pontos do shin e do sin; o rafe foi omitido
+- [ ] **Nível 1, Lições** (`level1Lessons.ts`) e **fluxogramas** (`syllableFlowcharts.ts`): textos para crianças escritos a partir do Gesenius §5, §6, §8, §10, §12 a §14, §16 e §26; conferir sentido e exatidão
+
 ## Lacunas conhecidas
 - Áudio de pronúncia: fora do escopo desta versão.
 - Versículos seguintes ao 1:15 (marcadores de objeto direto, lista de palavras com artigo): ainda sem texto.

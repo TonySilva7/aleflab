@@ -52,12 +52,12 @@ Siga a ordem. Cada fase começa com um plano e termina com os critérios de acei
 **Aceite:** a home mostra os 4 níveis; o conteúdo atual aparece no módulo "Sílabas e guturais"; quem já tem progresso salvo não perde nada.
 
 ## Fase 5: Nível 1, Alfabetização
-- [ ] Alfabeto: 22 letras, nomes, sons, ordem, formas finais; reconhecer e diferenciar letras parecidas
-- [ ] Tipos de consoantes: guturais, begadkefat e outras classificações
-- [ ] Vogais (niqqud, shevá, hatefs) e marcadores (dagesh, mapik, maqef, sof pasuk, pontos do shin e do sin)
-- [ ] Lições, baralhos e quiz de cada módulo, com `source` e `status` em cada item
-- [ ] 4 fluxogramas dirigidos por dados (divisão silábica; shevá mudo × vocal; guturais; patach furtivo), da seção 4.4
-- [ ] Exemplos sempre da Bíblia Hebraica, com referência
+- [x] Alfabeto: 22 letras, nomes, sons, ordem, formas finais (diferenciar letras parecidas ficou de fora: nenhuma fonte tratou do assunto)
+- [x] Tipos de consoantes: guturais, begadkefat e outras classificações
+- [x] Vogais (niqqud, shevá, hatefs) e marcadores (dagesh, mapik, maqef, sof pasuk, pontos do shin e do sin)
+- [x] Lições, baralhos e quiz de cada módulo, com `source` e `status` em cada item
+- [x] 4 fluxogramas dirigidos por dados (divisão silábica; shevá mudo × vocal; guturais; patach furtivo), da seção 4.4
+- [x] Exemplos sempre da Bíblia Hebraica, com referência
 
 **Aceite:** fluxogramas navegáveis por teclado e legíveis no celular; todo item novo marcado como rascunho e listado em `content-todo.md`.
 

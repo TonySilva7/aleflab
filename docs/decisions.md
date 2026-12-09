@@ -168,3 +168,20 @@ A página temporária `/dev/hebrew` ganhou o alfabeto (27 letras: as 22 e as 5 f
 ### D-039 · O site se explica sozinho
 Textos como "Vocabulário da aula" e "Quiz da aula" supunham uma aula que a pessoa que usa o site nunca assistiu. **Decisão:** nenhum texto do site pode supor conhecimento prévio nem citar aula, vídeo, curso ou material externo. Renomeados: "Primeiras palavras" (antes "Vocabulário da aula") e "Quiz de sílabas e guturais" (antes "Quiz da aula"). **Os ids não mudaram**, então o progresso salvo continua valendo. A regra entrou na spec (§0, item 6), no `AGENTS.md` e em `.claude/rules/hebrew-content.md`.
 
+## Decisões da Fase 5
+
+### D-040 · Como o conteúdo do Nível 1 é produzido
+Os dados (`src/content/level1/`) são **módulos TypeScript** em que o hebraico sai de **pontos de código Unicode** (`String.fromCodePoint`), nunca digitado; os nomes seguem os nomes oficiais do Unicode (S-005) na grafia simples do projeto; os sons e as explicações são descrições em linguagem simples das seções citadas do Gesenius (S-004). Baralhos (`level1Decks.ts`) e quizzes (`level1Quizzes.ts`) são **calculados desses dados**, então não podem divergir deles. Os quizzes usam `buildChoiceQuiz`: as alternativas erradas são respostas reais do mesmo conjunto (nada inventado), a posição da certa gira de pergunta em pergunta e o quiz é sempre o mesmo. Todo item é rascunho (D-031) e está em `content-todo.md`.
+
+### D-041 · Fontes: o que entrou e o que ficou de fora
+Entrou **S-005 (Unicode, licença V3)**. **Não usamos o léxico breve do STEPBible (TBESH):** o cabeçalho diz que as definições vêm do "Abridged BDB" da Online Bible e que é preciso pedir permissão a ela, apesar da etiqueta CC BY; os significados virão do léxico do Open Scriptures (S-003, Strong e BDB em domínio público). O **rafe** ficou de fora (não achei uma definição citável nas seções lidas) e o **sof pasuk** é descrito só pelo que se observa nos dados (aparece no fim de cada versículo). Não incluí "diferenciar letras parecidas": nenhuma fonte tratou disso.
+
+### D-042 · Lições e fluxogramas sem dependências novas
+Lição = lista de blocos tipados (parágrafo, subtítulo, lista, destaque "dica/atenção/exceção", exemplo, tabela) renderizada em Server Components; `references` diz de onde vêm os fatos. **Fluxograma = passos numerados com links** ("Sim: vá para o passo 4"), em vez de React Flow: não exige instalar pacote, funciona com teclado e leitor de tela em qualquer tela, e dá para verificar por teste (`findFlowchartProblems`: setas quebradas, becos sem saída, passos inalcançáveis, pergunta sem as duas respostas). Os 4 fluxogramas da spec 4.4 estão no módulo "Sílabas e guturais".
+
+### D-043 · Hebraico legível para crianças nas tabelas
+Na primeira versão, os sinais de vogal ficaram minúsculos nas tabelas (o `MixedText` reduz o hebraico dentro de texto). Correção: o círculo pontilhado (U+25CC) passou a fazer parte do trecho hebraico, para o sinal ficar junto dele, e **célula de tabela que é só hebraico é exibida grande** (`isHebrewOnly`). Verificado em Chrome real (390 px).
+
+### D-044 · Exatidão revisada contra as fontes
+Antes de fechar a fase, cada afirmação das lições foi conferida contra o trecho do Gesenius lido. Duas correções: dizer que "todas as letras são consoantes" ganhou o complemento do Gesenius ("algumas, como vav e yod, às vezes ajudam a mostrar uma vogal"); o fluxograma do shevá declara que é uma regra simplificada, que não cobre todos os casos. A família "E e I" do segol simplifica o Gesenius, que o lista nas duas famílias (§8); isso fica registrado em `content-todo.md`.
+
