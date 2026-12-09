@@ -2,7 +2,7 @@
 
 Site didático para estudar e praticar hebraico bíblico: flash cards com repetição espaçada, quizzes, leitura de versículos com camadas, fluxogramas e lições. Interface em pt-BR.
 
-**Status:** Fases 1 (Fundação) e 2 (Flash cards) concluídas; as próximas fases seguem o `docs/ROADMAP.md`. O README final será escrito na Fase 7.
+**Status:** Fases 1 (Fundação), 2 (Flash cards) e 3 (Quiz) concluídas; as próximas fases seguem o `docs/ROADMAP.md`. O README final será escrito na Fase 7.
 
 ## Onde está cada coisa
 
@@ -34,6 +34,7 @@ Node 26.15.0 (LTS) · Next.js 16.5.1 · React 19.3.1 · TypeScript 6.0.3 · Tail
 
 ## O que já funciona
 - **Flash cards** (`/flashcards`): dois baralhos ("Vocabulário da aula" e "Conceitos"), repetição espaçada Leitner de 5 caixas, fila do dia e "estudar tudo". O progresso fica no navegador (`localStorage`, chave `aleflab:progress`). Teclado: clique, Espaço ou Enter viram o cartão; as teclas 1 a 4 avaliam (Errei, Difícil, Acertei, Fácil).
+- **Quiz** (`/quiz`): 22 questões (múltipla escolha, verdadeiro/falso, "divida a palavra" e "contar vogais") com feedback imediato e nota. As perguntas que você errar viram cartões do baralho **Meus erros** (`/flashcards/meus-erros`), guardados no navegador (`aleflab:mistakes`).
 
 ## Estrutura MVVM
 ```

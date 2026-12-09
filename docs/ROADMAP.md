@@ -30,10 +30,10 @@ Siga a ordem. Cada fase começa com um plano e termina com os critérios de acei
 **Aceite:** estudar um baralho, recarregar a página e ver o progresso e a fila do dia preservados.
 
 ## Fase 3: Quiz
-- [ ] Tipos: múltipla escolha, verdadeiro/falso, contar vogais, "divida a palavra"
-- [ ] Feedback imediato com explicação; nota final
-- [ ] "Meus erros" vira baralho de flash cards
-- [ ] Banco de questões da spec (seção 6.6)
+- [x] Tipos: múltipla escolha, verdadeiro/falso, contar vogais, "divida a palavra"
+- [x] Feedback imediato com explicação; nota final
+- [x] "Meus erros" vira baralho de flash cards
+- [x] Banco de questões da spec (seção 6.6)
 
 **Aceite:** concluir um quiz, ver o gabarito explicado e encontrar os erros no baralho "Meus erros".
 

@@ -21,6 +21,9 @@ O conteúdo inicial foi reconstituído a partir da transcrição de uma aula (se
 - [ ] **Baralho "Conceitos"** (`src/content/decks/conceptsDeck.ts`): as 11 respostas foram reescritas em pt-BR a partir das seções 6.1 a 6.3; conferir sentido e terminologia
 - [ ] **Baralho "Vocabulário da aula"** (`src/content/decks/vocabularyDeck.ts`): leitura e significado de cada palavra (extraídos da spec 6.5)
 
+- [ ] **Quiz** (`src/content/quiz/lessonQuiz.ts`): divisão em letras das 5 palavras de "divida a palavra" (derivada da transliteração e dos tipos da spec 6.6), em especial **מַלְכָּה** (a última sílaba conta como aberta pelo he final mudo)
+- [ ] **Quiz:** alternativas erradas das 6 questões de múltipla escolha e os 6 enunciados de verdadeiro/falso (escritos a partir dos fatos de 6.1 a 6.3) e as explicações de cada questão
+
 ## Lacunas conhecidas
 - Áudio de pronúncia: fora do escopo desta versão.
 - Versículos seguintes ao 1:15 (marcadores de objeto direto, lista de palavras com artigo): ainda sem texto.
