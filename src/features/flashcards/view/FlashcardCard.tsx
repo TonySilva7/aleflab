@@ -1,6 +1,7 @@
 import { Hebrew } from "@/shared/components/Hebrew";
 import { MixedText } from "@/shared/components/MixedText";
 import type { Card } from "../model/Card";
+import { hasHebrewFront } from "../model/hasHebrewFront";
 
 interface FlashcardCardProps {
   card: Card;
@@ -13,7 +14,7 @@ function focusWithoutScrolling(element: HTMLButtonElement | null) {
 }
 
 function Front({ card }: { card: Card }) {
-  if (card.kind === "vocab") {
+  if (hasHebrewFront(card)) {
     return <Hebrew className="text-center text-6xl">{card.front}</Hebrew>;
   }
   return (
