@@ -8,6 +8,12 @@ it("lists every quiz with the title of its module, in the order of the trail", (
     ["vowels", "Vogais"],
     ["markers", "Marcadores"],
     ["lesson", "Sílabas e guturais"],
+    ["vocabulary-words", "Vocabulário"],
+    ["article", "Artigo"],
+    ["object-marker", "Marcador de objeto direto"],
+    ["prepositions", "Preposições"],
+    ["conjunctions", "Conjunções"],
+    ["gender-number", "Gênero e número"],
   ]);
 });
 

@@ -59,22 +59,42 @@ describe("DECKS", () => {
   });
 });
 
-describe("decks built from the Level 1 data", () => {
-  const level1 = DECKS.filter((deck) => !SPEC_DECK_IDS.includes(deck.id));
+const LEVEL1_IDS = ["alphabet", "alphabet-finals", "consonant-families", "vowel-signs", "markers"];
+const LEVEL2_IDS = ["vocab-pessoas", "vocab-natureza", "vocab-corpo", "vocab-lugares", "vocab-ideias", "vocab-acoes", "article", "object-marker", "prepositions", "conjunctions", "gender-number"];
+const builtDecks = DECKS.filter((deck) => !SPEC_DECK_IDS.includes(deck.id));
 
-  it("exist", () => {
-    expect(level1.map((deck) => deck.id)).toEqual(["alphabet", "alphabet-finals", "consonant-families", "vowel-signs", "markers"]);
+describe("decks built from the Level 1 and Level 2 data", () => {
+  it("exist, in the order of the trail", () => {
+    expect(builtDecks.map((deck) => deck.id)).toEqual([...LEVEL1_IDS, ...LEVEL2_IDS]);
   });
 
-  it("show only Hebrew letters, signs and the dotted circle on the front", () => {
-    const fronts = level1.flatMap((deck) => deck.cards.map((card) => card.front));
+  it("show only Hebrew letters, signs, spaces and the dotted circle on the front", () => {
+    const fronts = builtDecks.flatMap((deck) => deck.cards.map((card) => card.front));
 
-    expect(fronts.every((front) => /^[֐-׿◌]+$/.test(front))).toBe(true);
+    expect(fronts.every((front) => /^[\u0590-\u05FF\u25CC ]+$/.test(front))).toBe(true);
   });
 
   it("has the 22 letters, 5 final forms and 7 markers", () => {
     const sizeOf = (id: string) => DECKS.find((deck) => deck.id === id)?.cards.length;
 
     expect([sizeOf("alphabet"), sizeOf("alphabet-finals"), sizeOf("markers")]).toEqual([22, 5, 7]);
+  });
+
+  it("has the 100 vocabulary words, spread over six decks", () => {
+    const vocabulary = DECKS.filter((deck) => deck.id.startsWith("vocab-"));
+
+    expect(vocabulary).toHaveLength(6);
+    expect(vocabulary.reduce((total, deck) => total + deck.cards.length, 0)).toBe(100);
+  });
+
+  // The object marker deck is small because the passages have few occurrences; it grows with them.
+  it("gives the particle decks enough cards to study", () => {
+    const sizeOf = (id: string) => DECKS.find((deck) => deck.id === id)?.cards.length ?? 0;
+
+    expect(["article", "object-marker", "prepositions", "conjunctions", "gender-number"].every((id) => sizeOf(id) >= 4)).toBe(true);
+  });
+
+  it("explains every card in Portuguese, never leaving the back empty", () => {
+    expect(builtDecks.every((deck) => deck.cards.every((card) => card.back.trim().length > 3))).toBe(true);
   });
 });
