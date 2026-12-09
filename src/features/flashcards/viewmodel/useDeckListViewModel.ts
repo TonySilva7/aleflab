@@ -2,21 +2,28 @@ import { useState } from "react";
 import { useProgressRepository } from "@/features/progress/viewmodel/ProgressRepositoryContext";
 import { useClock } from "@/shared/hooks/ClockContext";
 import type { Deck } from "../model/Card";
+import { buildMistakesDeck } from "../model/mistakesDeck";
 import { summarizeDeck, type DeckSummary } from "../model/summarizeDeck";
+import { useMistakesRepository } from "./MistakesRepositoryContext";
 
 export interface DeckListItem {
   readonly deck: Deck;
   readonly summary: DeckSummary;
 }
 
-/** Decks with their study counters. Reads saved progress on mount, so mount it in the browser only. */
+/**
+ * Fixed decks plus "Meus erros", each with its study counters. Reads saved data on
+ * mount, so mount it in the browser only.
+ */
 export function useDeckListViewModel(decks: readonly Deck[]): readonly DeckListItem[] {
-  const repository = useProgressRepository();
+  const progressRepository = useProgressRepository();
+  const mistakesRepository = useMistakesRepository();
   const clock = useClock();
   const [items] = useState(() => {
-    const snapshot = repository.load();
+    const snapshot = progressRepository.load();
     const now = clock.now();
-    return decks.map((deck) => ({ deck, summary: summarizeDeck(deck, snapshot, now) }));
+    const allDecks = [...decks, buildMistakesDeck(mistakesRepository.load())];
+    return allDecks.map((deck) => ({ deck, summary: summarizeDeck(deck, snapshot, now) }));
   });
   return items;
 }
