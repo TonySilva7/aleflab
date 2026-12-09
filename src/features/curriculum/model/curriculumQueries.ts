@@ -16,9 +16,14 @@ export function findModuleOfQuiz(curriculum: Curriculum, quizId: string): Module
   return curriculum.modules.find((module) => module.quizIds.includes(quizId));
 }
 
-/** A module without decks and quizzes is only announced ("em breve"). */
+/** A module with nothing to study yet is only announced ("em breve"). */
 export function isModuleAvailable(module: Module): boolean {
-  return module.deckIds.length + module.quizIds.length > 0;
+  const contentCount =
+    module.deckIds.length +
+    module.quizIds.length +
+    module.lessonIds.length +
+    module.flowchartIds.length;
+  return contentCount > 0;
 }
 
 /** Whether the learner should be warned that the content was not reviewed yet. */

@@ -9,11 +9,15 @@ const quizzes = [{ id: "quiz-a", title: "Quiz A", description: "Sobre o quiz" }]
 function renderDetail(
   module = aModule({ deckIds: ["deck-a"], quizIds: ["quiz-a"] }),
   sources = [aSource()],
+  extras: Partial<Parameters<typeof ModuleDetail>[0]> = {},
 ) {
   return render(
     <ModuleDetail
       module={module}
       levelTitle="Alfabetização"
+      lessons={[]}
+      flowcharts={[]}
+      {...extras}
       decks={decks}
       quizzes={quizzes}
       sources={sources}
@@ -75,5 +79,31 @@ describe("ModuleDetail", () => {
     renderDetail(undefined, []);
 
     expect(screen.queryByRole("heading", { name: "Fontes" })).not.toBeInTheDocument();
+  });
+
+  it("shows the lessons and the flowcharts of the module", () => {
+    const lessons = [
+      {
+        id: "l1",
+        title: "Uma lição",
+        references: ["Fonte"],
+        blocks: [{ type: "paragraph" as const, text: "Texto." }],
+      },
+    ];
+    const flowcharts = [
+      {
+        id: "f1",
+        title: "Um fluxograma",
+        description: "Descrição",
+        startId: "s",
+        nodes: [{ id: "s", kind: "end" as const, text: "Fim" }],
+      },
+    ];
+
+    renderDetail(aModule({ lessonIds: ["l1"], flowchartIds: ["f1"] }), [], { lessons, flowcharts });
+
+    expect(screen.getByRole("heading", { name: "Uma lição" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Fluxogramas" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Um fluxograma" })).toBeInTheDocument();
   });
 });

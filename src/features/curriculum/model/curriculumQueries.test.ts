@@ -46,12 +46,14 @@ describe("curriculum queries", () => {
   });
 
   describe("isModuleAvailable", () => {
-    it("is available with a deck or with a quiz", () => {
+    it("is available with a deck, a quiz, a lesson or a flowchart", () => {
       expect(isModuleAvailable(aModule({ deckIds: ["d"] }))).toBe(true);
       expect(isModuleAvailable(aModule({ quizIds: ["q"] }))).toBe(true);
+      expect(isModuleAvailable(aModule({ lessonIds: ["l"] }))).toBe(true);
+      expect(isModuleAvailable(aModule({ flowchartIds: ["f"] }))).toBe(true);
     });
 
-    it("is only announced when it has neither", () => {
+    it("is only announced when it has nothing", () => {
       expect(isModuleAvailable(aModule())).toBe(false);
     });
   });

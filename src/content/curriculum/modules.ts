@@ -3,7 +3,7 @@ import type { Module } from "@/features/curriculum/model/Curriculum";
 // TODO(conteúdo): the summaries below are plain-language descriptions written for the trail and
 // need human review (docs/content-todo.md). They contain no Hebrew. Modules without decks or
 // quizzes are only announced ("em breve") until their content is written from docs/sources.md.
-const COMING_SOON = { status: "rascunho", sourceIds: [], deckIds: [], quizIds: [] } as const;
+const COMING_SOON = { status: "rascunho", sourceIds: [], deckIds: [], quizIds: [], lessonIds: [], flowchartIds: [] } as const;
 
 export const MODULES: readonly Module[] = [
   {
@@ -43,6 +43,8 @@ export const MODULES: readonly Module[] = [
     sourceIds: [],
     deckIds: ["vocabulary", "concepts"],
     quizIds: ["lesson"],
+    lessonIds: [],
+    flowchartIds: [],
   },
   {
     id: "vocabulario",

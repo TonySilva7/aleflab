@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CURRICULUM } from "@/content/curriculum";
 import { findDeck } from "@/content/decks";
+import { findFlowchart } from "@/content/flowcharts";
+import { findLesson } from "@/content/lessons";
 import { findQuiz } from "@/content/quiz";
 import { findModule, sourcesOf } from "@/features/curriculum/model/curriculumQueries";
 import { ModuleDetail } from "@/features/curriculum/view/ModuleDetail";
@@ -31,6 +33,10 @@ export default async function ModulePage({ params }: PageProps<"/modulos/[module
     <ModuleDetail
       module={courseModule}
       levelTitle={level ? `Nível ${level.order} · ${level.title}` : ""}
+      lessons={courseModule.lessonIds.flatMap((lessonId) => findLesson(lessonId) ?? [])}
+      flowcharts={courseModule.flowchartIds.flatMap(
+        (flowchartId) => findFlowchart(flowchartId) ?? [],
+      )}
       decks={decks}
       quizzes={quizzes}
       sources={sourcesOf(CURRICULUM, courseModule)}

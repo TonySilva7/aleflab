@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { isModuleAvailable } from "@/features/curriculum/model/curriculumQueries";
 import { DECKS } from "../decks";
+import { FLOWCHARTS } from "../flowcharts";
+import { LESSONS } from "../lessons";
 import { QUIZZES } from "../quiz";
 import { CURRICULUM } from ".";
 
@@ -48,11 +50,13 @@ describe("CURRICULUM", () => {
     expect(modules.every((module) => module.quizIds.every((id) => quizIds.has(id)))).toBe(true);
   });
 
-  it("gives every deck and every quiz to exactly one module", () => {
-    const owned = (key: "deckIds" | "quizIds") => modules.flatMap((module) => module[key]).sort();
+  it("gives every deck, quiz, lesson and flowchart to exactly one module", () => {
+    const owned = (key: "deckIds" | "quizIds" | "lessonIds" | "flowchartIds") => modules.flatMap((module) => module[key]).sort();
 
     expect(owned("deckIds")).toEqual(ids(DECKS).sort());
     expect(owned("quizIds")).toEqual(ids(QUIZZES).sort());
+    expect(owned("lessonIds")).toEqual(ids(LESSONS).sort());
+    expect(owned("flowchartIds")).toEqual(ids(FLOWCHARTS).sort());
   });
 
   it("keeps question ids unique across quizzes, because mistake cards depend on them", () => {

@@ -28,6 +28,8 @@ export interface Module {
   readonly sourceIds: readonly string[];
   readonly deckIds: readonly string[];
   readonly quizIds: readonly string[];
+  readonly lessonIds: readonly string[];
+  readonly flowchartIds: readonly string[];
 }
 
 /** Levels and modules are listed in the order the trail suggests. */

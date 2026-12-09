@@ -1,4 +1,8 @@
 import Link from "next/link";
+import { FlowchartView } from "@/features/flowcharts/view/FlowchartView";
+import type { Flowchart } from "@/features/flowcharts/model/Flowchart";
+import type { Lesson } from "@/features/lessons/model/Lesson";
+import { LessonView } from "@/features/lessons/view/LessonView";
 import { DraftNotice } from "@/shared/components/DraftNotice";
 import { buttonVariants } from "@/shared/ui/button";
 import type { Module, Source } from "../model/Curriculum";
@@ -13,6 +17,8 @@ export interface ContentLink {
 interface ModuleDetailProps {
   module: Module;
   levelTitle: string;
+  lessons: readonly Lesson[];
+  flowcharts: readonly Flowchart[];
   decks: readonly ContentLink[];
   quizzes: readonly ContentLink[];
   sources: readonly Source[];
@@ -48,7 +54,15 @@ function LinkList({
   );
 }
 
-export function ModuleDetail({ module, levelTitle, decks, quizzes, sources }: ModuleDetailProps) {
+export function ModuleDetail({
+  module,
+  levelTitle,
+  lessons,
+  flowcharts,
+  decks,
+  quizzes,
+  sources,
+}: ModuleDetailProps) {
   return (
     <article className="space-y-6">
       <Link href="/" className={buttonVariants({ variant: "outline", size: "sm" })}>
@@ -62,6 +76,17 @@ export function ModuleDetail({ module, levelTitle, decks, quizzes, sources }: Mo
       {isModuleAvailable(module) ? (
         <>
           {isDraft(module) && <DraftNotice />}
+          {lessons.map((lesson) => (
+            <LessonView key={lesson.id} lesson={lesson} />
+          ))}
+          {flowcharts.length > 0 && (
+            <section className="space-y-6">
+              <h2 className="text-2xl font-semibold">Fluxogramas</h2>
+              {flowcharts.map((flowchart) => (
+                <FlowchartView key={flowchart.id} flowchart={flowchart} />
+              ))}
+            </section>
+          )}
           <LinkList title="Baralhos" hrefBase="/flashcards" items={decks} />
           <LinkList title="Quizzes" hrefBase="/quiz" items={quizzes} />
         </>
