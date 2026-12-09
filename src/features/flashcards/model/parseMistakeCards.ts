@@ -1,7 +1,5 @@
-import type { Card, CardKind } from "./Card";
+import { CARD_KINDS, type Card, type CardKind } from "./Card";
 import { MISTAKES_DECK_ID } from "./mistakesDeck";
-
-const CARD_KINDS: readonly CardKind[] = ["vocab", "concept"];
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);

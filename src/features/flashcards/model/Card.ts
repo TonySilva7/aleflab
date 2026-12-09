@@ -1,4 +1,10 @@
+/**
+ * "vocab": the front is a Hebrew word. "concept": the front is a question in Portuguese.
+ * These values are saved in the browser (cards of "Meus erros"): never rename them, only add new ones.
+ */
 export type CardKind = "vocab" | "concept";
+
+export const CARD_KINDS: readonly CardKind[] = ["vocab", "concept"];
 
 export interface Card {
   readonly id: string;
