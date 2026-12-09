@@ -1,10 +1,8 @@
 import type { Module } from "@/features/curriculum/model/Curriculum";
 
 // TODO(conteúdo): the summaries below are plain-language descriptions written for the trail and
-// need human review (docs/content-todo.md). They contain no Hebrew. Modules without decks or
-// quizzes are only announced ("em breve") until their content is written from docs/sources.md.
-const COMING_SOON = { status: "rascunho", sourceIds: [], deckIds: [], quizIds: [], lessonIds: [], flowchartIds: [] } as const;
-
+// need human review (docs/content-todo.md). They contain no Hebrew. A module without decks,
+// quizzes, lessons, flowcharts or passages would be announced as "em breve".
 export const MODULES: readonly Module[] = [
   {
     id: "alfabeto",
@@ -17,6 +15,7 @@ export const MODULES: readonly Module[] = [
     quizIds: ["alphabet"],
     lessonIds: ["alphabet"],
     flowchartIds: [],
+    passageIds: [],
   },
   {
     id: "tipos-de-consoantes",
@@ -29,6 +28,7 @@ export const MODULES: readonly Module[] = [
     quizIds: ["consonants"],
     lessonIds: ["consonants"],
     flowchartIds: [],
+    passageIds: [],
   },
   {
     id: "vogais",
@@ -41,6 +41,7 @@ export const MODULES: readonly Module[] = [
     quizIds: ["vowels"],
     lessonIds: ["vowels"],
     flowchartIds: [],
+    passageIds: [],
   },
   {
     id: "marcadores",
@@ -53,6 +54,7 @@ export const MODULES: readonly Module[] = [
     quizIds: ["markers"],
     lessonIds: ["markers"],
     flowchartIds: [],
+    passageIds: [],
   },
   {
     id: "silabas-e-guturais",
@@ -65,6 +67,7 @@ export const MODULES: readonly Module[] = [
     quizIds: ["lesson"],
     lessonIds: [],
     flowchartIds: ["syllable-division", "sheva-silent-or-vocal", "guttural-rules", "furtive-patach"],
+    passageIds: [],
   },
   {
     id: "vocabulario",
@@ -77,6 +80,7 @@ export const MODULES: readonly Module[] = [
     quizIds: ["vocabulary-words"],
     lessonIds: ["vocabulary-words"],
     flowchartIds: [],
+    passageIds: [],
   },
   {
     id: "artigo",
@@ -89,6 +93,7 @@ export const MODULES: readonly Module[] = [
     quizIds: ["article"],
     lessonIds: ["article"],
     flowchartIds: [],
+    passageIds: [],
   },
   {
     id: "objeto-direto",
@@ -101,6 +106,7 @@ export const MODULES: readonly Module[] = [
     quizIds: ["object-marker"],
     lessonIds: ["object-marker"],
     flowchartIds: [],
+    passageIds: [],
   },
   {
     id: "preposicoes",
@@ -113,6 +119,7 @@ export const MODULES: readonly Module[] = [
     quizIds: ["prepositions"],
     lessonIds: ["prepositions"],
     flowchartIds: [],
+    passageIds: [],
   },
   {
     id: "conjuncoes",
@@ -125,6 +132,7 @@ export const MODULES: readonly Module[] = [
     quizIds: ["conjunctions"],
     lessonIds: ["conjunctions"],
     flowchartIds: [],
+    passageIds: [],
   },
   {
     id: "genero-e-numero",
@@ -137,6 +145,7 @@ export const MODULES: readonly Module[] = [
     quizIds: ["gender-number"],
     lessonIds: ["gender-number"],
     flowchartIds: [],
+    passageIds: [],
   },
   {
     id: "substantivos",
@@ -149,6 +158,7 @@ export const MODULES: readonly Module[] = [
     quizIds: ["noun-states"],
     lessonIds: ["nouns"],
     flowchartIds: [],
+    passageIds: [],
   },
   {
     id: "verbos",
@@ -161,6 +171,7 @@ export const MODULES: readonly Module[] = [
     quizIds: ["verb-forms"],
     lessonIds: ["verbs"],
     flowchartIds: [],
+    passageIds: [],
   },
   {
     id: "raizes",
@@ -173,6 +184,7 @@ export const MODULES: readonly Module[] = [
     quizIds: ["roots"],
     lessonIds: ["roots"],
     flowchartIds: [],
+    passageIds: [],
   },
   {
     id: "sintaxe",
@@ -185,26 +197,45 @@ export const MODULES: readonly Module[] = [
     quizIds: ["syntax"],
     lessonIds: ["syntax"],
     flowchartIds: [],
+    passageIds: [],
   },
   {
     id: "leitura-com-camadas",
     levelId: "nivel-4",
     title: "Leitura com camadas",
     summary: "Leia um versículo e vá ligando e desligando ajudas: vogais, transliteração e tradução.",
-    ...COMING_SOON,
+    status: "rascunho",
+    sourceIds: ["S-001", "S-003"],
+    deckIds: [],
+    quizIds: [],
+    lessonIds: ["reading"],
+    flowchartIds: [],
+    passageIds: ["genesis-1-14-15"],
   },
   {
     id: "analise-palavra-a-palavra",
     levelId: "nivel-4",
     title: "Análise palavra por palavra",
     summary: "Olhe cada palavra do texto original: a raiz, a forma e o papel dela na frase.",
-    ...COMING_SOON,
+    status: "rascunho",
+    sourceIds: ["S-001", "S-003"],
+    deckIds: ["passage-words"],
+    quizIds: ["word-roles"],
+    lessonIds: ["analysis"],
+    flowchartIds: [],
+    passageIds: [],
   },
   {
     id: "mais-passagens",
     levelId: "nivel-4",
     title: "Mais passagens",
     summary: "Outros trechos da Bíblia Hebraica para ler e analisar.",
-    ...COMING_SOON,
+    status: "rascunho",
+    sourceIds: ["S-001", "S-003"],
+    deckIds: [],
+    quizIds: [],
+    lessonIds: [],
+    flowchartIds: [],
+    passageIds: ["genesis-1-1-5", "genesis-1-26-27"],
   },
 ];

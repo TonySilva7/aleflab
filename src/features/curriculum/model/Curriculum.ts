@@ -30,6 +30,8 @@ export interface Module {
   readonly quizIds: readonly string[];
   readonly lessonIds: readonly string[];
   readonly flowchartIds: readonly string[];
+  /** Passages to read, each with its own page. */
+  readonly passageIds: readonly string[];
 }
 
 /** Levels and modules are listed in the order the trail suggests. */

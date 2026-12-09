@@ -3,6 +3,7 @@ import { isModuleAvailable } from "@/features/curriculum/model/curriculumQueries
 import { DECKS } from "../decks";
 import { FLOWCHARTS } from "../flowcharts";
 import { LESSONS } from "../lessons";
+import { PASSAGES } from "../passages";
 import { QUIZZES } from "../quiz";
 import { CURRICULUM } from ".";
 
@@ -50,13 +51,14 @@ describe("CURRICULUM", () => {
     expect(modules.every((module) => module.quizIds.every((id) => quizIds.has(id)))).toBe(true);
   });
 
-  it("gives every deck, quiz, lesson and flowchart to exactly one module", () => {
-    const owned = (key: "deckIds" | "quizIds" | "lessonIds" | "flowchartIds") => modules.flatMap((module) => module[key]).sort();
+  it("gives every deck, quiz, lesson, flowchart and passage to exactly one module", () => {
+    const owned = (key: "deckIds" | "quizIds" | "lessonIds" | "flowchartIds" | "passageIds") => modules.flatMap((module) => module[key]).sort();
 
     expect(owned("deckIds")).toEqual(ids(DECKS).sort());
     expect(owned("quizIds")).toEqual(ids(QUIZZES).sort());
     expect(owned("lessonIds")).toEqual(ids(LESSONS).sort());
     expect(owned("flowchartIds")).toEqual(ids(FLOWCHARTS).sort());
+    expect(owned("passageIds")).toEqual(ids(PASSAGES).sort());
   });
 
   it("keeps question ids unique across quizzes, because mistake cards depend on them", () => {
@@ -74,14 +76,9 @@ describe("CURRICULUM", () => {
     expect(texts.every((text) => text.trim() !== "" && !HEBREW.test(text))).toBe(true);
   });
 
-  it("has the modules of levels 1, 2 and 3 available, all still drafts", () => {
-    const available = modules.filter(isModuleAvailable);
-
-    expect(available.map((module) => module.id)).toEqual([
-      "alfabeto", "tipos-de-consoantes", "vogais", "marcadores", "silabas-e-guturais",
-      "vocabulario", "artigo", "objeto-direto", "preposicoes", "conjuncoes", "genero-e-numero", "substantivos", "verbos", "raizes", "sintaxe",
-    ]);
-    expect(available.every((module) => module.status === "rascunho")).toBe(true);
+  it("has every module available now, all still drafts", () => {
+    expect(modules.filter(isModuleAvailable)).toHaveLength(modules.length);
+    expect(modules.every((module) => module.status === "rascunho")).toBe(true);
   });
 
   it("cites the sources of every new module and none for the module written from the spec", () => {

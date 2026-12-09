@@ -1,4 +1,5 @@
 import type { Quiz } from "@/features/quiz/model/Question";
+import { WORD_ROLES_QUIZ } from "./level4Quizzes";
 import { NOUN_STATES_QUIZ, ROOTS_QUIZ, SYNTAX_QUIZ, VERB_FORMS_QUIZ } from "./level3Quizzes";
 import {
   ARTICLE_QUIZ,
@@ -28,6 +29,7 @@ export const QUIZZES: readonly Quiz[] = [
   VERB_FORMS_QUIZ,
   ROOTS_QUIZ,
   SYNTAX_QUIZ,
+  WORD_ROLES_QUIZ,
 ];
 
 export function findQuiz(quizId: string): Quiz | undefined {

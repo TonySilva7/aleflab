@@ -62,11 +62,12 @@ describe("DECKS", () => {
 const LEVEL1_IDS = ["alphabet", "alphabet-finals", "consonant-families", "vowel-signs", "markers"];
 const LEVEL2_IDS = ["vocab-pessoas", "vocab-natureza", "vocab-corpo", "vocab-lugares", "vocab-ideias", "vocab-acoes", "article", "object-marker", "prepositions", "conjunctions", "gender-number"];
 const LEVEL3_IDS = ["noun-states", "construct-chains", "verb-forms", "roots", "verbal-clauses"];
+const LEVEL4_IDS = ["passage-words"];
 const builtDecks = DECKS.filter((deck) => !SPEC_DECK_IDS.includes(deck.id));
 
 describe("decks built from the Level 1 and Level 2 data", () => {
   it("exist, in the order of the trail", () => {
-    expect(builtDecks.map((deck) => deck.id)).toEqual([...LEVEL1_IDS, ...LEVEL2_IDS, ...LEVEL3_IDS]);
+    expect(builtDecks.map((deck) => deck.id)).toEqual([...LEVEL1_IDS, ...LEVEL2_IDS, ...LEVEL3_IDS, ...LEVEL4_IDS]);
   });
 
   it("show only Hebrew letters, signs, spaces and the dotted circle on the front", () => {

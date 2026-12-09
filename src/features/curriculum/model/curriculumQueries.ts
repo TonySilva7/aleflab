@@ -16,13 +16,18 @@ export function findModuleOfQuiz(curriculum: Curriculum, quizId: string): Module
   return curriculum.modules.find((module) => module.quizIds.includes(quizId));
 }
 
+export function findModuleOfPassage(curriculum: Curriculum, passageId: string): Module | undefined {
+  return curriculum.modules.find((module) => module.passageIds.includes(passageId));
+}
+
 /** A module with nothing to study yet is only announced ("em breve"). */
 export function isModuleAvailable(module: Module): boolean {
   const contentCount =
     module.deckIds.length +
     module.quizIds.length +
     module.lessonIds.length +
-    module.flowchartIds.length;
+    module.flowchartIds.length +
+    module.passageIds.length;
   return contentCount > 0;
 }
 

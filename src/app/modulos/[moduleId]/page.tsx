@@ -4,6 +4,7 @@ import { CURRICULUM } from "@/content/curriculum";
 import { findDeck } from "@/content/decks";
 import { findFlowchart } from "@/content/flowcharts";
 import { findLesson } from "@/content/lessons";
+import { findPassage } from "@/content/passages";
 import { findQuiz } from "@/content/quiz";
 import { findModule, sourcesOf } from "@/features/curriculum/model/curriculumQueries";
 import { ModuleDetail } from "@/features/curriculum/view/ModuleDetail";
@@ -37,6 +38,18 @@ export default async function ModulePage({ params }: PageProps<"/modulos/[module
       flowcharts={courseModule.flowchartIds.flatMap(
         (flowchartId) => findFlowchart(flowchartId) ?? [],
       )}
+      passages={courseModule.passageIds.flatMap((passageId) => {
+        const passage = findPassage(passageId);
+        return passage
+          ? [
+              {
+                id: passage.id,
+                title: passage.title,
+                description: `${passage.verses.length} versículos para ler com camadas`,
+              },
+            ]
+          : [];
+      })}
       decks={decks}
       quizzes={quizzes}
       sources={sourcesOf(CURRICULUM, courseModule)}

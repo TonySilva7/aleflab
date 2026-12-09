@@ -216,3 +216,20 @@ A primeira versão do código tratava **qualquer substantivo depois de um verbo 
 ### D-053 · Limites do Nível 3
 Há só 4 famílias de raiz e 17 verbos porque os dados se limitam às passagens de Gênesis (D-047); eles crescem sozinhos quando houver mais passagens. As raízes só se calculam para verbos (a raiz de um substantivo exigiria uma fonte que as ligasse). A frase nominal é explicada só em texto (o exemplo do Gesenius não foi copiado para não digitar hebraico). Os nomes das famílias do verbo ficam como o OSHB os escreve (Qal, Niphal, Piel, Hiphil...).
 
+## Decisões da Fase 8
+
+### D-054 · Leitura com camadas
+`/leitura/[passageId]` para as três passagens (Gênesis 1:14-15 da spec, 1:1-5 e 1:26-27). **Dois modos:** "Ler sem ajuda" mostra só o hebraico com vogais (as palavras nem são botões); "Conferir com ajuda" liga as camadas **transliteração, significado de cada palavra, destaques e tradução** (cada uma pode ser desligada) e transforma as palavras em botões que abrem o painel. A camada **vogais** funciona nos dois modos e esconde o niqqud (`stripPoints` mantém o maqef e o sof pasuk). O maqef e o sof pasuk são lidos do texto do verso (`readingWords`), porque as fontes guardam as palavras sem eles.
+
+### D-055 · Destaques calculados, nunca só cor
+Os destaques são calculados dos códigos do OSHB (artigo, objeto direto, preposição, conjunção) e das letras (gutural com hatef ou artigo alongado, patach furtivo, bet com e sem dagesh, maqef), com as categorias da spec 4.3 mais as partículas. Testados nas palavras da tabela 6.4 da spec. **Cada destaque tem estilo de linha próprio** (sólida, dupla, pontilhada, tracejada, ondulada, linha em cima, fundo, contorno e borda dupla), **um nome em texto embaixo da palavra e uma legenda**, então não depende de cor (spec §2).
+
+### D-056 · Painel por palavra
+Mostra as partes da palavra (prefixo, base, sufixo) com a classe e o detalhe de cada uma (`describePart`), a forma do dicionário, a raiz (só para verbos), a glosa original em inglês como fonte e "o que observar": a anotação da spec para as palavras da tabela 6.4 (`src/content/reading/notes.ts`, reescrita para crianças) mais a dica de cada destaque. **Fica de fora a divisão silábica por palavra:** a spec só tem divisões curadas à mão (D-003) para 5+15 palavras, e o divisor automático é opcional (Fase 9).
+
+### D-057 · Traduções e passagens
+A tradução livre do versículo existe só para Gênesis 1:14-15 e vem da spec (um teste exige que seja idêntica); nas outras passagens, a camada de tradução não aparece e o aluno vê o significado de cada palavra. **Não escrevi traduções de versículo** (seriam conteúdo meu sem fonte). O módulo "Análise palavra por palavra" tem lição, baralho de 40 palavras e um quiz de classes gramaticais (40 perguntas); "Mais passagens" lista 1:1-5 e 1:26-27. Com isso os **18 módulos têm conteúdo** e nenhum diz "em breve".
+
+### D-058 · Defeitos achados na verificação
+O lint pegou uma mutação de variável durante a renderização no ViewModel (corrigido com funções puras); a legenda dos destaques tinha o sublinhado cruzando o texto da linha seguinte (corrigido com uma grade de duas colunas).
+

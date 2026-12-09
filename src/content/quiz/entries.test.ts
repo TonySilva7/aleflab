@@ -18,6 +18,7 @@ it("lists every quiz with the title of its module, in the order of the trail", (
     ["verb-forms", "Verbos"],
     ["roots", "Raízes"],
     ["syntax", "Construções sintáticas"],
+    ["word-roles", "Análise palavra por palavra"],
   ]);
 });
 

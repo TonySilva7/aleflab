@@ -17,6 +17,7 @@ function renderDetail(
       levelTitle="Alfabetização"
       lessons={[]}
       flowcharts={[]}
+      passages={[]}
       {...extras}
       decks={decks}
       quizzes={quizzes}

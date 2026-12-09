@@ -1,5 +1,6 @@
 import type { Deck } from "@/features/flashcards/model/Card";
 import { CONCEPTS_DECK } from "./conceptsDeck";
+import { PASSAGE_WORDS_DECK } from "./level4Decks";
 import {
   CONSTRUCT_CHAINS_DECK,
   NOUN_STATES_DECK,
@@ -44,6 +45,7 @@ export const DECKS: readonly Deck[] = [
   VERB_FORMS_DECK,
   ROOTS_DECK,
   VERBAL_CLAUSES_DECK,
+  PASSAGE_WORDS_DECK,
 ];
 
 export function findDeck(deckId: string): Deck | undefined {

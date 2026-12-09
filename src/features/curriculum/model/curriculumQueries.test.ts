@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   findModule,
   findModuleOfDeck,
+  findModuleOfPassage,
   findModuleOfQuiz,
   isDraft,
   isModuleAvailable,
@@ -51,11 +52,19 @@ describe("curriculum queries", () => {
       expect(isModuleAvailable(aModule({ quizIds: ["q"] }))).toBe(true);
       expect(isModuleAvailable(aModule({ lessonIds: ["l"] }))).toBe(true);
       expect(isModuleAvailable(aModule({ flowchartIds: ["f"] }))).toBe(true);
+      expect(isModuleAvailable(aModule({ passageIds: ["p"] }))).toBe(true);
     });
 
     it("is only announced when it has nothing", () => {
       expect(isModuleAvailable(aModule())).toBe(false);
     });
+  });
+
+  it("finds the module that owns a passage", () => {
+    const reading = aModule({ id: "reading", passageIds: ["p1"] });
+
+    expect(findModuleOfPassage(aCurriculum({ modules: [reading] }), "p1")).toBe(reading);
+    expect(findModuleOfPassage(curriculum, "p1")).toBeUndefined();
   });
 
   it("flags unreviewed content as a draft", () => {

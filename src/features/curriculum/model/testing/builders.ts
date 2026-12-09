@@ -16,6 +16,7 @@ export function aModule(overrides: Partial<Module> = {}): Module {
     quizIds: [],
     lessonIds: [],
     flowchartIds: [],
+    passageIds: [],
     ...overrides,
   };
 }

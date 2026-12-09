@@ -21,6 +21,7 @@ interface ModuleDetailProps {
   flowcharts: readonly Flowchart[];
   decks: readonly ContentLink[];
   quizzes: readonly ContentLink[];
+  passages: readonly ContentLink[];
   sources: readonly Source[];
 }
 
@@ -61,6 +62,7 @@ export function ModuleDetail({
   flowcharts,
   decks,
   quizzes,
+  passages,
   sources,
 }: ModuleDetailProps) {
   return (
@@ -87,6 +89,7 @@ export function ModuleDetail({
               ))}
             </section>
           )}
+          <LinkList title="Leituras" hrefBase="/leitura" items={passages} />
           <LinkList title="Baralhos" hrefBase="/flashcards" items={decks} />
           <LinkList title="Quizzes" hrefBase="/quiz" items={quizzes} />
         </>

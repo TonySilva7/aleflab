@@ -70,9 +70,9 @@ Siga a ordem. Cada fase começa com um plano e termina com os critérios de acei
 - [x] Substantivos, verbos, raízes trilíteras e construções sintáticas (provavelmente dividida em duas fases ao planejar)
 
 ## Fase 8: Nível 4, Leitura e interpretação
-- [ ] Gênesis 1:14-15 com chaves liga/desliga (vogais, transliteração, tradução, destaques); painel por palavra; modo "ler primeiro sem ajuda, depois conferir"
-- [ ] Destaques estendidos às partículas dos módulos do Nível 2
-- [ ] Análise palavra por palavra (raiz, forma, função) e mais passagens
+- [x] Gênesis 1:14-15 com chaves liga/desliga (vogais, transliteração, tradução, destaques); painel por palavra; modo "ler primeiro sem ajuda, depois conferir"
+- [x] Destaques estendidos às partículas dos módulos do Nível 2 (artigo, objeto direto, preposição, conjunção)
+- [x] Análise palavra por palavra (raiz, forma, função) e mais passagens
 
 **Aceite (leitura):** todos os destaques da tabela 6.4 da spec presentes e com rótulo/forma além da cor.
 
