@@ -35,7 +35,7 @@ Node 26.15.0 (LTS) · Next.js 16.5.1 · React 19.3.1 · TypeScript 6.0.3 · Tail
 
 ## O que já funciona
 - **Trilha** (`/`): os 4 níveis e os 18 módulos. Hoje só "Sílabas e guturais" tem conteúdo (marcado como rascunho); os demais aparecem como "Em breve". Cada módulo tem uma página (`/modulos/<id>`).
-- **Flash cards** (`/flashcards`): dois baralhos ("Vocabulário da aula" e "Conceitos"), repetição espaçada Leitner de 5 caixas, fila do dia e "estudar tudo". O progresso fica no navegador (`localStorage`, chave `aleflab:progress`). Teclado: clique, Espaço ou Enter viram o cartão; as teclas 1 a 4 avaliam (Errei, Difícil, Acertei, Fácil).
+- **Flash cards** (`/flashcards`): dois baralhos ("Primeiras palavras" e "Conceitos"), repetição espaçada Leitner de 5 caixas, fila do dia e "estudar tudo". O progresso fica no navegador (`localStorage`, chave `aleflab:progress`). Teclado: clique, Espaço ou Enter viram o cartão; as teclas 1 a 4 avaliam (Errei, Difícil, Acertei, Fácil).
 - **Quiz** (`/quiz` lista os quizzes; `/quiz/lesson` abre o de sílabas e guturais): 22 questões (múltipla escolha, verdadeiro/falso, "divida a palavra" e "contar vogais") com feedback imediato e nota. As perguntas que você errar viram cartões do baralho **Meus erros** (`/flashcards/meus-erros`), guardados no navegador (`aleflab:mistakes`).
 
 ## Estrutura MVVM
