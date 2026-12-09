@@ -18,6 +18,9 @@ O conteúdo inicial foi reconstituído a partir da transcrição de uma aula (se
 - [ ] **Fonte:** conferir, nas capturas de `docs/images/` e na rota `/dev/hebrew`, o desenho do niqqud na Cardo (dagesh, shevá, hatefs, mapik, maqef, patach furtivo)
 - [ ] Amostras de `src/content/hebrewSamples.ts`: extraídas da spec (6.1, 6.2, 6.4), valem as mesmas revisões acima
 
+- [ ] **Baralho "Conceitos"** (`src/content/decks/conceptsDeck.ts`): as 11 respostas foram reescritas em pt-BR a partir das seções 6.1 a 6.3; conferir sentido e terminologia
+- [ ] **Baralho "Vocabulário da aula"** (`src/content/decks/vocabularyDeck.ts`): leitura e significado de cada palavra (extraídos da spec 6.5)
+
 ## Lacunas conhecidas
 - Áudio de pronúncia: fora do escopo desta versão.
 - Versículos seguintes ao 1:15 (marcadores de objeto direto, lista de palavras com artigo): ainda sem texto.

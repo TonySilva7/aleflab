@@ -22,10 +22,10 @@ Siga a ordem. Cada fase começa com um plano e termina com os critérios de acei
 **Aceite:** build/lint/typecheck/teste passam; o texto hebraico de exemplo renderiza idêntico à spec em desktop e mobile.
 
 ## Fase 2: Flash cards
-- [ ] Model: `Card`, `CardProgress`, agendamento Leitner (5 caixas: 1, 2, 4, 8, 16 dias), relógio injetável
-- [ ] Baralhos "Vocabulário da aula" e "Conceitos" em `src/content`
-- [ ] ViewModel (virar, avaliar, fila do dia, estudar tudo) e View acessível por teclado
-- [ ] Testes de Model e ViewModel
+- [x] Model: `Card`, `CardProgress`, agendamento Leitner (5 caixas: 1, 2, 4, 8, 16 dias), relógio injetável
+- [x] Baralhos "Vocabulário da aula" e "Conceitos" em `src/content`
+- [x] ViewModel (virar, avaliar, fila do dia, estudar tudo) e View acessível por teclado
+- [x] Testes de Model e ViewModel
 
 **Aceite:** estudar um baralho, recarregar a página e ver o progresso e a fila do dia preservados.
 

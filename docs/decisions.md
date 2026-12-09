@@ -93,3 +93,21 @@ O `create-next-app` gera um `AGENTS.md` com um bloco que o `next dev` recria se 
 
 ### Desvios da spec nesta fase
 - pnpm → npm (D-010); TypeScript 7 → 6.0.3 (D-011); loader Tailwind (D-012); `vite-tsconfig-paths` dispensado (D-016); fonte David não usada por licença (D-014).
+
+## Decisões da Fase 2
+
+### D-020 · Semântica do Leitner e vencimento
+**Decisão:** cartão novo parte da caixa 1. **Errei:** volta à caixa 1 (conta erro). **Difícil:** fica na caixa atual (conta acerto). **Acertei:** sobe 1. **Fácil:** sobe 2. Caixa máxima 5. Intervalos `[1, 2, 4, 8, 16]` dias (D-002). O vencimento é a **meia-noite local** do dia calculado, então estudar às 21h não adia a revisão para a noite seguinte. Um cartão está vencido quando `dueAt <= agora`. A estratégia fica atrás de `ReviewScheduler`, trocável sem tocar no ViewModel nem na View. *Fora do escopo (YAGNI):* recolocar "Errei" na fila da sessão, embaralhar, limite de novos por dia.
+
+### D-021 · Tela cliente sem `useEffect` (substitui o efeito previsto na decisão 4 do plano)
+**Contexto:** o site é estático; o servidor não tem `localStorage`. O plano previa um `useEffect` para ler o progresso após a hidratação. **Decisão:** `ClientOnly` + `useIsClient()` (`useSyncExternalStore` com `getServerSnapshot = false`). A tela só monta no navegador, então o ViewModel lê o repositório no inicializador do `useState`, sem efeito e sem estado de "carregando" dentro do ViewModel. **Consequência:** servidor e primeiro render do cliente produzem o mesmo HTML ("Carregando…"); verificado no navegador sem erros de hidratação.
+
+### D-022 · Injeção de dependências e ponto de composição
+`Clock` (`shared/lib`), `ProgressRepositoryContext` (`features/progress/viewmodel`) e `ClockContext` (`shared/hooks`) são contextos sem valor padrão (lançam erro se faltar o provider). `src/app/AppProviders.tsx` é o único lugar que escolhe `systemClock` e `LocalStorageProgressRepository`; se o navegador bloquear o `localStorage`, usa um armazenamento que falha e a tela avisa que o progresso não foi salvo. Os testes usam `InMemoryProgressRepository` e um `FakeClock`. O formato do snapshot (D-017) **não mudou**.
+
+### D-023 · Conteúdo dos baralhos e hebraico no meio de texto
+`src/content/decks/vocabularyDeck.ts` (18 palavras da seção 6.5) e `conceptsDeck.ts` (11 cartões) foram **gerados por script** a partir da spec: nenhum sinal hebraico foi redigitado, e um teste confere que cada trecho hebraico dos baralhos aparece idêntico na spec. As respostas de "Conceitos" foram **reescritas em pt-BR** a partir das seções 6.1 a 6.3, sem acrescentar fatos; todas aguardam revisão humana (`content-todo.md`). Ids dos cartões são estáveis (`vocabulary-av-pai`): como o progresso é salvo por id, **não renomeie ids já publicados**. `splitHebrewRuns` + `MixedText` isolam cada trecho hebraico com `<bdi lang="he" dir="rtl">` (regra de bidi da spec §2).
+
+### D-024 · Rotas e acessibilidade da Fase 2
+Rotas `/flashcards` e `/flashcards/[deckId]` (`generateStaticParams`, `dynamicParams = false`, export estático). O cartão é um `<button>` nativo (clique, Espaço e Enter); atalhos 1 a 4 avaliam depois de virar; o verso fica em região `aria-live="polite"`; o foco volta ao cartão a cada troca. Verificado em Chrome real (viewport 390 px): virar, avaliar com mouse e teclado, gravar em `aleflab:progress`, recarregar e manter a fila, contadores na lista de baralhos. **Pendente conhecido:** o site não tem favicon, então o navegador registra um 404 de `favicon.ico`; o wordmark é só texto (spec §0.3), então não adicionei imagem sem perguntar.
+

@@ -2,7 +2,7 @@
 
 Site didático para estudar e praticar hebraico bíblico: flash cards com repetição espaçada, quizzes, leitura de versículos com camadas, fluxogramas e lições. Interface em pt-BR.
 
-**Status:** Fase 1 (Fundação) concluída; as próximas fases seguem o `docs/ROADMAP.md`. O README final será escrito na Fase 7.
+**Status:** Fases 1 (Fundação) e 2 (Flash cards) concluídas; as próximas fases seguem o `docs/ROADMAP.md`. O README final será escrito na Fase 7.
 
 ## Onde está cada coisa
 
@@ -31,6 +31,9 @@ O `build` exporta o site estático em `out/` (`output: "export"`). Todos os coma
 
 ## Versões instaladas
 Node 26.15.0 (LTS) · Next.js 16.5.1 · React 19.3.1 · TypeScript 6.0.3 · Tailwind CSS 4.3.5 · shadcn/ui CLI 4.24.1 · Vitest 5.1.2 · ESLint 10.16.0. Tabela completa, com fontes e desvios: `docs/decisions.md`.
+
+## O que já funciona
+- **Flash cards** (`/flashcards`): dois baralhos ("Vocabulário da aula" e "Conceitos"), repetição espaçada Leitner de 5 caixas, fila do dia e "estudar tudo". O progresso fica no navegador (`localStorage`, chave `aleflab:progress`). Teclado: clique, Espaço ou Enter viram o cartão; as teclas 1 a 4 avaliam (Errei, Difícil, Acertei, Fácil).
 
 ## Estrutura MVVM
 ```
