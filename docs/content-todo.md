@@ -1,0 +1,20 @@
+# Pendências de conteúdo (revisão humana)
+
+Tudo que envolve hebraico com niqqud, transliteração e significados precisa ser revisado por uma pessoa antes de publicar. Marque `[x]` quando revisado e registre quem/quando.
+
+## Origem
+O conteúdo inicial foi reconstituído a partir da transcrição de uma aula (sem as legendas dos slides) e de um print de Gênesis 1:14-15. Parte das grafias com vogais foi inferida pelo som e pelo contexto.
+
+## Para revisar
+- [ ] Todas as palavras da tabela 6.1 da spec (grafia com vogais, leitura, divisão e tipos)
+- [ ] **מְרַחֶפֶת** (merachefet): grafia e divisão (a mais incerta)
+- [ ] Significados dos baralhos (6.5): siclo, viúva, espírito/vento, firmamento etc.
+- [ ] Texto de Gênesis 1:14-15 (6.4) contra uma edição confiável do texto massorético
+- [ ] Transliterações e destaques da tabela 6.4
+- [ ] Gabarito dos exercícios (6.6)
+- [ ] Contagem do marcador de objeto direto (אֵת) citada na aula: versículos exatos não foram identificados
+- [ ] Fatos históricos: nenhum além do que a aula afirmou (6.7)
+
+## Lacunas conhecidas
+- Áudio de pronúncia: fora do escopo desta versão.
+- Versículos seguintes ao 1:15 (marcadores de objeto direto, lista de palavras com artigo): ainda sem texto.
