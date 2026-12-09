@@ -4,7 +4,7 @@ import { DECK_GROUPS } from "./deckGroups";
 it("has one group per module with decks, in the order of the trail", () => {
   expect(DECK_GROUPS.map((group) => group.id)).toEqual([
     "alfabeto", "tipos-de-consoantes", "vogais", "marcadores", "silabas-e-guturais",
-    "vocabulario", "artigo", "objeto-direto", "preposicoes", "conjuncoes", "genero-e-numero",
+    "vocabulario", "artigo", "objeto-direto", "preposicoes", "conjuncoes", "genero-e-numero", "substantivos", "verbos", "raizes", "sintaxe",
   ]);
 });
 

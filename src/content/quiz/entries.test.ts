@@ -14,6 +14,10 @@ it("lists every quiz with the title of its module, in the order of the trail", (
     ["prepositions", "Preposições"],
     ["conjunctions", "Conjunções"],
     ["gender-number", "Gênero e número"],
+    ["noun-states", "Substantivos"],
+    ["verb-forms", "Verbos"],
+    ["roots", "Raízes"],
+    ["syntax", "Construções sintáticas"],
   ]);
 });
 

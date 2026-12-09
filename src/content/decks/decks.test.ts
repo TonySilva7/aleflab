@@ -61,11 +61,12 @@ describe("DECKS", () => {
 
 const LEVEL1_IDS = ["alphabet", "alphabet-finals", "consonant-families", "vowel-signs", "markers"];
 const LEVEL2_IDS = ["vocab-pessoas", "vocab-natureza", "vocab-corpo", "vocab-lugares", "vocab-ideias", "vocab-acoes", "article", "object-marker", "prepositions", "conjunctions", "gender-number"];
+const LEVEL3_IDS = ["noun-states", "construct-chains", "verb-forms", "roots", "verbal-clauses"];
 const builtDecks = DECKS.filter((deck) => !SPEC_DECK_IDS.includes(deck.id));
 
 describe("decks built from the Level 1 and Level 2 data", () => {
   it("exist, in the order of the trail", () => {
-    expect(builtDecks.map((deck) => deck.id)).toEqual([...LEVEL1_IDS, ...LEVEL2_IDS]);
+    expect(builtDecks.map((deck) => deck.id)).toEqual([...LEVEL1_IDS, ...LEVEL2_IDS, ...LEVEL3_IDS]);
   });
 
   it("show only Hebrew letters, signs, spaces and the dotted circle on the front", () => {
@@ -88,10 +89,10 @@ describe("decks built from the Level 1 and Level 2 data", () => {
   });
 
   // The object marker deck is small because the passages have few occurrences; it grows with them.
-  it("gives the particle decks enough cards to study", () => {
+  it("gives the particle and grammar decks enough cards to study", () => {
     const sizeOf = (id: string) => DECKS.find((deck) => deck.id === id)?.cards.length ?? 0;
 
-    expect(["article", "object-marker", "prepositions", "conjunctions", "gender-number"].every((id) => sizeOf(id) >= 4)).toBe(true);
+    expect(["article", "object-marker", "prepositions", "conjunctions", "gender-number", "noun-states", "construct-chains", "verb-forms", "roots", "verbal-clauses"].every((id) => sizeOf(id) >= 4)).toBe(true);
   });
 
   it("explains every card in Portuguese, never leaving the back empty", () => {

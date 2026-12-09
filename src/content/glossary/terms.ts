@@ -33,6 +33,15 @@ const ENTRIES: readonly Entry[] = [
   ["conjuncao", "Conjunção", "Uma palavra que liga outras palavras ou frases. A mais comum é o “e”.", "conjuncoes"],
   ["genero", "Gênero", "Todo substantivo hebraico é masculino ou feminino. Não existe neutro.", "genero-e-numero"],
   ["numero", "Número", "Diz se a palavra fala de um só (singular) ou de vários (plural).", "genero-e-numero"],
+  ["substantivo", "Substantivo", "A palavra que dá nome a pessoas, lugares, coisas e ideias.", "substantivos"],
+  ["estado-absoluto", "Estado absoluto", "O estado de um substantivo que está sozinho, sem depender de outro substantivo depois dele.", "substantivos"],
+  ["estado-construto", "Estado construto", "O estado de um substantivo que vem logo antes de outro substantivo, do qual depende (“a face do abismo”).", "substantivos"],
+  ["verbo", "Verbo", "A palavra de ação ou de estado. O verbo hebraico tem duas formas de tempo, o perfeito e o imperfeito.", "verbos"],
+  ["stem", "Família do verbo (stem)", "Um jeito de usar o verbo. A forma mais simples é o Qal. Outras são Niphal, Piel e Hiphil.", "verbos"],
+  ["imperfeito-sequencial", "Imperfeito sequencial", "A forma de verbo com vav antes que conta o que aconteceu em seguida, como em “e disse Deus”.", "verbos"],
+  ["raiz", "Raiz", "As três consoantes que guardam a ideia principal de uma família de palavras.", "raizes"],
+  ["frase-verbal", "Frase verbal", "Uma frase com sujeito e um verbo conjugado. Em Gênesis, o verbo costuma vir primeiro.", "sintaxe"],
+  ["frase-nominal", "Frase nominal", "Uma frase em que o sujeito e o predicado são substantivos, sem verbo.", "sintaxe"],
   ["forma-do-dicionario", "Forma do dicionário", "A forma em que uma palavra aparece nos dicionários. Para o verbo, é a que conta o que “ele” fez.", "vocabulario"],
 ];
 

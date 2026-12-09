@@ -1,6 +1,13 @@
 import type { Deck } from "@/features/flashcards/model/Card";
 import { CONCEPTS_DECK } from "./conceptsDeck";
 import {
+  CONSTRUCT_CHAINS_DECK,
+  NOUN_STATES_DECK,
+  ROOTS_DECK,
+  VERBAL_CLAUSES_DECK,
+  VERB_FORMS_DECK,
+} from "./level3Decks";
+import {
   ARTICLE_DECK,
   CONJUNCTIONS_DECK,
   GENDER_NUMBER_DECK,
@@ -32,6 +39,11 @@ export const DECKS: readonly Deck[] = [
   PREPOSITIONS_DECK,
   CONJUNCTIONS_DECK,
   GENDER_NUMBER_DECK,
+  NOUN_STATES_DECK,
+  CONSTRUCT_CHAINS_DECK,
+  VERB_FORMS_DECK,
+  ROOTS_DECK,
+  VERBAL_CLAUSES_DECK,
 ];
 
 export function findDeck(deckId: string): Deck | undefined {

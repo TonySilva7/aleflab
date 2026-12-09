@@ -74,12 +74,12 @@ describe("CURRICULUM", () => {
     expect(texts.every((text) => text.trim() !== "" && !HEBREW.test(text))).toBe(true);
   });
 
-  it("has the modules of levels 1 and 2 available, all still drafts", () => {
+  it("has the modules of levels 1, 2 and 3 available, all still drafts", () => {
     const available = modules.filter(isModuleAvailable);
 
     expect(available.map((module) => module.id)).toEqual([
       "alfabeto", "tipos-de-consoantes", "vogais", "marcadores", "silabas-e-guturais",
-      "vocabulario", "artigo", "objeto-direto", "preposicoes", "conjuncoes", "genero-e-numero",
+      "vocabulario", "artigo", "objeto-direto", "preposicoes", "conjuncoes", "genero-e-numero", "substantivos", "verbos", "raizes", "sintaxe",
     ]);
     expect(available.every((module) => module.status === "rascunho")).toBe(true);
   });
