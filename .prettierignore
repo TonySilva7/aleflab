@@ -1,0 +1,12 @@
+# Hebrew text must never be touched by a formatter (.claude/rules/hebrew-content.md)
+src/content/
+
+# Human-written docs and generated output
+docs/
+.claude/
+*.md
+.next/
+out/
+coverage/
+package-lock.json
+next-env.d.ts
