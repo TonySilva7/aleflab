@@ -67,7 +67,7 @@ Siga a ordem. Cada fase começa com um plano e termina com os critérios de acei
 - [x] Glossário pesquisável (spec 6.8 e novos termos)
 
 ## Fase 7: Nível 3, Gramática bíblica
-- [ ] Substantivos, verbos, raízes trilíteras e construções sintáticas (provavelmente dividida em duas fases ao planejar)
+- [x] Substantivos, verbos, raízes trilíteras e construções sintáticas (provavelmente dividida em duas fases ao planejar)
 
 ## Fase 8: Nível 4, Leitura e interpretação
 - [ ] Gênesis 1:14-15 com chaves liga/desliga (vogais, transliteração, tradução, destaques); painel por palavra; modo "ler primeiro sem ajuda, depois conferir"

@@ -205,3 +205,14 @@ Preposições, conjunções e o marcador אֵת vêm do léxico (S-003). Os **pr
 ### D-050 · Exercícios gerados dos dados
 `buildChoiceQuiz` ganhou `candidates` por pergunta (para uma pergunta ter alternativas em hebraico e outra em português) e `extraWrongOptions` (respostas reais de conjuntos relacionados). Um defeito apareceu e foi corrigido: com conjuntos pequenos o sorteio das alternativas repetia opções; agora é determinístico e sem laço.
 
+## Decisões da Fase 7
+
+### D-051 · O Nível 3 é calculado da análise do texto
+Os quatro módulos (Substantivos, Verbos, Raízes, Construções sintáticas) usam a **análise morfológica do OSHB** das passagens de Gênesis: o estado de cada substantivo, a família (stem) e a forma de cada verbo, as raízes (as consoantes da forma do dicionário do léxico) e as frases. Os nomes das famílias e das formas seguem as tabelas do OSHB. Cada afirmação gramatical das lições repete uma frase do Gesenius citado (§30, §39, §40, §89, §111, §128, §140 a §142). Baralhos e quizzes são calculados da mesma análise, então não divergem dela.
+
+### D-052 · Regras estritas para frases e cadeias (erro encontrado e corrigido)
+A primeira versão do código tratava **qualquer substantivo depois de um verbo como "sujeito"** e **qualquer construto seguido de substantivo como "cadeia"**. Ao revisar a saída, achei erros: *קָרָא לָיְלָה* ("chamou noite", objeto), *נַעֲשֶׂה אָדָם* ("façamos o homem", objeto), *הָיְתָה תֹהוּ* (predicado) e *בְּצַלְמֵנוּ כִּדְמוּתֵנוּ* (duas expressões paralelas com sufixo). Agora: **a frase verbal** só aceita o substantivo seguinte quando ele é "Deus" sem prefixo (o exemplo do próprio Gesenius §140, "e Deus disse") ou quando o verbo é "ser" no imperfeito sequencial ou no jussivo ("e houve tarde", "haja luz"); **a cadeia de construto** exige que o primeiro substantivo não tenha sufixo pronominal e que o segundo tenha no máximo o artigo, sem repetir pares. Resultado: 13 frases e 9 cadeias, todas corretas, em vez de mais exemplos duvidosos. Testes travam os casos errados.
+
+### D-053 · Limites do Nível 3
+Há só 4 famílias de raiz e 17 verbos porque os dados se limitam às passagens de Gênesis (D-047); eles crescem sozinhos quando houver mais passagens. As raízes só se calculam para verbos (a raiz de um substantivo exigiria uma fonte que as ligasse). A frase nominal é explicada só em texto (o exemplo do Gesenius não foi copiado para não digitar hebraico). Os nomes das famílias do verbo ficam como o OSHB os escreve (Qal, Niphal, Piel, Hiphil...).
+

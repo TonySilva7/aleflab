@@ -41,6 +41,8 @@ O conteúdo inicial foi reconstituído a partir da transcrição de uma aula (se
 - [ ] **Glossário** (`src/content/glossary/terms.ts`): as 29 definições
 - [x] ~~Texto de Gênesis 1:14-15 contra uma edição confiável~~ (conferido com o OSHB: mesmo texto, sinais em outra ordem; D-047)
 
+- [ ] **Nível 3** (`src/content/level3/analysis.ts`, `level3Lessons.ts`, `level3Decks.ts`, `level3Quizzes.ts`): lições de substantivos, verbos, raízes e sintaxe; os exemplos escolhidos pelas regras estritas de D-052; os significados em português dos verbos e substantivos de Gênesis
+
 ## Lacunas conhecidas
 - Áudio de pronúncia: fora do escopo desta versão.
 - Versículos seguintes ao 1:15 (marcadores de objeto direto, lista de palavras com artigo): ainda sem texto.

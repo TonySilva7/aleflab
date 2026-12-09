@@ -2,7 +2,7 @@
 
 Curso didático de **hebraico bíblico** em 4 níveis (Alfabetização, Formação de palavras, Gramática bíblica, Leitura e interpretação), pensado para que qualquer criança entenda: lições, flash cards com repetição espaçada, quizzes, fluxogramas e leitura de versículos com camadas. Contexto sempre bíblico. Interface em pt-BR.
 
-**Status:** escopo ampliado para 4 níveis (decisão D-030). Fases 1 a 6 concluídas (Fundação, Flash cards, Quiz, Currículo, Nível 1 e Nível 2); a Fase 7 (Nível 3) é a próxima; as próximas fases seguem o `docs/ROADMAP.md`. O README final será escrito na Fase 7.
+**Status:** escopo ampliado para 4 níveis (decisão D-030). Fases 1 a 7 concluídas (Fundação, Flash cards, Quiz, Currículo e os Níveis 1 a 3); a Fase 8 (Nível 4) é a próxima; as próximas fases seguem o `docs/ROADMAP.md`. O README final será escrito na Fase 7.
 
 ## Onde está cada coisa
 
@@ -34,7 +34,7 @@ O `build` exporta o site estático em `out/` (`output: "export"`). Todos os coma
 Node 26.15.0 (LTS) · Next.js 16.5.1 · React 19.3.1 · TypeScript 6.0.3 · Tailwind CSS 4.3.5 · shadcn/ui CLI 4.24.1 · Vitest 5.1.2 · ESLint 10.16.0. Tabela completa, com fontes e desvios: `docs/decisions.md`.
 
 ## O que já funciona
-- **Trilha** (`/`): os 4 níveis e os 18 módulos. O **Nível 1 (Alfabetização)** está completo (rascunho): Alfabeto, Tipos de consoantes, Vogais, Marcadores e Sílabas e guturais, cada um com lição, baralhos, quiz e (nas sílabas) 4 fluxogramas. O **Nível 2 (Formação de palavras)** também tem conteúdo (rascunho): vocabulário de 100 palavras por tema, artigo, marcador de objeto direto, preposições, conjunções e gênero e número, com exemplos reais de Gênesis. Os demais módulos aparecem como "Em breve". O **glossário** (`/glossario`) tem busca. Cada módulo tem uma página (`/modulos/<id>`).
+- **Trilha** (`/`): os 4 níveis e os 18 módulos. O **Nível 1 (Alfabetização)** está completo (rascunho): Alfabeto, Tipos de consoantes, Vogais, Marcadores e Sílabas e guturais, cada um com lição, baralhos, quiz e (nas sílabas) 4 fluxogramas. O **Nível 2 (Formação de palavras)** também tem conteúdo (rascunho): vocabulário de 100 palavras por tema, artigo, marcador de objeto direto, preposições, conjunções e gênero e número, com exemplos reais de Gênesis. O **Nível 3 (Gramática bíblica)** também: substantivos (absoluto e construto), verbos (família e forma), raízes e como as frases se montam, tudo analisado a partir de Gênesis 1. Os módulos do Nível 4 aparecem como "Em breve". O **glossário** (`/glossario`) tem busca. Cada módulo tem uma página (`/modulos/<id>`).
 - **Flash cards** (`/flashcards`): dois baralhos ("Primeiras palavras" e "Conceitos"), repetição espaçada Leitner de 5 caixas, fila do dia e "estudar tudo". O progresso fica no navegador (`localStorage`, chave `aleflab:progress`). Teclado: clique, Espaço ou Enter viram o cartão; as teclas 1 a 4 avaliam (Errei, Difícil, Acertei, Fácil).
 - **Quiz** (`/quiz` lista os quizzes; `/quiz/lesson` abre o de sílabas e guturais): 22 questões (múltipla escolha, verdadeiro/falso, "divida a palavra" e "contar vogais") com feedback imediato e nota. As perguntas que você errar viram cartões do baralho **Meus erros** (`/flashcards/meus-erros`), guardados no navegador (`aleflab:mistakes`).
 
