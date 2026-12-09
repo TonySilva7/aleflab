@@ -4,8 +4,8 @@ import type { Deck } from "@/features/flashcards/model/Card";
 // review (see docs/content-todo.md). Hebrew is extracted verbatim from the spec.
 export const VOCABULARY_DECK: Deck = {
   id: "vocabulary",
-  title: "Vocabulário da aula",
-  description: "Palavras da aula, com leitura e significado.",
+  title: "Primeiras palavras",
+  description: "Palavras da Bíblia Hebraica para começar, com leitura e significado.",
   cards: [
     { id: "vocabulary-av-pai", deckId: "vocabulary", kind: "vocab", front: "אָב", back: "av · pai" },
     { id: "vocabulary-ben-filho", deckId: "vocabulary", kind: "vocab", front: "בֵּן", back: "ben · filho" },

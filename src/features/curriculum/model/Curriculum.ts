@@ -24,7 +24,7 @@ export interface Module {
   readonly title: string;
   readonly summary: string;
   readonly status: ContentStatus;
-  /** Ids of the sources the module cites; empty for the lecture content (spec 6.1 to 6.8). */
+  /** Ids of the sources the module cites; empty for the content that came with the spec (sections 6.1 to 6.8). */
   readonly sourceIds: readonly string[];
   readonly deckIds: readonly string[];
   readonly quizIds: readonly string[];

@@ -70,7 +70,7 @@ describe("CURRICULUM", () => {
     expect(texts.every((text) => text.trim() !== "" && !HEBREW.test(text))).toBe(true);
   });
 
-  it("starts with the lecture module as the only available one, still a draft", () => {
+  it("starts with the syllables module as the only available one, still a draft", () => {
     const available = modules.filter(isModuleAvailable);
 
     expect(available.map((module) => module.id)).toEqual(["silabas-e-guturais"]);

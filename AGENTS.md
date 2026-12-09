@@ -45,7 +45,7 @@ src/
 
 - **Conteúdo da aula (spec 6.1 a 6.8):** é a fonte para o que a aula cobre; copie exatamente.
 - **Conteúdo dos níveis 1 a 4 além da aula (D-031):** só de **fontes públicas sérias registradas, com licença conferida, em `docs/sources.md`**, com a fonte citada em cada item (`source`). **Nunca de memória, nunca invente nem "corrija" hebraico, transliteração ou significado.** Todo item novo nasce `status: "rascunho"`, entra em `docs/content-todo.md` e só vira `"revisado"` depois de revisão humana; enquanto houver rascunho, o site avisa.
-- **Linguagem e contexto:** qualquer criança deve entender (frases curtas, analogias, termo técnico sempre explicado). O contexto é **sempre bíblico**: exemplos da Bíblia Hebraica com referência; nada de hebraico moderno.
+- **Linguagem e contexto:** qualquer criança deve entender (frases curtas, analogias, termo técnico sempre explicado). **O site se explica sozinho:** nada de "da aula", "como vimos" ou qualquer referência a material que a pessoa não tenha; os títulos e textos devem fazer sentido para quem chega pela primeira vez. O contexto é **sempre bíblico**: exemplos da Bíblia Hebraica com referência; nada de hebraico moderno.
 - Copie o texto hebraico **exatamente** como está na spec, com todos os sinais. Não normalize (NFC/NFD), não reordene sinais e não remova pontuação sem testar contra os exemplos da spec.
 - Conteúdo novo ou incerto: deixe `// TODO(conteúdo)` no código e registre em `docs/content-todo.md`. Tudo que for hebraico com niqqud precisa de revisão humana antes de publicar.
 - Fatos históricos só com fonte confiável citada na página; sem fonte, não publique.

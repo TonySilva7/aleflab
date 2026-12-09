@@ -163,3 +163,8 @@ Os ids de baralhos, cartões e perguntas são travados por um teste (`src/conten
 ### D-038 · Fonte com o alfabeto completo
 A página temporária `/dev/hebrew` ganhou o alfabeto (27 letras: as 22 e as 5 finais), **gerado da faixa Unicode U+05D0 a U+05EA**, sem digitar hebraico (só exercita a fonte; não é conteúdo). A Cardo renderiza todas, inclusive as formas finais (captura conferida em 390 px).
 
+## Ajuste de conteúdo (2026-12-09)
+
+### D-039 · O site se explica sozinho
+Textos como "Vocabulário da aula" e "Quiz da aula" supunham uma aula que a pessoa que usa o site nunca assistiu. **Decisão:** nenhum texto do site pode supor conhecimento prévio nem citar aula, vídeo, curso ou material externo. Renomeados: "Primeiras palavras" (antes "Vocabulário da aula") e "Quiz de sílabas e guturais" (antes "Quiz da aula"). **Os ids não mudaram**, então o progresso salvo continua valendo. A regra entrou na spec (§0, item 6), no `AGENTS.md` e em `.claude/rules/hebrew-content.md`.
+

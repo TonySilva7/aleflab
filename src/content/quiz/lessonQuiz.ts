@@ -59,7 +59,7 @@ const HAADAM: SyllabifiedWord = {
 
 export const LESSON_QUIZ: Quiz = {
   id: "lesson",
-  title: "Quiz da aula",
+  title: "Quiz de sílabas e guturais",
   description: "Perguntas e exercícios sobre divisão silábica e guturais.",
   questions: [
     {"type": "mcq", "id": "mcq-shewa-hatef-not-vowels", "prompt": "Por que o shevá e o hatef não entram na contagem de vogais?", "options": ["Porque só aparecem no começo das palavras.", "Porque não têm peso para formar uma sílaba sozinhos: o shevá mudo só marca o fim da sílaba e o hatef é uma semivogal.", "Porque são sempre pronunciados como consoantes."], "answer": 1, "explanation": "Não têm peso para formar sílaba sozinhos: o shevá mudo só marca o fim da sílaba e o hatef é semivogal. Por isso o número de vogais é igual ao número de sílabas."},
