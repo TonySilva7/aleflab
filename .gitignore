@@ -17,3 +17,9 @@ out/
 # claude code (pessoal)
 .claude/settings.local.json
 CLAUDE.local.md
+
+# typescript / test
+*.tsbuildinfo
+next-env.d.ts
+/coverage
+.vitest/
