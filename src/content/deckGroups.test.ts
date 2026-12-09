@@ -1,11 +1,17 @@
 import { expect, it } from "vitest";
 import { DECK_GROUPS } from "./deckGroups";
 
-it("has one group per module with decks, holding all of the module's decks", () => {
-  expect(DECK_GROUPS.map((group) => group.id)).toEqual(["silabas-e-guturais"]);
-  expect(DECK_GROUPS[0].decks.map((deck) => deck.id)).toEqual(["vocabulary", "concepts"]);
+it("has one group per module with decks, in the order of the trail", () => {
+  expect(DECK_GROUPS.map((group) => group.id)).toEqual(["alfabeto", "tipos-de-consoantes", "vogais", "marcadores", "silabas-e-guturais"]);
 });
 
-it("marks the syllables module as a draft until it is reviewed", () => {
-  expect(DECK_GROUPS[0].isDraft).toBe(true);
+it("holds all of a module's decks", () => {
+  const byId = new Map(DECK_GROUPS.map((group) => [group.id, group.decks.map((deck) => deck.id)]));
+
+  expect(byId.get("alfabeto")).toEqual(["alphabet", "alphabet-finals"]);
+  expect(byId.get("silabas-e-guturais")).toEqual(["vocabulary", "concepts"]);
+});
+
+it("marks every module as a draft until it is reviewed", () => {
+  expect(DECK_GROUPS.every((group) => group.isDraft)).toBe(true);
 });

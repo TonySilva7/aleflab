@@ -74,10 +74,17 @@ describe("CURRICULUM", () => {
     expect(texts.every((text) => text.trim() !== "" && !HEBREW.test(text))).toBe(true);
   });
 
-  it("starts with the syllables module as the only available one, still a draft", () => {
+  it("has the five modules of level 1 available, all still drafts", () => {
     const available = modules.filter(isModuleAvailable);
 
-    expect(available.map((module) => module.id)).toEqual(["silabas-e-guturais"]);
-    expect(available[0].status).toBe("rascunho");
+    expect(available.map((module) => module.id)).toEqual(["alfabeto", "tipos-de-consoantes", "vogais", "marcadores", "silabas-e-guturais"]);
+    expect(available.every((module) => module.status === "rascunho")).toBe(true);
+  });
+
+  it("cites the sources of every new module and none for the module written from the spec", () => {
+    const sourceIdsOf = (id: string) => modules.find((module) => module.id === id)?.sourceIds;
+
+    expect(sourceIdsOf("alfabeto")).toEqual(["S-004", "S-005"]);
+    expect(sourceIdsOf("silabas-e-guturais")).toEqual([]);
   });
 });

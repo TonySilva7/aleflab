@@ -21,6 +21,12 @@ export const SOURCES: readonly Source[] = [
     license: "CC BY 4.0; textos de Brown, Driver, Briggs e Strong em domínio público",
   },
   {
+    id: "S-005",
+    citation: "Unicode Character Database (nomes dos caracteres hebraicos)",
+    url: "https://www.unicode.org/license.txt",
+    license: "Unicode License v3",
+  },
+  {
     id: "S-004",
     citation: "Gesenius' Hebrew Grammar, ed. Kautzsch, trad. Cowley (2ª ed. inglesa, 1910)",
     url: "https://en.wikisource.org/wiki/Gesenius%27_Hebrew_Grammar",
