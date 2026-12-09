@@ -18,3 +18,18 @@ it("links each deck to its study page and shows how much there is to study", () 
   expect(screen.getByRole("link", { name: /Deck/ })).toHaveAttribute("href", "/flashcards/deck-1");
   expect(screen.getByText("1 para revisar · 2 novos · 3 cartões")).toBeInTheDocument();
 });
+
+it("lists 'Meus erros' even before the learner has any mistake", () => {
+  const Wrapper = createWrapper(
+    new InMemoryProgressRepository(),
+    new FakeClock(new Date(2026, 0, 10, 9, 0)),
+  );
+
+  render(<DeckListScreen decks={[]} />, { wrapper: Wrapper });
+
+  expect(screen.getByRole("link", { name: /Meus erros/ })).toHaveAttribute(
+    "href",
+    "/flashcards/meus-erros",
+  );
+  expect(screen.getByText("Nenhum cartão ainda")).toBeInTheDocument();
+});

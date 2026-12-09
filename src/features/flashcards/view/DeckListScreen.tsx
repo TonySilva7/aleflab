@@ -18,8 +18,9 @@ function DeckList({ decks }: { decks: readonly Deck[] }) {
             <h2 className="text-lg font-semibold">{deck.title}</h2>
             <p className="text-sm text-muted-foreground">{deck.description}</p>
             <p className="text-sm">
-              {summary.reviewCount} para revisar · {summary.newCount} novos · {summary.total}{" "}
-              cartões
+              {summary.total === 0
+                ? "Nenhum cartão ainda"
+                : `${summary.reviewCount} para revisar · ${summary.newCount} novos · ${summary.total} cartões`}
             </p>
           </Link>
         </li>
