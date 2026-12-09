@@ -1,0 +1,43 @@
+import type { Metadata } from "next";
+import { Cardo, Geist } from "next/font/google";
+import { SiteHeader } from "@/shared/components/SiteHeader";
+import { ThemeProvider } from "@/shared/components/ThemeProvider";
+import "./globals.css";
+
+const sans = Geist({
+  variable: "--font-geist-sans",
+  subsets: ["latin"],
+});
+
+// Classical, Bible-edition style face with a "hebrew" subset (niqqud, dagesh, mapik, maqef).
+const hebrew = Cardo({
+  variable: "--font-hebrew-serif",
+  weight: ["400", "700"],
+  subsets: ["hebrew"],
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  title: {
+    default: "AlefLab",
+    template: "%s · AlefLab",
+  },
+  description: "Estude e pratique hebraico bíblico com flash cards, quizzes e leitura guiada.",
+};
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    <html
+      lang="pt-BR"
+      className={`${sans.variable} ${hebrew.variable} h-full antialiased`}
+      suppressHydrationWarning
+    >
+      <body className="flex min-h-full flex-col">
+        <ThemeProvider>
+          <SiteHeader />
+          <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-8">{children}</main>
+        </ThemeProvider>
+      </body>
+    </html>
+  );
+}
