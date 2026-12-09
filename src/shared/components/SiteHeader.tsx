@@ -22,6 +22,9 @@ export function SiteHeader() {
             <Link href="/quiz" className={`text-sm hover:underline ${FOCUS_RING}`}>
               Quiz
             </Link>
+            <Link href="/glossario" className={`text-sm hover:underline ${FOCUS_RING}`}>
+              Glossário
+            </Link>
           </nav>
         </div>
         <ThemeToggle />
