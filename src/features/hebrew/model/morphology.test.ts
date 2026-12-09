@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describePart, nounAgreement, roleOf } from "./morphology";
+import { describePart, nounAgreement, nounState, roleOf, verbForm } from "./morphology";
 import type { WordPart } from "./Passage";
 
 const part = (morph: string): WordPart => ({ text: "x", translit: "x", lemma: "1", morph });
@@ -87,5 +87,33 @@ describe("nounAgreement", () => {
   it("is undefined for words that are not nouns", () => {
     expect(nounAgreement(part("Vqw3ms"))).toBeUndefined();
     expect(nounAgreement(part("C"))).toBeUndefined();
+  });
+});
+
+describe("nounState", () => {
+  it.each([
+    ["Ncmsa", "absoluto"],
+    ["Ncmpc", "construto"],
+    ["Ncmsd", "determinado"],
+  ])("reads %s as %s", (morph, state) => {
+    expect(nounState(part(morph))).toBe(state);
+  });
+
+  it("is undefined for a word that is not a noun", () => {
+    expect(nounState(part("Vqw3ms"))).toBeUndefined();
+  });
+});
+
+describe("verbForm", () => {
+  it("reads the stem and the form of a verb (Gênesis 1:14, וַיֹּאמֶר)", () => {
+    expect(verbForm(part("Vqw3ms"))).toEqual({ stem: "Qal", form: "imperfeito sequencial" });
+  });
+
+  it("reads a Hiphil infinitive", () => {
+    expect(verbForm(part("Vhc"))).toEqual({ stem: "Hiphil", form: "infinitivo construto" });
+  });
+
+  it("is undefined for a word that is not a verb", () => {
+    expect(verbForm(part("Ncmsa"))).toBeUndefined();
   });
 });

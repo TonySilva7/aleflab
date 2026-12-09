@@ -236,3 +236,26 @@ export function nounAgreement(part: WordPart): NounAgreement | undefined {
   if (!isKeyOf(GENDER_NAMES, gender) || !isKeyOf(NUMBER_NAMES, number)) return undefined;
   return { gender: GENDER_NAMES[gender], number: NUMBER_NAMES[number] };
 }
+
+const STATE_NAMES = { a: "absoluto", c: "construto", d: "determinado" } as const;
+
+/** The state of a noun part: absolute, construct (linked to the noun after it) or determined. */
+export function nounState(part: WordPart): "absoluto" | "construto" | "determinado" | undefined {
+  if (part.morph[0] !== "N") return undefined;
+  const state = part.morph.split("/")[0][4];
+  return isKeyOf(STATE_NAMES, state) ? STATE_NAMES[state] : undefined;
+}
+
+export interface VerbForm {
+  readonly stem: string;
+  readonly form: string;
+}
+
+/** The stem (binyan) and the form (perfect, imperfect...) of a verb part, in the names of the OSHB tables. */
+export function verbForm(part: WordPart): VerbForm | undefined {
+  if (part.morph[0] !== "V") return undefined;
+  const [, stem, form] = part.morph;
+  return isKeyOf(VERB_STEMS, stem) && isKeyOf(VERB_FORMS, form)
+    ? { stem: VERB_STEMS[stem], form: VERB_FORMS[form] }
+    : undefined;
+}
