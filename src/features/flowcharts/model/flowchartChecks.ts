@@ -1,0 +1,43 @@
+import type { FlowNode, Flowchart } from "./Flowchart";
+
+export function targetsOf(node: FlowNode): readonly string[] {
+  return [node.next, node.yes, node.no].filter((target): target is string => target !== undefined);
+}
+
+function problemsOfNode(node: FlowNode, knownIds: ReadonlySet<string>): readonly string[] {
+  const problems = targetsOf(node)
+    .filter((target) => !knownIds.has(target))
+    .map((target) => `"${node.id}" points to missing "${target}"`);
+  if (node.kind === "question" && (!node.yes || !node.no))
+    problems.push(`question "${node.id}" needs yes and no`);
+  if (node.kind !== "question" && node.kind !== "end" && !node.next)
+    problems.push(`"${node.id}" has nowhere to go`);
+  return problems;
+}
+
+function reachableIds(flowchart: Flowchart): ReadonlySet<string> {
+  const byId = new Map(flowchart.nodes.map((node) => [node.id, node]));
+  const reached = new Set<string>();
+  const pending = [flowchart.startId];
+  for (let id = pending.pop(); id !== undefined; id = pending.pop()) {
+    const node = byId.get(id);
+    if (node && !reached.has(id)) {
+      reached.add(id);
+      pending.push(...targetsOf(node));
+    }
+  }
+  return reached;
+}
+
+/** Problems that would leave a reader stuck: dangling arrows, unreachable steps, questions without both answers. */
+export function findFlowchartProblems(flowchart: Flowchart): readonly string[] {
+  const knownIds = new Set(flowchart.nodes.map((node) => node.id));
+  const reached = reachableIds(flowchart);
+  return [
+    ...(knownIds.has(flowchart.startId) ? [] : [`start "${flowchart.startId}" does not exist`]),
+    ...flowchart.nodes.flatMap((node) => problemsOfNode(node, knownIds)),
+    ...flowchart.nodes
+      .filter((node) => !reached.has(node.id))
+      .map((node) => `"${node.id}" cannot be reached`),
+  ];
+}
