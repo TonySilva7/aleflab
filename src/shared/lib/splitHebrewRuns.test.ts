@@ -47,4 +47,14 @@ describe("splitHebrewRuns", () => {
   it("returns nothing for an empty string", () => {
     expect(splitHebrewRuns("")).toEqual([]);
   });
+
+  it("keeps a sign together with its dotted circle in one Hebrew run", () => {
+    const sign = "\u25CC\u05B8";
+
+    expect(splitHebrewRuns(`o ${sign} aqui`)).toEqual([
+      { kind: "other", text: "o " },
+      { kind: "hebrew", text: sign },
+      { kind: "other", text: " aqui" },
+    ]);
+  });
 });

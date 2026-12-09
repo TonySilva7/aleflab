@@ -1,5 +1,6 @@
 import { Hebrew } from "@/shared/components/Hebrew";
 import { MixedText } from "@/shared/components/MixedText";
+import { isHebrewOnly } from "@/shared/lib/isHebrewOnly";
 import type { CalloutKind, Lesson, LessonBlock } from "../model/Lesson";
 
 const CALLOUT_TITLES: Readonly<Record<CalloutKind, string>> = {
@@ -63,7 +64,11 @@ function Block({ block }: { block: LessonBlock }) {
                 <tr key={row.join("|")}>
                   {row.map((cell, index) => (
                     <td key={index} className="border-b border-border p-2 align-top">
-                      <MixedText>{cell}</MixedText>
+                      {isHebrewOnly(cell) ? (
+                        <Hebrew className="text-center text-4xl">{cell}</Hebrew>
+                      ) : (
+                        <MixedText>{cell}</MixedText>
+                      )}
                     </td>
                   ))}
                 </tr>

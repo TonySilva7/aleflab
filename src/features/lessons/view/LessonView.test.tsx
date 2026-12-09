@@ -42,10 +42,10 @@ describe("LessonView", () => {
     expect(screen.getByText(/pai · Gênesis 1:1|av · pai · Gênesis 1:1/)).toBeInTheDocument();
   });
 
-  it("isolates the Hebrew inside a sentence and in table cells", () => {
+  it("isolates the Hebrew inside a sentence with bdi", () => {
     const { container } = render(<LessonView lesson={lesson} />);
 
-    expect(container.querySelectorAll("bdi[lang='he']").length).toBeGreaterThanOrEqual(2);
+    expect(container.querySelectorAll("p bdi[lang='he']").length).toBeGreaterThanOrEqual(1);
   });
 
   it("names the kind of callout with a word, not only a style", () => {
@@ -74,5 +74,14 @@ describe("LessonView", () => {
     render(<LessonView lesson={{ ...lesson, references: [] }} />);
 
     expect(screen.queryByText(/De onde vem/)).not.toBeInTheDocument();
+  });
+
+  it("shows a table cell that is only Hebrew large, so a child can see the sign", () => {
+    render(<LessonView lesson={lesson} />);
+
+    const cell = screen
+      .getAllByRole("cell")
+      .find((candidate) => candidate.textContent === word.text);
+    expect(cell?.querySelector("[lang='he']")?.className).toContain("text-4xl");
   });
 });
