@@ -13,3 +13,18 @@ export const EMPTY_PROGRESS: ProgressSnapshot = {
   version: PROGRESS_SNAPSHOT_VERSION,
   cards: {},
 };
+
+export function findCardProgress(
+  snapshot: ProgressSnapshot,
+  cardId: string,
+): CardProgress | undefined {
+  return snapshot.cards[cardId];
+}
+
+/** Returns a new snapshot with the card's progress added or replaced. */
+export function recordCardProgress(
+  snapshot: ProgressSnapshot,
+  progress: CardProgress,
+): ProgressSnapshot {
+  return { ...snapshot, cards: { ...snapshot.cards, [progress.cardId]: progress } };
+}
