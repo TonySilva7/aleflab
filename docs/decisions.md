@@ -30,15 +30,66 @@ Formato: `D-NNN · data · título`, depois **Contexto**, **Decisão**, **Conseq
 
 ## Decisões durante o desenvolvimento
 
-### Tabela de versões (preencher na Fase 1)
+### Tabela de versões (Fase 1, levantada em 2026-12-09)
+Versões instaladas, todas **exatas** em `package.json` e travadas por `package-lock.json`. "Registro npm" = `dist-tags.latest` do pacote (exclui canary/next/rc).
+
 | Tecnologia | Versão | Fonte consultada | Observação |
 |---|---|---|---|
-| Node.js (LTS) | | | |
-| Next.js | | | |
-| React | | | |
-| TypeScript | | | |
-| Tailwind CSS | | | |
-| shadcn/ui (CLI) | | | |
-| Vitest | | | |
+| Node.js (LTS) | 26.15.0 ("Lithium") | nodejs.org/dist/index.json; nodejs.org/en/about/previous-releases | Latest LTS. `.nvmrc` = 26.15.0; `engines.node` = `^26.15.0`. Ver D-009. |
+| npm | 11.21.3 | vem com o Node 26.15.0 | Gerenciador de pacotes, ver D-010. |
+| Next.js | 16.5.1 | registro npm; nextjs.org/docs (installation, static-exports, eslint) | Exige Node ≥ 20.9. `next lint` não existe mais; `next build` não roda lint. |
+| React / React DOM | 19.3.1 | registro npm | Atende o peer do Next (`^19.0.0`). |
+| TypeScript | 6.0.3 | registro npm | A `latest` é 7.0.2, **incompatível** com os plugins de lint. Ver D-011. |
+| Tailwind CSS | 4.3.5 | registro npm; tailwindcss.com/docs/installation/framework-guides/nextjs (v4.3) | CSS-first, sem `tailwind.config.js`. Loader: ver D-012. |
+| shadcn/ui (CLI) | 4.24.1 | registro npm; ui.shadcn.com/docs (installation/next, components-json, cli) | Estilo `base-nova` (Base UI), ver D-013. |
+| Vitest | 5.1.2 | registro npm; vitest.dev/guide; nextjs.org/docs/app/guides/testing/vitest | Exige Vite ≥ 6.4 e Node ≥ 22.12. |
+| Vite | 8.4.2 | registro npm | Requerido por `@vitejs/plugin-react` 6.3.1. |
+| jsdom | 31.0.1 | registro npm | Exige Node `^24.15` ou `>=26`. |
+| Testing Library | react 16.3.3 · dom 10.4.2 · jest-dom 8.0.0 · user-event 14.6.14 | registro npm | jest-dom 8 exige `vitest >=5`. |
+| ESLint | 10.16.0 | registro npm; nextjs.org/docs (eslint) | `eslint-config-next` 16.5.1 e `typescript-eslint` aceitam a 10; `lint` passa. |
+| Prettier | 3.10.2 (+ `prettier-plugin-tailwindcss` 0.8.1) | registro npm | |
+| next-themes | 0.4.6 | ui.shadcn.com/docs/dark-mode/next | Tema claro/escuro, ver D-013. |
 
-*(acrescente abaixo: biblioteca de fluxogramas, fonte hebraica, versões instaladas, desvios da spec, dependências novas etc.)*
+Levantadas, mas **não instaladas** (sem uso na Fase 1): `@xyflow/react` 13.0.3 (Fase 5) e `zustand` 5.1.0 (só se houver estado compartilhado). Versões vindas apenas do registro npm; a documentação delas deve ser conferida quando entrarem.
+
+## Decisões da Fase 1
+
+### D-009 · Node.js 26 LTS
+**Contexto:** a política (D-008) pede a LTS mais recente; o Node 26.15.0 é a "Latest LTS". **Decisão:** usar o 26 (o usuário já o instalou). **Consequências:** o Next só exige ≥ 20.9; Vitest 5 e jsdom 31 exigem Node 24.15+ ou 26, atendidos. O `Dockerfile` (Fase 7) deve usar a mesma versão.
+
+### D-010 · npm em vez de pnpm
+**Contexto:** a spec prefere pnpm "se indisponível, npm"; o pnpm não estava instalado e o usuário escolheu npm. **Decisão:** npm, com `package-lock.json`. **Consequência:** `AGENTS.md` seção 6 lista comandos `npm`. Trocar para pnpm no futuro é barato (sem scripts específicos).
+
+### D-011 · TypeScript 6.0.3 em vez da 7.0.2
+**Contexto:** a `latest` do TypeScript é 7.0.2, mas `eslint-config-next` e `typescript-eslint` declaram `typescript <6.1.0`. **Decisão:** 6.0.3, a estável mais recente compatível (regra do passo 3 da política, spec §1). **Reavaliar** quando os plugins aceitarem a 7.
+
+### D-012 · Tailwind via `@tailwindcss/turbopack`
+**Contexto:** tailwindcss.com documenta `@tailwindcss/postcss`; a documentação do Next 16.5.1 (`node_modules/next/dist/docs/app/getting-started/css.md`) e o `create-next-app` usam o loader `@tailwindcss/turbopack`. **Decisão:** seguir o Next (loader configurado em `next.config.ts`). **Consequência:** o CSS depende do Turbopack (padrão do Next 16); `next build --webpack` não processaria o Tailwind sem trocar para o plugin PostCSS. Não afeta a exportação estática nem a portabilidade de deploy.
+
+### D-013 · shadcn/ui, tema e `cn`
+**Decisão:** `shadcn init -t next -d` gerou o estilo `base-nova` (Base UI, sem preferência do usuário). Os aliases foram movidos para `@/shared/components`, `@/shared/ui` e `@/shared/lib/utils`. O gerador usa o pacote `cn` (do mesmo mantenedor, repositório `shadcn-ui/cn`) no lugar de `clsx` + `tailwind-merge`. Tema claro/escuro com `next-themes` (`attribute="class"`), como a documentação do shadcn recomenda. **Dependências novas:** `next-themes` (a documentação do shadcn a recomenda; alternativa: script próprio, mais código a manter; impacto pequeno). Corrigido o CSS gerado: `--font-sans` apontava para si mesmo.
+
+### D-014 · Fonte hebraica: Cardo
+**Decisão:** `Cardo` via `next/font/google` (subset `hebrew`, pesos 400 e 700, licença OFL, hospedada junto do build). O objetivo é hebraico **bíblico**, então a escolha foi a fonte de aparência de edição impressa da Bíblia Hebraica. Comparada lado a lado, com o texto da spec, com **Frank Ruhl Libre** (aparência de jornal) e **Noto Serif Hebrew** (moderna e neutra, usada antes nesta fase): as três exibem todos os sinais; a Cardo é a que mais lembra o texto bíblico. O `next/font` lista o subset `hebrew` para a Cardo no próprio pacote do Next.
+**Testada** com todas as palavras e versículos da spec (`/dev/hebrew`; capturas em `docs/images/`).
+**David (`/Users/tony/Downloads/david.ttf`):** cobre os 37 pontos de código hebraicos da spec, mas é fonte da Microsoft/Monotype/Kivun e a licença só permite embutir "conforme as restrições de embedding"; "qualquer outro uso é proibido". Não é redistribuível em um repositório/site público, então **não foi usada nem commitada**. Se o usuário tiver licença que permita, dá para trocar por `next/font/local` mudando só `layout.tsx`.
+**Outras fontes bíblicas** (SBL Hebrew, Ezra SIL, Taamey David) não estão no Google Fonts; usá-las exigiria hospedar o arquivo no projeto, após conferir a licença de cada uma.
+**Pendente:** revisão humana do desenho do niqqud nas capturas (`docs/content-todo.md`).
+
+### D-015 · Fronteiras MVVM e padrões no lint
+**Decisão:** `no-restricted-imports` e `no-restricted-globals` por camada em `eslint/boundaries.mjs`, **testadas** em `eslint/boundaries.test.ts` (código proibido falha, código permitido passa). `import-x/no-cycle` com `eslint-import-resolver-typescript` (sem ele o `no-cycle` não enxerga o alias `@/`; verificado com um ciclo de teste). `max-*`/`complexity` como aviso; `no-console`, `no-explicit-any`, `consistent-type-imports`, `no-floating-promises` como erro; Prettier por último. **Dependências novas (dev):** `eslint-plugin-import-x`, `eslint-import-resolver-typescript`, `eslint-config-prettier`, `prettier`, `prettier-plugin-tailwindcss`. Sem impacto no bundle. `src/content/` fica fora do Prettier (regra do hebraico).
+
+### D-016 · Vitest sem `vite-tsconfig-paths`
+O Vite 8 resolve os `paths` do tsconfig com `resolve.tsconfigPaths: true`; o plugin (recomendado pela página do Next) foi removido por depender de um `tsconfck` marcado como não mantido. Ambiente `jsdom` 31 (funciona no Node 26). Testes só unitários, conforme decidido.
+
+### D-017 · `ProgressRepository`
+**Decisão:** interface **síncrona** (o `localStorage` é síncrono e não há backend; evita ViewModels assíncronos sem necessidade), dividida em `ProgressReader`/`ProgressWriter`. Erro esperado de gravação volta como valor (`SaveResult`). `load()` nunca falha: dado ausente ou corrompido vira snapshot vazio; cartões inválidos são descartados, os válidos ficam (`parseProgressSnapshot`, validação manual, sem Zod). `InMemoryProgressRepository` mora no Model (é o dublê dos ViewModels); `LocalStorageProgressRepository` em `shared/infra` recebe o `Storage` por construtor e usa a chave `aleflab:progress`. Contrato de testes compartilhado entre as duas. O tipo `CardProgress` segue a spec §5; o agendamento Leitner é da Fase 2. **Se a Fase 2 precisar de outro formato**, subir `PROGRESS_SNAPSHOT_VERSION`.
+
+### D-018 · Página `/dev/hebrew` temporária
+Rota `noindex` só para conferir o niqqud; **remover na Fase 7**. Observação para a Fase 7: o export estático gera `dev/hebrew.html` (sem `trailingSlash`), então o Nginx precisa de `try_files $uri $uri.html $uri/ =404`; ou ativar `trailingSlash` no `next.config.ts`.
+
+### D-019 · Orientações do Next para agentes
+O `create-next-app` gera um `AGENTS.md` com um bloco que o `next dev` recria se faltar. O bloco foi incorporado ao fim do `AGENTS.md` do projeto (com os marcadores originais) e o arquivo gerado foi descartado. O bloco manda consultar `node_modules/next/dist/docs/` antes de usar APIs do Next.
+
+### Desvios da spec nesta fase
+- pnpm → npm (D-010); TypeScript 7 → 6.0.3 (D-011); loader Tailwind (D-012); `vite-tsconfig-paths` dispensado (D-016); fonte David não usada por licença (D-014).

@@ -7,17 +7,17 @@ Siga a ordem. Cada fase começa com um plano e termina com os critérios de acei
 - [ ] `git init` (se ainda não for um repositório) e conferir `git config user.name` / `user.email`
 
 ## Fase 1: Fundação
-- [ ] **Levantar versões:** estável mais recente de cada tecnologia (Node.js em LTS), conferindo a documentação/release oficial e a compatibilidade entre elas; registrar a tabela em `docs/decisions.md`; criar `.nvmrc` e `engines`
-- [ ] Gerar o projeto Next.js (App Router, TypeScript, Tailwind 4) em diretório temporário e **mesclar** na raiz sem sobrescrever `AGENTS.md`, `CLAUDE.md`, `.claude/` e `docs/`. Seguir a documentação oficial de cada ferramenta.
-- [ ] shadcn/ui inicializado (componentes em `src/shared/ui`)
-- [ ] Layout base, tema claro/escuro, nome "AlefLab" em metadata, cabeçalho e `package.json`
-- [ ] Componente `<Hebrew>` (`lang="he"`, `dir="rtl"`, modo em linha com `<bdi>`)
-- [ ] Fonte com suporte a niqqud escolhida e **testada com os textos da spec** (registrar escolha em `decisions.md`)
-- [ ] Estrutura MVVM (`src/features`, `src/shared`, `src/content`) e regras de fronteira no ESLint
-- [ ] `ProgressRepository` (interface no Model) + implementação `localStorage` (prefixo `aleflab:`)
-- [ ] Scripts `dev`, `lint`, `typecheck`, `test`, `build`; **preencher a seção 6 do `AGENTS.md`**
-- [ ] Reforço dos padrões (`docs/standards/engineering-standards.md`, seção 9): TS `strict`, ESLint/Biome com regras de React/Hooks/Next, limites de complexidade/tamanho como avisos, proibição de ciclos e de imports que violem MVVM, formatador automático
-- [ ] Vitest + Testing Library configurados
+- [x] **Levantar versões:** estável mais recente de cada tecnologia (Node.js em LTS), conferindo a documentação/release oficial e a compatibilidade entre elas; registrar a tabela em `docs/decisions.md`; criar `.nvmrc` e `engines`
+- [x] Gerar o projeto Next.js (App Router, TypeScript, Tailwind 4) em diretório temporário e **mesclar** na raiz sem sobrescrever `AGENTS.md`, `CLAUDE.md`, `.claude/` e `docs/`. Seguir a documentação oficial de cada ferramenta.
+- [x] shadcn/ui inicializado (componentes em `src/shared/ui`)
+- [x] Layout base, tema claro/escuro, nome "AlefLab" em metadata, cabeçalho e `package.json`
+- [x] Componente `<Hebrew>` (`lang="he"`, `dir="rtl"`, modo em linha com `<bdi>`)
+- [x] Fonte com suporte a niqqud escolhida e **testada com os textos da spec** (registrar escolha em `decisions.md`)
+- [x] Estrutura MVVM (`src/features`, `src/shared`, `src/content`) e regras de fronteira no ESLint
+- [x] `ProgressRepository` (interface no Model) + implementação `localStorage` (prefixo `aleflab:`)
+- [x] Scripts `dev`, `lint`, `typecheck`, `test`, `build`; **preencher a seção 6 do `AGENTS.md`**
+- [x] Reforço dos padrões (`docs/standards/engineering-standards.md`, seção 9): TS `strict`, ESLint/Biome com regras de React/Hooks/Next, limites de complexidade/tamanho como avisos, proibição de ciclos e de imports que violem MVVM, formatador automático
+- [x] Vitest + Testing Library configurados
 
 **Aceite:** build/lint/typecheck/teste passam; o texto hebraico de exemplo renderiza idêntico à spec em desktop e mobile.
 

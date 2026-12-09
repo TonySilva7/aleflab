@@ -67,14 +67,17 @@ Uma tarefa só está pronta quando:
 4. Acessibilidade básica: teclado, foco visível, `aria-*`, contraste AA.
 5. Documentação atualizada (README, `docs/decisions.md`, `docs/content-todo.md`, checkboxes do `docs/ROADMAP.md`).
 
-Comandos (**preencher aqui logo após o scaffolding da Fase 1**; use pnpm):
+Comandos (gerenciador de pacotes: **npm**, decisão D-010; Node conforme `.nvmrc`, rode `nvm use` antes):
 
 ```
-pnpm dev        # servidor de desenvolvimento
-pnpm lint
-pnpm typecheck  # tsc --noEmit
-pnpm test
-pnpm build
+npm run dev           # servidor de desenvolvimento
+npm run lint          # ESLint (inclui as fronteiras MVVM e proibição de ciclos)
+npm run typecheck     # next typegen && tsc --noEmit
+npm test              # Vitest, execução única (inclui o teste das regras de fronteira)
+npm run test:watch    # Vitest em modo observação
+npm run build         # build de produção; exporta o site estático em out/
+npm run format        # Prettier (não toca em docs/, *.md nem em src/content/)
+npm run format:check
 ```
 
 ## 7. Padrões de engenharia (resumo; detalhes em `docs/standards/engineering-standards.md`)
@@ -95,3 +98,21 @@ O código deve ser escrito como por um especialista e ser **legível e manutení
 - Dependências novas: só com justificativa em `docs/decisions.md` (por que, alternativa leve, impacto no bundle).
 - Prefira propriedades lógicas do Tailwind (`ms-`, `me-`, `ps-`, `pe-`, `text-start`) para o layout poder espelhar.
 - Se este arquivo e a spec divergirem sobre **processo**, vale este arquivo; sobre **produto/conteúdo**, vale a spec. Registre a divergência em `docs/decisions.md`.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

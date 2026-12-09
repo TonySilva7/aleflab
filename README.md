@@ -2,7 +2,7 @@
 
 Site didático para estudar e praticar hebraico bíblico: flash cards com repetição espaçada, quizzes, leitura de versículos com camadas, fluxogramas e lições. Interface em pt-BR.
 
-**Status:** pré-desenvolvimento. O projeto foi estruturado para ser desenvolvido pelo Claude Code seguindo a spec e o roadmap. O README final será escrito na Fase 7.
+**Status:** Fase 1 (Fundação) concluída; as próximas fases seguem o `docs/ROADMAP.md`. O README final será escrito na Fase 7.
 
 ## Onde está cada coisa
 
@@ -18,11 +18,43 @@ Site didático para estudar e praticar hebraico bíblico: flash cards com repeti
 | `.claude/settings.json` | Configuração compartilhada do Claude Code (sem atribuição de IA em commits/PRs) |
 | `.claude/rules/` | Regras que carregam por caminho (hebraico, MVVM) |
 
+## Como rodar
+Requer o Node da `.nvmrc` (`nvm use`) e npm.
+
+```bash
+npm install
+npm run dev          # http://localhost:3000
+npm run lint && npm run typecheck && npm test && npm run build
+```
+
+O `build` exporta o site estático em `out/` (`output: "export"`). Todos os comandos estão em `AGENTS.md`, seção 6.
+
+## Versões instaladas
+Node 26.15.0 (LTS) · Next.js 16.5.1 · React 19.3.1 · TypeScript 6.0.3 · Tailwind CSS 4.3.5 · shadcn/ui CLI 4.24.1 · Vitest 5.1.2 · ESLint 10.16.0. Tabela completa, com fontes e desvios: `docs/decisions.md`.
+
+## Estrutura MVVM
+```
+src/app/                        rotas finas e layout
+src/features/<feature>/         model/ (puro) · viewmodel/ (hooks) · view/ (componentes burros)
+src/shared/{ui,components,lib}  shadcn, <Hebrew>, utilitários puros
+src/shared/infra/               adaptadores (ex.: LocalStorageProgressRepository)
+src/content/                    dados estáticos tipados (hebraico copiado da spec)
+```
+As fronteiras são reforçadas pelo ESLint (`eslint/boundaries.mjs`) e testadas em `eslint/boundaries.test.ts`.
+
+## Fonte hebraica
+**Cardo** (OFL, via `next/font/google`), de aparência de edição impressa da Bíblia Hebraica, testada com as palavras e versículos da spec na rota temporária `/dev/hebrew`. Escolha e alternativas: D-014 em `docs/decisions.md`.
+
+| Desktop | Mobile (390 px) |
+|---|---|
+| ![Texto hebraico com niqqud, desktop](docs/images/hebrew-font-desktop.png) | ![Texto hebraico com niqqud, mobile](docs/images/hebrew-font-mobile.png) |
+
+Revisão humana do hebraico pendente: `docs/content-todo.md`.
+
 ## Stack
 Next.js (App Router) · TypeScript · Tailwind CSS 4 · shadcn/ui · MVVM · deploy portátil (compatível com Netlify, Docker/Kubernetes etc.).
 
-## Como começar o desenvolvimento
-0. **Passo único:** mova a configuração do Claude Code para o lugar certo, conforme `_claude-setup/LEIA-ME.md` (inclui o `settings.json` que desliga a atribuição de IA em commits).
+## Como continuar o desenvolvimento
 1. Abra o Claude Code na raiz deste diretório.
 2. Peça: "Comece a Fase 1 do `docs/ROADMAP.md`, em modo de plano."
 3. Revise o plano, aprove e acompanhe os commits (sem marcas de IA).
