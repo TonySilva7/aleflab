@@ -12,9 +12,12 @@ export function SiteHeader() {
           <Link href="/" className={`text-lg font-semibold tracking-tight ${FOCUS_RING}`}>
             AlefLab
           </Link>
-          <nav aria-label="Principal">
+          <nav aria-label="Principal" className="flex items-center gap-4">
             <Link href="/flashcards" className={`text-sm hover:underline ${FOCUS_RING}`}>
               Flash cards
+            </Link>
+            <Link href="/quiz" className={`text-sm hover:underline ${FOCUS_RING}`}>
+              Quiz
             </Link>
           </nav>
         </div>
