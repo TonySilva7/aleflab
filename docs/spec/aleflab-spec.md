@@ -189,7 +189,7 @@ interface Module {
   quizIds: string[];
 }
 
-interface Level { id: Module["levelId"]; order: number; title: string; goal: string; moduleIds: string[] }
+interface Level { id: Module["levelId"]; order: number; title: string; goal: string } // os módulos do nível vêm de Module.levelId
 ```
 Os ids de cartões, baralhos, perguntas e quizzes já existentes **nunca são renomeados** (o progresso salvo no navegador depende deles); só títulos e agrupamento mudam.
 

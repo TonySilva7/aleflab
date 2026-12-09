@@ -40,14 +40,14 @@ Siga a ordem. Cada fase começa com um plano e termina com os critérios de acei
 > **Escopo revisado em 2026-12-09 (D-030):** o AlefLab é um curso de hebraico bíblico em **4 níveis** (Alfabetização, Formação de palavras, Gramática bíblica, Leitura e interpretação). As fases 1 a 3 estão concluídas; as demais foram reorganizadas por nível. Conteúdo novo é rascunho com fonte citada (`docs/sources.md`) até a revisão humana (D-031).
 
 ## Fase 4: Currículo (ajuste do que existe, sem hebraico novo)
-- [ ] Model puro: `Level`, `Module`, `ContentStatus`, `Source` (spec §5) + testes
-- [ ] `src/content/curriculum`: os 4 níveis e os módulos; "Sílabas e guturais" (Nível 1) recebe os baralhos e o quiz atuais; "Leitura" (Nível 4) aparece como "em breve"
-- [ ] `Deck` e `Quiz` ligados a um módulo; **ids existentes preservados** (teste que trava os ids salvos no navegador)
-- [ ] Rotas: trilha dos 4 níveis na home; página de nível e de módulo; `/quiz` vira lista e `/quiz/[quizId]`; `/flashcards` agrupado por módulo
-- [ ] Aviso visível de conteúdo em rascunho (por módulo)
-- [ ] Repensar `Card.kind` (letras, vogais e palavras têm hebraico na frente) sem quebrar dados salvos
-- [ ] Testar a fonte Cardo com o alfabeto completo e as formas finais (`/dev/hebrew`)
-- [ ] Linguagem simples para crianças e contexto bíblico nos textos da trilha
+- [x] Model puro: `Level`, `Module`, `ContentStatus`, `Source` (spec §5) + testes
+- [x] `src/content/curriculum`: os 4 níveis e os módulos; "Sílabas e guturais" (Nível 1) recebe os baralhos e o quiz atuais; "Leitura" (Nível 4) aparece como "em breve"
+- [x] `Deck` e `Quiz` ligados a um módulo; **ids existentes preservados** (teste que trava os ids salvos no navegador)
+- [x] Rotas: trilha dos 4 níveis na home; página de módulo (a home já agrupa por nível); `/quiz` vira lista e `/quiz/[quizId]`; `/flashcards` agrupado por módulo
+- [x] Aviso visível de conteúdo em rascunho (por módulo)
+- [x] Repensar `Card.kind` (letras, vogais e palavras têm hebraico na frente) sem quebrar dados salvos
+- [x] Testar a fonte Cardo com o alfabeto completo e as formas finais (`/dev/hebrew`)
+- [x] Linguagem simples para crianças e contexto bíblico nos textos da trilha
 
 **Aceite:** a home mostra os 4 níveis; o conteúdo atual aparece no módulo "Sílabas e guturais"; quem já tem progresso salvo não perde nada.
 

@@ -27,6 +27,9 @@ O conteúdo inicial foi reconstituído a partir da transcrição de uma aula (se
 - [ ] **Quiz** (`src/content/quiz/lessonQuiz.ts`): divisão em letras das 5 palavras de "divida a palavra" (derivada da transliteração e dos tipos da spec 6.6), em especial **מַלְכָּה** (a última sílaba conta como aberta pelo he final mudo)
 - [ ] **Quiz:** alternativas erradas das 6 questões de múltipla escolha e os 6 enunciados de verdadeiro/falso (escritos a partir dos fatos de 6.1 a 6.3) e as explicações de cada questão
 
+- [ ] **Trilha** (`src/content/curriculum/modules.ts`, `levels.ts`): títulos, objetivos e resumos dos 18 módulos, escritos em linguagem simples para a trilha (sem hebraico); conferir o sentido
+- [ ] **Módulo "Sílabas e guturais"**: depois de revisar a aula inteira, mudar `status` para `"revisado"` e tirar o aviso de rascunho
+
 ## Lacunas conhecidas
 - Áudio de pronúncia: fora do escopo desta versão.
 - Versículos seguintes ao 1:15 (marcadores de objeto direto, lista de palavras com artigo): ainda sem texto.

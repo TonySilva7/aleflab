@@ -146,3 +146,20 @@ Alvos e rótulos: o corte entre letras é um botão com `aria-pressed`, rótulo 
 ### D-033 · ROADMAP reorganizado
 Fases 1 a 3 (Fundação, Flash cards, Quiz) continuam concluídas. Novas: **4. Currículo** (ajuste do que existe, sem hebraico novo), **5. Nível 1**, **6. Nível 2**, **7. Nível 3** (provavelmente em duas fases), **8. Nível 4**, **9. Progresso**, **10. Acabamento e portabilidade** (a antiga Fase 7). Os 4 fluxogramas foram para a Fase 5 porque tratam de sílabas e guturais. A leitura de Gênesis 1:14-15 foi para a Fase 8. Nenhuma instalação de pacote é prevista; o item de Docker/Kubernetes da Fase 10 segue pendente da sua decisão de escopo.
 
+## Decisões da Fase 4
+
+### D-034 · Modelo do currículo
+`Level`, `Module`, `Source` e `ContentStatus` (spec §5) vivem em `src/features/curriculum/model/`; os dados em `src/content/curriculum/` (4 níveis, **18 módulos**: 5 + 6 + 4 + 3, e as fontes S-001 a S-004 espelhando `docs/sources.md`). **Desvio da spec §5:** `Level` não tem `moduleIds`; os módulos de um nível são derivados de `Module.levelId`, para não haver duas fontes da verdade (e a spec foi ajustada). Um módulo sem baralhos e sem quizzes é só anunciado ("em breve"); `isModuleAvailable` é derivado, não guardado. A trilha é **conteúdo estático**: telas em Server Components, sem ViewModel (padrões, seção 6). Testes de consistência: ids únicos, todo id citado existe, todo baralho e quiz pertence a **exatamente um** módulo, ids de perguntas únicos entre quizzes (os cartões de erro dependem deles), nenhum hebraico nos textos da trilha.
+
+### D-035 · Rotas e agrupamento
+`/` é a trilha (a home); `/modulos/[moduleId]` (todos os módulos, estático); `/flashcards` agrupado por módulo, com "Meus erros" numa seção "Seus cartões"; `/quiz` virou **lista** e `/quiz/[quizId]` abre o quiz (o antigo `/quiz` não abre mais o quiz direto). Não há página de nível: a home já agrupa por nível. Nas páginas de baralho e de quiz, o aviso de rascunho vem do módulo dono (`findModuleOfDeck/Quiz`). Variáveis locais não podem se chamar `module` (regra do ESLint do Next); usei `courseModule`.
+
+### D-036 · "Sílabas e guturais" continua rascunho
+O conteúdo da aula ainda aguarda revisão humana (`content-todo.md`), então o módulo está `status: "rascunho"` e o aviso aparece na trilha, na página do módulo, na lista de baralhos, na lista de quizzes e nas telas de estudo. Quando você revisar, basta mudar o `status` do módulo para `"revisado"`.
+
+### D-037 · Compatibilidade com dados salvos e `Card.kind`
+Os ids de baralhos, cartões e perguntas são travados por um teste (`src/content/persistedIds.test.ts`, 2 baralhos, 29 cartões, 22 perguntas). `CardKind` mantém os valores `vocab` e `concept`, que ficam salvos no navegador nos cartões de "Meus erros"; só se **acrescentam** valores. A decisão de mostrar o hebraico na frente do cartão ficou em um único lugar, `hasHebrewFront(card)`, e a lista de tipos válidos deixou de estar duplicada no validador. **Verificado em Chrome real** semeando o `localStorage` no formato exato da Fase 3: o progresso e o cartão de "Meus erros" antigos foram lidos e estudados, e navegar não alterou os dados salvos.
+
+### D-038 · Fonte com o alfabeto completo
+A página temporária `/dev/hebrew` ganhou o alfabeto (27 letras: as 22 e as 5 finais), **gerado da faixa Unicode U+05D0 a U+05EA**, sem digitar hebraico (só exercita a fonte; não é conteúdo). A Cardo renderiza todas, inclusive as formas finais (captura conferida em 390 px).
+
