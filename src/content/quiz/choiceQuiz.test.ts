@@ -45,4 +45,20 @@ describe("buildChoiceQuiz", () => {
 
     expect(first.type === "mcq" && first.options).toHaveLength(3);
   });
+
+  it("draws wrong options only from the candidates of a question when it has them", () => {
+    const only = buildChoiceQuiz(description, [{ ...items[0], candidates: ["p", "q", "r"] }, items[1]]);
+    const first = only.questions[0];
+
+    expect(first.type === "mcq" && first.options.filter((option) => option !== items[0].answer).every((option) => ["p", "q", "r"].includes(option))).toBe(true);
+  });
+
+  it("can use extra answers as wrong options only", () => {
+    const withExtras = buildChoiceQuiz(description, items.slice(0, 2), ["x", "y", "z"]);
+    const first = withExtras.questions[0];
+
+    expect(first.type === "mcq" && first.options).toHaveLength(4);
+    expect(first.type === "mcq" && first.options.filter((option) => ["x", "y", "z"].includes(option)).length).toBeGreaterThan(0);
+    expect(first.type === "mcq" && ["x", "y", "z"].includes(first.options[first.answer])).toBe(false);
+  });
 });

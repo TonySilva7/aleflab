@@ -5,6 +5,8 @@ export interface ChoiceItem {
   readonly prompt: string;
   readonly answer: string;
   readonly explanation: string;
+  /** Wrong options to draw from for this question only; by default, the answers of the whole set. */
+  readonly candidates?: readonly string[];
 }
 
 interface QuizDescription {
@@ -34,18 +36,23 @@ interface Position {
 }
 
 function questionFor(item: ChoiceItem, { index, pool, idPrefix }: Position): McqQuestion {
-  const wrong = distractorsFor(item.answer, pool, index * 3);
+  const wrong = distractorsFor(item.answer, item.candidates ?? pool, index * 3);
   const answerIndex = index % (wrong.length + 1);
   const options = [...wrong.slice(0, answerIndex), item.answer, ...wrong.slice(answerIndex)];
   return { type: "mcq", id: `${idPrefix}-${item.id}`, prompt: item.prompt, options, answer: answerIndex, explanation: item.explanation };
 }
 
 /**
- * A multiple choice quiz built from a data set. The position of the right answer rotates from
+ * A multiple choice quiz built from a data set. `extraWrongOptions` are real answers from related
+ * sets that may only appear as wrong options. The position of the right answer rotates from
  * question to question, and the quiz is the same every time it is built.
  */
-export function buildChoiceQuiz(description: QuizDescription, items: readonly ChoiceItem[]): Quiz {
-  const pool = [...new Set(items.map((item) => item.answer))];
+export function buildChoiceQuiz(
+  description: QuizDescription,
+  items: readonly ChoiceItem[],
+  extraWrongOptions: readonly string[] = [],
+): Quiz {
+  const pool = [...new Set([...items.map((item) => item.answer), ...extraWrongOptions])];
   return {
     id: description.id,
     title: description.title,

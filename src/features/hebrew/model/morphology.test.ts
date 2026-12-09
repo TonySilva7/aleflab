@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describePart, roleOf } from "./morphology";
+import { describePart, nounAgreement, roleOf } from "./morphology";
 import type { WordPart } from "./Passage";
 
 const part = (morph: string): WordPart => ({ text: "x", translit: "x", lemma: "1", morph });
@@ -67,5 +67,25 @@ describe("describePart", () => {
 
   it("falls back to the raw code instead of inventing a meaning", () => {
     expect(describePart(part("Zzz"))).toBe("Zzz");
+  });
+});
+
+describe("nounAgreement", () => {
+  it.each([
+    ["Ncmsa", "masculino", "singular"],
+    ["Ncfsa", "feminino", "singular"],
+    ["Ncmpa", "masculino", "plural"],
+    ["Ncfpc", "feminino", "plural"],
+  ])("reads %s as %s %s", (morph, gender, number) => {
+    expect(nounAgreement(part(morph))).toEqual({ gender, number });
+  });
+
+  it("is undefined when the code does not say the gender (both or common)", () => {
+    expect(nounAgreement(part("Ncbpa"))).toBeUndefined();
+  });
+
+  it("is undefined for words that are not nouns", () => {
+    expect(nounAgreement(part("Vqw3ms"))).toBeUndefined();
+    expect(nounAgreement(part("C"))).toBeUndefined();
   });
 });

@@ -213,3 +213,26 @@ export function describePart(part: WordPart): string {
   const describe = DESCRIBERS[code[0]];
   return describe ? describe(code).join(" · ") : part.morph;
 }
+
+export interface NounAgreement {
+  readonly gender: "masculino" | "feminino";
+  readonly number: "singular" | "plural" | "dual";
+}
+
+const GENDER_NAMES = { m: "masculino", f: "feminino" } as const;
+const NUMBER_NAMES = { s: "singular", p: "plural", d: "dual" } as const;
+
+function isKeyOf<T extends object>(
+  table: T,
+  key: string | undefined,
+): key is Extract<keyof T, string> {
+  return key !== undefined && key in table;
+}
+
+/** Gender and number of a noun part, when its code says them clearly (not "both" or "common"). */
+export function nounAgreement(part: WordPart): NounAgreement | undefined {
+  if (part.morph[0] !== "N") return undefined;
+  const [, , gender, number] = part.morph.split("/")[0];
+  if (!isKeyOf(GENDER_NAMES, gender) || !isKeyOf(NUMBER_NAMES, number)) return undefined;
+  return { gender: GENDER_NAMES[gender], number: NUMBER_NAMES[number] };
+}
