@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { DECKS } from "@/content/decks";
+import { DECK_GROUPS } from "@/content/deckGroups";
 import { DeckListScreen } from "@/features/flashcards/view/DeckListScreen";
 
 export const metadata: Metadata = { title: "Flash cards" };
@@ -11,7 +11,7 @@ export default function FlashcardsPage() {
       <p className="text-muted-foreground">
         Escolha um baralho. Os cartões voltam para revisão em intervalos crescentes.
       </p>
-      <DeckListScreen decks={DECKS} />
+      <DeckListScreen groups={DECK_GROUPS} />
     </section>
   );
 }

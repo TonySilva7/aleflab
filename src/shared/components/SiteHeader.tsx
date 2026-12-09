@@ -13,6 +13,9 @@ export function SiteHeader() {
             AlefLab
           </Link>
           <nav aria-label="Principal" className="flex items-center gap-4">
+            <Link href="/" className={`text-sm hover:underline ${FOCUS_RING}`}>
+              Trilha
+            </Link>
             <Link href="/flashcards" className={`text-sm hover:underline ${FOCUS_RING}`}>
               Flash cards
             </Link>

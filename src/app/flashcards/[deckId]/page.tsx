@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { CURRICULUM } from "@/content/curriculum";
 import { DECKS, findDeck } from "@/content/decks";
+import { findModuleOfDeck, isDraft } from "@/features/curriculum/model/curriculumQueries";
 import { StudyScreen } from "@/features/flashcards/view/StudyScreen";
+import { DraftNotice } from "@/shared/components/DraftNotice";
 
 // Static export: every deck page is generated at build time; unknown ids are a 404.
 export const dynamicParams = false;
@@ -21,5 +24,11 @@ export default async function StudyDeckPage({ params }: PageProps<"/flashcards/[
   const { deckId } = await params;
   const deck = findDeck(deckId);
   if (!deck) notFound();
-  return <StudyScreen deck={deck} />;
+  const courseModule = findModuleOfDeck(CURRICULUM, deckId);
+  return (
+    <div className="space-y-6">
+      {courseModule && isDraft(courseModule) && <DraftNotice />}
+      <StudyScreen deck={deck} />
+    </div>
+  );
 }
