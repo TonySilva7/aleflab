@@ -1,9 +1,24 @@
 import type { Deck } from "@/features/flashcards/model/Card";
 import { CONCEPTS_DECK } from "./conceptsDeck";
+import {
+  ALPHABET_DECK,
+  ALPHABET_FINALS_DECK,
+  CONSONANT_FAMILIES_DECK,
+  MARKERS_DECK,
+  VOWEL_SIGNS_DECK,
+} from "./level1Decks";
 import { VOCABULARY_DECK } from "./vocabularyDeck";
 
 /** Every deck offered to the learner; a new deck is a new file added to this list. */
-export const DECKS: readonly Deck[] = [VOCABULARY_DECK, CONCEPTS_DECK];
+export const DECKS: readonly Deck[] = [
+  ALPHABET_DECK,
+  ALPHABET_FINALS_DECK,
+  CONSONANT_FAMILIES_DECK,
+  VOWEL_SIGNS_DECK,
+  MARKERS_DECK,
+  VOCABULARY_DECK,
+  CONCEPTS_DECK,
+];
 
 export function findDeck(deckId: string): Deck | undefined {
   return DECKS.find((deck) => deck.id === deckId);

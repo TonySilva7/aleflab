@@ -1,8 +1,14 @@
 import { expect, it } from "vitest";
 import { QUIZ_ENTRIES } from "./entries";
 
-it("lists every quiz with the title of its module", () => {
-  expect(QUIZ_ENTRIES.map((entry) => [entry.quiz.id, entry.moduleTitle])).toEqual([["lesson", "Sílabas e guturais"]]);
+it("lists every quiz with the title of its module, in the order of the trail", () => {
+  expect(QUIZ_ENTRIES.map((entry) => [entry.quiz.id, entry.moduleTitle])).toEqual([
+    ["alphabet", "Alfabeto"],
+    ["consonants", "Tipos de consoantes"],
+    ["vowels", "Vogais"],
+    ["markers", "Marcadores"],
+    ["lesson", "Sílabas e guturais"],
+  ]);
 });
 
 it("marks quizzes of draft modules as drafts", () => {

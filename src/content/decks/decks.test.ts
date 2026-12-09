@@ -5,6 +5,8 @@ import { DECKS, findDeck } from "./index";
 
 const spec = readFileSync(join(process.cwd(), "docs/spec/aleflab-spec.md"), "utf8");
 const HEBREW_RUN = /[֐-׿]+/g;
+/** Decks written from the spec text. The others are built from Unicode code points (see level1Decks). */
+const SPEC_DECK_IDS = ["vocabulary", "concepts"];
 
 describe.each(DECKS)("deck $id", (deck) => {
   it("has cards", () => {
@@ -22,7 +24,7 @@ describe.each(DECKS)("deck $id", (deck) => {
     expect(deck.cards.every((card) => card.front.trim() !== "" && card.back.trim() !== "")).toBe(true);
   });
 
-  it("uses only Hebrew words that appear verbatim in the spec", () => {
+  it.runIf(SPEC_DECK_IDS.includes(deck.id))("uses only Hebrew words that appear verbatim in the spec", () => {
     const hebrewWords = deck.cards.flatMap((card) => `${card.front} ${card.back}`.match(HEBREW_RUN) ?? []);
 
     const missing = hebrewWords.filter((word) => !spec.includes(word));
@@ -54,5 +56,25 @@ describe("DECKS", () => {
   it("finds a deck by id and returns undefined for an unknown one", () => {
     expect(findDeck("concepts")?.title).toBe("Conceitos");
     expect(findDeck("nope")).toBeUndefined();
+  });
+});
+
+describe("decks built from the Level 1 data", () => {
+  const level1 = DECKS.filter((deck) => !SPEC_DECK_IDS.includes(deck.id));
+
+  it("exist", () => {
+    expect(level1.map((deck) => deck.id)).toEqual(["alphabet", "alphabet-finals", "consonant-families", "vowel-signs", "markers"]);
+  });
+
+  it("show only Hebrew letters, signs and the dotted circle on the front", () => {
+    const fronts = level1.flatMap((deck) => deck.cards.map((card) => card.front));
+
+    expect(fronts.every((front) => /^[֐-׿◌]+$/.test(front))).toBe(true);
+  });
+
+  it("has the 22 letters, 5 final forms and 7 markers", () => {
+    const sizeOf = (id: string) => DECKS.find((deck) => deck.id === id)?.cards.length;
+
+    expect([sizeOf("alphabet"), sizeOf("alphabet-finals"), sizeOf("markers")]).toEqual([22, 5, 7]);
   });
 });
