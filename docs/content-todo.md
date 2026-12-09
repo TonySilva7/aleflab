@@ -2,6 +2,9 @@
 
 Tudo que envolve hebraico com niqqud, transliteração e significados precisa ser revisado por uma pessoa antes de publicar. Marque `[x]` quando revisado e registre quem/quando.
 
+## Política (D-031)
+Conteúdo novo (níveis 1 a 4) nasce como **rascunho**, com a fonte citada de `docs/sources.md`. Cada item abaixo vira `[x]` só depois de revisão humana, e então o `status` do módulo passa a `"revisado"`. Itens da aula (seção 6) seguem a revisão já listada.
+
 ## Origem
 O conteúdo inicial foi reconstituído a partir da transcrição de uma aula (sem as legendas dos slides) e de um print de Gênesis 1:14-15. Parte das grafias com vogais foi inferida pelo som e pelo contexto.
 

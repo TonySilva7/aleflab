@@ -1,8 +1,8 @@
 # AlefLab
 
-Site didático para estudar e praticar hebraico bíblico: flash cards com repetição espaçada, quizzes, leitura de versículos com camadas, fluxogramas e lições. Interface em pt-BR.
+Curso didático de **hebraico bíblico** em 4 níveis (Alfabetização, Formação de palavras, Gramática bíblica, Leitura e interpretação), pensado para que qualquer criança entenda: lições, flash cards com repetição espaçada, quizzes, fluxogramas e leitura de versículos com camadas. Contexto sempre bíblico. Interface em pt-BR.
 
-**Status:** Fases 1 (Fundação), 2 (Flash cards) e 3 (Quiz) concluídas; as próximas fases seguem o `docs/ROADMAP.md`. O README final será escrito na Fase 7.
+**Status:** escopo ampliado para 4 níveis (decisão D-030). Fases 1 (Fundação), 2 (Flash cards) e 3 (Quiz) concluídas; a Fase 4 (Currículo) é a próxima; as próximas fases seguem o `docs/ROADMAP.md`. O README final será escrito na Fase 7.
 
 ## Onde está cada coisa
 
@@ -15,6 +15,7 @@ Site didático para estudar e praticar hebraico bíblico: flash cards com repeti
 | `docs/standards/engineering-standards.md` | Padrões de código (clean code, SOLID, testes, React/Next) e checklist de revisão |
 | `docs/decisions.md` | Registro de decisões |
 | `docs/content-todo.md` | Conteúdo que precisa de revisão humana |
+| `docs/sources.md` | Fontes públicas e licenças do conteúdo (todo conteúdo novo é rascunho com fonte citada) |
 | `.claude/settings.json` | Configuração compartilhada do Claude Code (sem atribuição de IA em commits/PRs) |
 | `.claude/rules/` | Regras que carregam por caminho (hebraico, MVVM) |
 

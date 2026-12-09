@@ -7,15 +7,21 @@ leia-junto-com: ../../AGENTS.md, ../ROADMAP.md
 
 # Prompt: AlefLab, site de estudo de hebraico bíblico (Next.js + Tailwind 4 + shadcn/ui, MVVM)
 
-Você é um engenheiro front-end sênior. Construa, do zero, o **AlefLab**, um site didático em **português do Brasil** para estudar e praticar hebraico bíblico. O conteúdo inicial vem de uma aula sobre **divisão silábica** e **guturais** (descrita na seção 6). Trabalhe em fases (seção 9), entregando algo que roda ao final de cada uma.
+Você é um engenheiro front-end sênior. Construa, do zero, o **AlefLab**, um site didático em **português do Brasil** para estudar e praticar hebraico bíblico. O conteúdo é organizado em **4 níveis** de aprendizado (seções 4.0 e 6.0). O primeiro conteúdo veio de uma aula sobre **divisão silábica** e **guturais** (seções 6.1 a 6.8) e hoje é um módulo do Nível 1. Trabalhe em fases (seção 9), entregando algo que roda ao final de cada uma.
 
 ## 0. Regras de trabalho (leia primeiro)
 
 1. **Documentação oficial primeiro.** Antes de usar qualquer comando, API ou convenção de Next.js, Tailwind, shadcn/ui, React Flow, Vitest etc., consulte a documentação oficial da versão **estável atual** e siga-a. Não use comandos de memória e não fixe versões "de cabeça": use as que o gerador oficial instalar e anote as versões finais no README.
-2. **Não invente conteúdo de hebraico.** Palavras, vogais (niqqud), significados e divisões silábicas devem vir **apenas** da seção 6 e do arquivo de dados que você criar a partir dela. Se precisar de mais conteúdo, deixe um `// TODO(conteúdo)` e liste o pendente no README. Texto hebraico com vogais exige revisão humana.
+2. **Não invente conteúdo de hebraico; de onde ele vem (revisado em 2026-12-09, decisão D-031).**
+   - **Conteúdo da aula (seções 6.1 a 6.8):** é a fonte para o que a aula cobre. Copie exatamente.
+   - **Conteúdo dos níveis 1 a 4 além da aula:** é **rascunho**, escrito a partir de **fontes públicas sérias** registradas, com licença conferida, em `docs/sources.md`. Cada item cita sua fonte (`source`). **Nunca de memória**, nunca inventado e nunca "corrigido" por conta própria.
+   - Todo item novo nasce com `status: "rascunho"` e é listado em `docs/content-todo.md`. Só passa a `"revisado"` depois de revisão humana. Enquanto houver rascunho, o site mostra um aviso.
+   - Palavras, vogais (niqqud), significados e divisões silábicas seguem as mesmas regras. Texto hebraico com vogais exige revisão humana antes de publicar.
 3. **Nome do produto: "AlefLab".** Use-o no título das páginas (`metadata`), no cabeçalho, no `package.json` (`name: "aleflab"`), no README e nas chaves de `localStorage` (prefixo `aleflab:`). Crie um logotipo simples só com texto (wordmark), sem imagens de terceiros.
 4. Não adicione recursos fora do escopo sem perguntar. Se algo estiver ambíguo, escolha a opção mais simples, registre a decisão em `docs/decisions.md` e siga em frente.
 5. **`AGENTS.md` e `CLAUDE.md` já existem neste repositório** e contêm as regras do projeto. Ao gerar o projeto com `create-next-app`, faça-o em um diretório temporário e **mescle** o resultado aqui, sem sobrescrever os arquivos existentes. Se o gerador produzir um `AGENTS.md` próprio, incorpore o conteúdo útil (orientações sobre a documentação do Next.js) **no `AGENTS.md` existente**, preservando todas as regras atuais.
+6. **Público e linguagem.** Qualquer criança deve conseguir entender. Frases curtas, palavras simples em pt-BR, analogias do dia a dia, nada de jargão solto: todo termo técnico é explicado na primeira vez em que aparece, junto do nome hebraico quando houver. Tom acolhedor, sem infantilizar.
+7. **Contexto bíblico.** O objeto de estudo é o **hebraico bíblico**. Exemplos, palavras e frases vêm da Bíblia Hebraica, com a referência (livro, capítulo e versículo). Nada de hebraico moderno ou de uso cotidiano atual; quando uma forma bíblica diferir da moderna, ensine a bíblica.
 
 ## 1. Stack
 
@@ -86,6 +92,23 @@ src/
 
 ## 4. Funcionalidades (escopo)
 
+As funcionalidades 4.1 a 4.7 aplicam-se **a cada módulo** da estrutura descrita em 4.0.
+
+### 4.0 Estrutura em 4 níveis (prioridade 1)
+O estudo é uma trilha de 4 níveis. Cada nível tem módulos; cada módulo tem lição, baralho(s), quiz e, quando houver regra de decisão, fluxograma. A **navegação é livre** (a ordem é só sugerida na trilha); cada módulo mostra seu progresso.
+
+| Nível | Objetivo | Módulos previstos |
+|---|---|---|
+| **1. Alfabetização** | Reconhecer, escrever e pronunciar o hebraico | Alfabeto (22 letras, nomes, sons, formas finais) · Tipos de consoantes (guturais, begadkefat, outras) · Vogais (niqqud, shevá, hatefs) · Marcadores (dagesh, mapik, maqef, sof pasuk, pontos do shin e do sin) · **Sílabas e guturais** (a aula, seções 6.1 a 6.8) |
+| **2. Formação de palavras** | Entender vocabulário, preposições, artigos e a estrutura da palavra | Vocabulário por tema · Artigo · Marcador de objeto direto (אֵת) · Preposições (incluindo as inseparáveis) · Conjunções · Gênero e número básicos |
+| **3. Gramática bíblica** | Compreender substantivos, verbos, raízes e construções sintáticas | Substantivos · Verbos · Raízes trilíteras · Construções sintáticas |
+| **4. Leitura e interpretação** | Ler passagens bíblicas e analisar o texto original | Leitura com camadas (Gênesis 1:14-15, seção 6.4) · Análise palavra por palavra (raiz, forma, função) · Mais passagens |
+
+- **Pronunciar:** como o áudio está fora do escopo (4.8), é o som descrito de forma simples mais a transliteração (convenção simples da seção 6: `ruach`, `sha'ul`).
+- **Escrever:** reconhecer a forma certa da letra, diferenciar letras parecidas e, havendo fonte, a ordem dos traços. Não há tela de escrita à mão.
+- **Glossário e vocabulário** crescem ao longo dos níveis, não ficam só no fim.
+- **Aviso de rascunho:** o módulo com `status: "rascunho"` mostra um aviso visível (decisão D-031).
+
 ### 4.1 Flash cards com repetição espaçada (prioridade 1)
 - Baralhos por tema (seção 6.5). Cartão com frente/verso, virar com clique/Espaço/Enter.
 - Após virar: **Errei / Difícil / Acertei / Fácil**. Use um esquema **Leitner de 5 caixas** com intervalos de 1, 2, 4, 8 e 16 dias (errou → volta à caixa 1; acertou → sobe uma caixa). Documente a escolha em `docs/decisions.md`; a lógica é pura e testada (relógio injetável).
@@ -150,11 +173,35 @@ type Question =
 interface Verse { ref: string; words: (Word & { category?: Category; observe?: string })[]; translationPt: string; }
 ```
 
+```ts
+type ContentStatus = "rascunho" | "revisado";
+
+interface Source { id: string; citation: string; url?: string; license: string } // registro em docs/sources.md
+
+interface Module {
+  id: string;
+  levelId: "nivel-1" | "nivel-2" | "nivel-3" | "nivel-4";
+  title: string;
+  summary: string;                // linguagem simples (seção 0, item 6)
+  status: ContentStatus;
+  sourceIds: string[];            // ids em docs/sources.md; vazio só para a aula (seção 6.1 a 6.8)
+  deckIds: string[];
+  quizIds: string[];
+}
+
+interface Level { id: Module["levelId"]; order: number; title: string; goal: string; moduleIds: string[] }
+```
+Os ids de cartões, baralhos, perguntas e quizzes já existentes **nunca são renomeados** (o progresso salvo no navegador depende deles); só títulos e agrupamento mudam.
+
 **Divisão silábica no MVP:** use as divisões **curadas à mão** nos dados (seção 6.1). Um divisor automático de sílabas a partir de Unicode é um *stretch goal* (fase 6): se for implementado, use a tabela oficial do bloco Unicode Hebraico (U+0590–U+05FF) para identificar vogais, shevá, hatefs, dagesh, maqef e sof pasuk, e **valide contra todos os exemplos da seção 6** em testes. Em caso de divergência, os dados curados vencem.
 
 ## 6. Conteúdo (fonte única de verdade)
 
 > Conteúdo da aula. Use exatamente estes textos hebraicos com niqqud. Explicações em pt-BR podem ser reescritas, mas sem mudar o sentido. Revisão humana do hebraico antes de publicar.
+
+### 6.0 Mapa do conteúdo
+- **Conteúdo da aula** (este arquivo, 6.1 a 6.8): 6.1 a 6.3, 6.5, 6.6 e 6.8 formam o módulo **Sílabas e guturais**, do Nível 1; 6.4 é o texto do Nível 4 (Leitura); 6.7 é a história.
+- **Conteúdo novo** (níveis 1 a 4): vem de `docs/sources.md`, entra como rascunho (seção 0, item 2) e cada item guarda a sua `source` e o seu `status`. A lista de módulos está em 4.0.
 
 ### 6.1 Divisão silábica
 
@@ -260,16 +307,19 @@ Sílaba aberta · sílaba fechada · shevá mudo/vocal · shevá composto (hatef
 
 ## 8. Entregáveis
 
-Código no repositório, `README.md`, `AGENTS.md` com as regras da seção 3, `docs/decisions.md`, `docs/deploy.md`, `Dockerfile`, `docker-compose.yml`, `deploy/k8s/`, e uma lista `docs/content-todo.md` com tudo que precisa de revisão humana (principalmente hebraico com niqqud e significados).
+Código no repositório, `README.md`, `AGENTS.md` com as regras da seção 3, `docs/decisions.md`, `docs/deploy.md`, `Dockerfile`, `docker-compose.yml`, `deploy/k8s/`, `docs/sources.md` (fontes e licenças do conteúdo), e uma lista `docs/content-todo.md` com tudo que precisa de revisão humana (principalmente hebraico com niqqud e significados).
 
 ## 9. Fases (entregue e valide cada uma antes da próxima)
 
 1. **Fundação:** projeto Next.js + Tailwind 4 + shadcn, layout, tema claro/escuro, `<Hebrew>`, fonte testada com niqqud, estrutura MVVM, lint de fronteiras, repositório de progresso (interface + localStorage).
 2. **Flash cards** com Leitner, baralhos da seção 6.5, testes de Model/ViewModel.
 3. **Quiz** (mcq, tf, contar vogais, "divida a palavra") + "Meus erros" → baralho.
-4. **Leitura de Gênesis 1:14-15** com camadas e painel por palavra.
-5. **Fluxogramas** (4) + **lições** e **glossário**.
-6. **Progresso**, linha do tempo e (opcional) divisor automático de sílabas validado contra a tabela 6.1.
-7. **Acabamento e portabilidade:** acessibilidade, desempenho, README, `Dockerfile`, manifestos K8s, `docs/deploy.md` e verificação do build estático. Valide que o mesmo build roda em contêiner local e é aceito pelo Netlify, sem alterar o código.
+4. **Currículo** (ajuste do que existe, sem hebraico novo): níveis, módulos e lições; trilha na home; baralhos e quizzes agrupados por módulo; aviso de rascunho; o conteúdo da aula vira o módulo "Sílabas e guturais".
+5. **Nível 1, Alfabetização:** alfabeto, tipos de consoantes, vogais e marcadores (lições, baralhos e quiz) e os 4 fluxogramas da seção 4.4.
+6. **Nível 2, Formação de palavras:** vocabulário, artigo, objeto direto, preposições, conjunções, gênero e número; glossário pesquisável.
+7. **Nível 3, Gramática bíblica:** substantivos, verbos, raízes e construções sintáticas (provavelmente em duas fases).
+8. **Nível 4, Leitura e interpretação:** leitura com camadas (Gênesis 1:14-15), análise palavra por palavra e mais passagens.
+9. **Progresso** por nível e módulo; linha do tempo só com fonte citada; (opcional) divisor automático de sílabas validado contra a tabela 6.1.
+10. **Acabamento e portabilidade:** acessibilidade, desempenho, README, `Dockerfile`, manifestos K8s, `docs/deploy.md` e verificação do build estático. Valide que o mesmo build roda em contêiner local e é aceito pelo Netlify, sem alterar o código.
 
 Ao terminar cada fase, resuma o que foi feito, o que ficou pendente e quaisquer decisões que precisem da minha aprovação.

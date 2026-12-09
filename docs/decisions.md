@@ -128,3 +128,21 @@ Os cartões de erro têm texto próprio, então não cabem no snapshot de progre
 ### D-029 · Acessibilidade e verificação da Fase 3
 Alvos e rótulos: o corte entre letras é um botão com `aria-pressed`, rótulo "Cortar depois da letra N" e sinal visível ("|" ou "·"); respostas marcadas com texto ("✓ Resposta certa", "✗ Sua resposta"), nunca só cor; o foco vai para a pergunta nova e, depois de responder, para o botão de avançar. Verificado em Chrome real (390 px): quiz completo de 22 questões, nota igual às respostas, 12 erros viram 12 cartões persistidos, lista de baralhos e "Meus erros" refletem, estudar um cartão de erro, refazer o quiz sem duplicar e sem perder o progresso do cartão; console sem erros (exceto o 404 conhecido de `favicon.ico`). **Defeito encontrado e corrigido na verificação:** o verso do cartão de erro saía com ponto duplo ("semivogal..").
 
+## Mudança de escopo (2026-12-09)
+
+### D-030 · O AlefLab passa a ser um curso em 4 níveis
+**Contexto:** o escopo inicial cobria um assunto (divisão silábica e guturais). A intenção do produto é um estudo **amplo** do hebraico bíblico. **Decisão:** 4 níveis: **1. Alfabetização** (reconhecer, escrever e pronunciar), **2. Formação de palavras** (vocabulário, preposições, artigos, estrutura), **3. Gramática bíblica** (substantivos, verbos, raízes, construções sintáticas), **4. Leitura e interpretação** (ler passagens e analisar o texto original). Cada nível tem módulos com lição, baralho(s), quiz e, quando couber, fluxograma (spec 4.0). Navegação livre, com a ordem sugerida na trilha. Pronomes, números e outros assuntos ficam fora por ora. **Encaixe do que já existe:** a aula (spec 6.1 a 6.8) vira o módulo "Sílabas e guturais" do Nível 1; Gênesis 1:14-15 (6.4) é o texto do Nível 4; os 4 fluxogramas da spec 4.4 pertencem ao Nível 1. **Compatibilidade:** os ids de cartões, baralhos, perguntas e quizzes já salvos no navegador **nunca são renomeados**. **Substitui o ROADMAP antigo** a partir da Fase 4 (D-033).
+
+### D-031 · Política de conteúdo: rascunho com fonte e revisão humana
+**Contexto:** a regra anterior proibia qualquer hebraico fora da spec. O novo escopo precisa de alfabeto, vogais, partículas, vocabulário e gramática, que a spec não traz. **Decisão:** o conteúdo novo é **rascunho escrito a partir de fontes públicas sérias** listadas em `docs/sources.md` (licença lida na página da própria fonte), com a fonte citada em cada item. **Nunca de memória.** Cada item e módulo tem `status: "rascunho" | "revisado"`; só passa a revisado depois de uma pessoa conferir, e enquanto houver rascunho o site mostra um aviso. Glosas em inglês traduzidas para pt-BR são rascunho. **Cautelas:** o README do STEPBible-Data diz que alguns de seus conjuntos foram criados com IA (não usar sem conferir); o texto de Gesenius é acadêmico e serve para checar a exatidão, não para o tom. **Consequências:** `AGENTS.md` (regra 4), `.claude/rules/hebrew-content.md` e a spec (§0 item 2) foram atualizados. A regra "nunca invente nem corrija hebraico" **continua valendo**.
+
+### D-032 · Público, contexto e convenções do conteúdo
+- **Público:** qualquer criança deve entender: frases curtas, analogias, todo termo técnico explicado na primeira vez, junto do nome hebraico.
+- **Contexto sempre bíblico:** exemplos e palavras da Bíblia Hebraica, com referência; nada de hebraico moderno.
+- **Transliteração:** a convenção simples da spec (`ruach`, `sha'ul`) em todos os módulos.
+- **Vocabulário inicial:** cerca de 100 palavras, por tema; significados em pt-BR como rascunho.
+- **Pronunciar e escrever** (sem áudio, spec 4.8): pronunciar = som descrito + transliteração; escrever = reconhecer a forma da letra, diferenciar letras parecidas e, havendo fonte, a ordem dos traços. Sem tela de escrita à mão.
+
+### D-033 · ROADMAP reorganizado
+Fases 1 a 3 (Fundação, Flash cards, Quiz) continuam concluídas. Novas: **4. Currículo** (ajuste do que existe, sem hebraico novo), **5. Nível 1**, **6. Nível 2**, **7. Nível 3** (provavelmente em duas fases), **8. Nível 4**, **9. Progresso**, **10. Acabamento e portabilidade** (a antiga Fase 7). Os 4 fluxogramas foram para a Fase 5 porque tratam de sílabas e guturais. A leitura de Gênesis 1:14-15 foi para a Fase 8. Nenhuma instalação de pacote é prevista; o item de Docker/Kubernetes da Fase 10 segue pendente da sua decisão de escopo.
+

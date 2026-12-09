@@ -6,7 +6,7 @@ AlefLab é um site didático (pt-BR) para estudar e praticar hebraico bíblico: 
 
 ## 1. Antes de escrever código
 
-1. Leia `docs/spec/aleflab-spec.md` (inteiro, no início de cada fase), `docs/ROADMAP.md`, `docs/decisions.md` e **`docs/standards/engineering-standards.md`** (padrões de código obrigatórios).
+1. Leia `docs/spec/aleflab-spec.md` (inteiro, no início de cada fase), `docs/ROADMAP.md`, `docs/decisions.md`, **`docs/standards/engineering-standards.md`** (padrões de código obrigatórios) e, antes de escrever conteúdo, `docs/sources.md`.
 2. Trabalhe **uma fase do ROADMAP por vez**. Comece cada fase com um plano curto (arquivos a criar/alterar, riscos, dúvidas). Só avance de fase com os critérios de aceite da fase atendidos.
 3. **Documentação oficial primeiro.** Antes de usar qualquer comando, API ou convenção de Next.js, Tailwind, shadcn/ui, React Flow, Vitest, Docker, Kubernetes etc., consulte a documentação oficial da versão estável atual. Não responda nem implemente de memória: essas tecnologias mudam rápido. Anote em `docs/decisions.md` o que mudou em relação ao que a spec assume.
 4. **Versões:** o projeto inicia com tudo na **versão estável mais recente** (Node.js em **LTS**; nada de beta/canary/RC), conferida na documentação oficial no momento do scaffolding e com compatibilidade verificada. Detalhes e procedimento: seção 1 da spec. Registre a tabela final em `docs/decisions.md`.
@@ -43,7 +43,9 @@ src/
 
 ## 4. Conteúdo em hebraico (regra crítica)
 
-- Palavras, vogais (niqqud), transliterações, significados e divisões silábicas vêm **só** da spec (seção 6) ou de dados já revisados. **Nunca invente nem "corrija" hebraico** por conta própria.
+- **Conteúdo da aula (spec 6.1 a 6.8):** é a fonte para o que a aula cobre; copie exatamente.
+- **Conteúdo dos níveis 1 a 4 além da aula (D-031):** só de **fontes públicas sérias registradas, com licença conferida, em `docs/sources.md`**, com a fonte citada em cada item (`source`). **Nunca de memória, nunca invente nem "corrija" hebraico, transliteração ou significado.** Todo item novo nasce `status: "rascunho"`, entra em `docs/content-todo.md` e só vira `"revisado"` depois de revisão humana; enquanto houver rascunho, o site avisa.
+- **Linguagem e contexto:** qualquer criança deve entender (frases curtas, analogias, termo técnico sempre explicado). O contexto é **sempre bíblico**: exemplos da Bíblia Hebraica com referência; nada de hebraico moderno.
 - Copie o texto hebraico **exatamente** como está na spec, com todos os sinais. Não normalize (NFC/NFD), não reordene sinais e não remova pontuação sem testar contra os exemplos da spec.
 - Conteúdo novo ou incerto: deixe `// TODO(conteúdo)` no código e registre em `docs/content-todo.md`. Tudo que for hebraico com niqqud precisa de revisão humana antes de publicar.
 - Fatos históricos só com fonte confiável citada na página; sem fonte, não publique.

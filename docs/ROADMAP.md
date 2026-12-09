@@ -37,30 +37,57 @@ Siga a ordem. Cada fase começa com um plano e termina com os critérios de acei
 
 **Aceite:** concluir um quiz, ver o gabarito explicado e encontrar os erros no baralho "Meus erros".
 
-## Fase 4: Leitura de Gênesis 1:14-15
-- [ ] Versículos com chaves liga/desliga: vogais, transliteração, tradução, destaques
-- [ ] Painel por palavra (leitura, divisão silábica, "o que observar")
-- [ ] Modo "ler primeiro sem ajuda, depois conferir"
+> **Escopo revisado em 2026-12-09 (D-030):** o AlefLab é um curso de hebraico bíblico em **4 níveis** (Alfabetização, Formação de palavras, Gramática bíblica, Leitura e interpretação). As fases 1 a 3 estão concluídas; as demais foram reorganizadas por nível. Conteúdo novo é rascunho com fonte citada (`docs/sources.md`) até a revisão humana (D-031).
 
-**Aceite:** todos os destaques da tabela 6.4 da spec presentes e com rótulo/forma além da cor.
+## Fase 4: Currículo (ajuste do que existe, sem hebraico novo)
+- [ ] Model puro: `Level`, `Module`, `ContentStatus`, `Source` (spec §5) + testes
+- [ ] `src/content/curriculum`: os 4 níveis e os módulos; "Sílabas e guturais" (Nível 1) recebe os baralhos e o quiz atuais; "Leitura" (Nível 4) aparece como "em breve"
+- [ ] `Deck` e `Quiz` ligados a um módulo; **ids existentes preservados** (teste que trava os ids salvos no navegador)
+- [ ] Rotas: trilha dos 4 níveis na home; página de nível e de módulo; `/quiz` vira lista e `/quiz/[quizId]`; `/flashcards` agrupado por módulo
+- [ ] Aviso visível de conteúdo em rascunho (por módulo)
+- [ ] Repensar `Card.kind` (letras, vogais e palavras têm hebraico na frente) sem quebrar dados salvos
+- [ ] Testar a fonte Cardo com o alfabeto completo e as formas finais (`/dev/hebrew`)
+- [ ] Linguagem simples para crianças e contexto bíblico nos textos da trilha
 
-## Fase 5: Fluxogramas, lições e glossário
-- [ ] 4 fluxogramas dirigidos por dados (divisão silábica; shevá mudo × vocal; guturais; patach furtivo)
-- [ ] Páginas de lição (seções 6.1 a 6.3) e glossário pesquisável (6.8)
+**Aceite:** a home mostra os 4 níveis; o conteúdo atual aparece no módulo "Sílabas e guturais"; quem já tem progresso salvo não perde nada.
 
-**Aceite:** fluxogramas navegáveis por teclado e legíveis no celular.
+## Fase 5: Nível 1, Alfabetização
+- [ ] Alfabeto: 22 letras, nomes, sons, ordem, formas finais; reconhecer e diferenciar letras parecidas
+- [ ] Tipos de consoantes: guturais, begadkefat e outras classificações
+- [ ] Vogais (niqqud, shevá, hatefs) e marcadores (dagesh, mapik, maqef, sof pasuk, pontos do shin e do sin)
+- [ ] Lições, baralhos e quiz de cada módulo, com `source` e `status` em cada item
+- [ ] 4 fluxogramas dirigidos por dados (divisão silábica; shevá mudo × vocal; guturais; patach furtivo), da seção 4.4
+- [ ] Exemplos sempre da Bíblia Hebraica, com referência
 
-## Fase 6: Progresso e história (+ opcional)
-- [ ] Painel de progresso (caixas, acertos, sequência de dias, pontos fracos)
+**Aceite:** fluxogramas navegáveis por teclado e legíveis no celular; todo item novo marcado como rascunho e listado em `content-todo.md`.
+
+## Fase 6: Nível 2, Formação de palavras
+- [ ] Vocabulário inicial (cerca de 100 palavras, por tema), com significados em pt-BR como rascunho
+- [ ] Artigo, marcador de objeto direto (אֵת), preposições (incluindo as inseparáveis), conjunções, gênero e número
+- [ ] Glossário pesquisável (spec 6.8 e novos termos)
+
+## Fase 7: Nível 3, Gramática bíblica
+- [ ] Substantivos, verbos, raízes trilíteras e construções sintáticas (provavelmente dividida em duas fases ao planejar)
+
+## Fase 8: Nível 4, Leitura e interpretação
+- [ ] Gênesis 1:14-15 com chaves liga/desliga (vogais, transliteração, tradução, destaques); painel por palavra; modo "ler primeiro sem ajuda, depois conferir"
+- [ ] Destaques estendidos às partículas dos módulos do Nível 2
+- [ ] Análise palavra por palavra (raiz, forma, função) e mais passagens
+
+**Aceite (leitura):** todos os destaques da tabela 6.4 da spec presentes e com rótulo/forma além da cor.
+
+## Fase 9: Progresso (+ opcional)
+- [ ] Painel de progresso por nível e módulo (caixas, acertos, sequência de dias, pontos fracos)
 - [ ] Linha do tempo só com fatos da aula (6.7); demais fatos só com fonte citada
 - [ ] *Opcional:* divisor automático de sílabas, validado contra a tabela 6.1 (dados curados vencem)
 
-## Fase 7: Acabamento e portabilidade
+## Fase 10: Acabamento e portabilidade
 - [ ] Acessibilidade (Lighthouse mobile ≥ 95) e desempenho
 - [ ] Verificar `output: "export"` e que nenhum recurso exige servidor
 - [ ] `Dockerfile` multi-stage (usuário não-root), `docker-compose.yml`, `deploy/k8s/` (Deployment, Service, Ingress)
 - [ ] `.env.example` e `docs/deploy.md` com uma receita por alvo (Netlify, GitHub Pages, AWS, Google Cloud, Docker/K8s), cada uma conferida na documentação oficial e com fontes
 - [ ] Busca por nomes de provedor (`netlify`, `vercel`) no código-fonte fora de `docs/` não retorna nada
+- [ ] Remover a página temporária `/dev/hebrew` e configurar o fallback de rotas `.html` (D-018); favicon
 - [ ] README completo
 
 **Aceite:** o mesmo build é servido por Nginx em contêiner e aceito pelo Netlify sem mudar o código.
