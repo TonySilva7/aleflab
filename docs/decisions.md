@@ -185,3 +185,23 @@ Na primeira versão, os sinais de vogal ficaram minúsculos nas tabelas (o `Mixe
 ### D-044 · Exatidão revisada contra as fontes
 Antes de fechar a fase, cada afirmação das lições foi conferida contra o trecho do Gesenius lido. Duas correções: dizer que "todas as letras são consoantes" ganhou o complemento do Gesenius ("algumas, como vav e yod, às vezes ajudam a mostrar uma vogal"); o fluxograma do shevá declara que é uma regra simplificada, que não cobre todos os casos. A família "E e I" do segol simplifica o Gesenius, que o lista nas duas famílias (§8); isso fica registrado em `content-todo.md`.
 
+## Decisões da Fase 6
+
+### D-045 · Vocabulário: como as 100 palavras foram escolhidas
+A frequência de cada palavra foi **contada em toda a Bíblia Hebraica** (OSHB, 39 livros, 306.785 palavras). Entre as mais frequentes (só substantivos, verbos e adjetivos) escolhi 100, agrupadas em 6 temas (Deus e pessoas, Criação e natureza, O corpo, Casa e lugares, Palavras e ideias, Ações). O hebraico (a forma do dicionário), a frequência e a glosa em inglês vêm dos dados (S-001, S-003); a **escolha dos temas e os significados em português são rascunhos meus**, escritos a partir do texto completo de significado e uso de cada entrada do léxico (a glosa curta do Strong engana: *davar* aparece como "arrange", que é a raiz, e não o uso). Os verbos estão na forma do dicionário (a de "ele fez", Gesenius §30 e §39) e a lição avisa isso; os cartões usam o infinitivo.
+
+### D-046 · Transliterador próprio, validado contra a spec
+A transliteração acadêmica do Strong diverge da convenção do projeto (escreve *ab* onde a spec escreve *av*). Escrevi `scripts/content/translit.py` e o validei com `translit_selftest.py` contra **42 palavras da spec** (tabela 6.1, vocabulário 6.5 e palavras do versículo da tabela 6.4): 42 de 42. Regras: bet sem dagesh é v; chet é ch; he e alef finais mudos não se escrevem; patach furtivo é lido antes da letra (*ruach*); o vav inicial com ponto é *u*; kamatz ou patach + yod com shevá formam *ai* (*laila*); o shevá é vocal no começo da palavra, depois de vogal longa, sob letra dobrada e como o segundo de dois. **Não** escreve a dobra do dagesh forte (como na spec: *hashamayim*) e ignora a inconsistência da spec com apóstrofo e ts/tz (o teste compara sem apóstrofo e com tz). Os testes revelaram regras que faltavam (vav inicial, ai com kamatz, shevá depois do "e"), todas corrigidas. Toda leitura gerada é rascunho.
+
+### D-047 · Passagens de Gênesis vêm do OSHB
+`scripts/content/build_passages.py` extrai Gênesis 1:1-5, 1:14-15 e 1:26-27 (109 palavras) com as **partes de cada palavra** (prefixo, base, sufixo), lema e código de morfologia como o OSHB marca. O texto de 1:14-15 foi **conferido com o da spec: é o mesmo**, mas as fontes guardam os sinais combinantes em ordens diferentes (dagesh, vogal, ponto do shin), que o Unicode trata como equivalentes e aparecem iguais na tela. A conferência usa a equivalência canônica só para **comparar**; o texto guardado **nunca é normalizado nem reordenado** (regra do hebraico). Foram removidos a cantilação e o meteg (o projeto mostra só o niqqud). Isso fecha a pendência "conferir o texto de Gênesis 1:14-15 com uma edição confiável".
+
+### D-048 · Partículas e prefixos
+Preposições, conjunções e o marcador אֵת vêm do léxico (S-003). Os **prefixos** (artigo, vav, בְּ, לְ, כְּ, מִ) têm hebraico gerado de pontos de código e significado do Gesenius: §35 (artigo), §102 ("בְּ in, at, with. לְ towards, to, for. כְּ like, as, according to"), §101 e §102 (מִן "from, out of"), §104 (וְ "and"). **O léxico breve do STEPBible não foi usado** (D-041). A palavra אֱלֹהִים ficou de fora do exercício de gênero e número: a forma é plural, e um exercício de iniciantes sobre número precisaria de uma explicação própria. O baralho do marcador de objeto direto tem poucos cartões porque os versículos têm poucas ocorrências; ele **cresce sozinho** quando houver mais passagens (Fase 8).
+
+### D-049 · Glossário
+`/glossario`: Model puro (`searchGlossary` ignora maiúsculas e acentos latinos, mas **mantém os sinais hebraicos**, que também são combinantes), ViewModel com a busca e tela com `<dl>`, contador em região de status e link para o módulo de cada termo. 29 termos em linguagem simples (incluem os 13 da spec 6.8), todos rascunho.
+
+### D-050 · Exercícios gerados dos dados
+`buildChoiceQuiz` ganhou `candidates` por pergunta (para uma pergunta ter alternativas em hebraico e outra em português) e `extraWrongOptions` (respostas reais de conjuntos relacionados). Um defeito apareceu e foi corrigido: com conjuntos pequenos o sorteio das alternativas repetia opções; agora é determinístico e sem laço.
+

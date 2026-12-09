@@ -35,6 +35,12 @@ O conteúdo inicial foi reconstituído a partir da transcrição de uma aula (se
 - [ ] **Nível 1, Marcadores** (`signs.ts`): descrições do dagesh forte, dagesh leve, mapik, maqef, pontos do shin e do sin; o rafe foi omitido
 - [ ] **Nível 1, Lições** (`level1Lessons.ts`) e **fluxogramas** (`syllableFlowcharts.ts`): textos para crianças escritos a partir do Gesenius §5, §6, §8, §10, §12 a §14, §16 e §26; conferir sentido e exatidão
 
+- [ ] **Nível 2, Vocabulário** (`scripts/content/build_vocabulary.py`): os significados em português das 100 palavras e das 15 partículas, a escolha dos temas e as leituras automáticas
+- [ ] **Nível 2, Passagens** (`scripts/content/build_passages.py`): significados em português dos lemas de Gênesis 1:1-5, 1:14-15 e 1:26-27 e as leituras das palavras (transliterador próprio)
+- [ ] **Nível 2, Lições** (`level2Lessons.ts`, `level2GrammarLessons.ts`): artigo, objeto direto, preposições, conjunções, gênero e número; sentido dos prefixos (Gesenius §35, §101, §102, §104)
+- [ ] **Glossário** (`src/content/glossary/terms.ts`): as 29 definições
+- [x] ~~Texto de Gênesis 1:14-15 contra uma edição confiável~~ (conferido com o OSHB: mesmo texto, sinais em outra ordem; D-047)
+
 ## Lacunas conhecidas
 - Áudio de pronúncia: fora do escopo desta versão.
 - Versículos seguintes ao 1:15 (marcadores de objeto direto, lista de palavras com artigo): ainda sem texto.

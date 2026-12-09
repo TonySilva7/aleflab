@@ -34,6 +34,12 @@ Todo conteúdo em hebraico dos níveis 1 a 4, além da aula (spec 6.1 a 6.8), ve
 - **§26** ("uma sílaba normalmente começa com uma consoante"): lição de Vogais.
 - Ainda não usadas, já baixadas para os próximos níveis: §30, §35, §39, §40, §79, §80, §87, §89, §101, §102, §104, §111, §117, §119, §126, §128, §142.
 
+## Onde cada fonte foi usada
+- **S-001 (OSHB):** frequência das palavras na Bíblia Hebraica toda (vocabulário) e o texto, as partes e a morfologia de Gênesis 1:1-5, 1:14-15 e 1:26-27.
+- **S-003 (HebrewLexicon):** o hebraico da forma do dicionário, a glosa em inglês e o significado completo de cada palavra e partícula.
+- **S-004 (Gesenius):** os prefixos (§35, §101, §102, §104), o marcador de objeto direto (§117), gênero e número (§80, §87).
+- **S-002 (STEPBible):** não usado (ver as ressalvas).
+
 ## Como os dados foram obtidos
 Os arquivos das fontes são baixados para uma pasta temporária (nunca entram no repositório) e lidos por scripts; o resultado, com a fonte citada, é o que fica em `src/content/`. Quando a Wikisource limita as requisições (erro 429), espera-se e tenta-se de novo.
 

@@ -62,9 +62,9 @@ Siga a ordem. Cada fase começa com um plano e termina com os critérios de acei
 **Aceite:** fluxogramas navegáveis por teclado e legíveis no celular; todo item novo marcado como rascunho e listado em `content-todo.md`.
 
 ## Fase 6: Nível 2, Formação de palavras
-- [ ] Vocabulário inicial (cerca de 100 palavras, por tema), com significados em pt-BR como rascunho
-- [ ] Artigo, marcador de objeto direto (אֵת), preposições (incluindo as inseparáveis), conjunções, gênero e número
-- [ ] Glossário pesquisável (spec 6.8 e novos termos)
+- [x] Vocabulário inicial (cerca de 100 palavras, por tema), com significados em pt-BR como rascunho
+- [x] Artigo, marcador de objeto direto (אֵת), preposições (incluindo as inseparáveis), conjunções, gênero e número
+- [x] Glossário pesquisável (spec 6.8 e novos termos)
 
 ## Fase 7: Nível 3, Gramática bíblica
 - [ ] Substantivos, verbos, raízes trilíteras e construções sintáticas (provavelmente dividida em duas fases ao planejar)
