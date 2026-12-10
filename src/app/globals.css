@@ -186,7 +186,7 @@
   }
   50% {
     opacity: 0.45;
-    transform: translateY(8px) scaleX(0.82);
+    transform: translateY(3px) scaleX(0.85);
   }
 }
 

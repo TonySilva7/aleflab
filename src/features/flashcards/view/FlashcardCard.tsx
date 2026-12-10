@@ -35,7 +35,7 @@ function Back({ card }: { card: Card }) {
 }
 
 const FACE =
-  "relative flex h-full flex-col items-center justify-center gap-4 rounded-[2rem] border border-border p-8 shadow-[0_1px_2px_rgb(0_0_0/0.05),0_18px_40px_-18px_rgb(0_0_0/0.22)] [backface-visibility:hidden] [grid-area:1/1]";
+  "relative flex h-full flex-col items-center justify-center gap-4 rounded-[2rem] border border-border p-8 shadow-[0_1px_2px_rgb(0_0_0/0.05),0_10px_24px_-16px_rgb(0_0_0/0.16)] [backface-visibility:hidden] [grid-area:1/1]";
 
 const LABEL = "absolute start-6 top-6 rounded-full px-3 py-1 text-xs font-medium text-tone-ink";
 const HINT = "absolute bottom-6 text-xs tracking-wide text-muted-foreground";
@@ -76,7 +76,7 @@ function Turnable({ card, isFlipped, onFlip }: FlashcardCardProps) {
       >
         <span
           aria-hidden="true"
-          className={`absolute inset-x-8 -bottom-4 h-8 rounded-full bg-black/25 blur-xl ${isAnimated ? `card-ground-${direction}` : ""}`}
+          className={`absolute inset-x-8 -bottom-1 h-4 rounded-full bg-black/10 blur-lg ${isAnimated ? `card-ground-${direction}` : ""}`}
         />
         <span
           className={`relative grid aspect-[5/6] max-h-[42svh] w-full transition-transform duration-[650ms] ease-[cubic-bezier(0.4,0.15,0.2,1)] [transform-style:preserve-3d] motion-reduce:transition-none ${
