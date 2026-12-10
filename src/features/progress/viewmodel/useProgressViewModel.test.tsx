@@ -28,7 +28,11 @@ describe("useProgressViewModel", () => {
     activity.save(recordStudyDay(EMPTY_ACTIVITY, NOW));
 
     const { result } = renderHook(() => useProgressViewModel(curriculum, [deck]), {
-      wrapper: createProgressWrapper(progress, activity, { now: () => NOW }),
+      wrapper: createProgressWrapper({
+        progress: progress,
+        activity: activity,
+        clock: { now: () => NOW },
+      }),
     });
 
     expect(result.current.streak).toBe(1);
@@ -41,11 +45,11 @@ describe("useProgressViewModel", () => {
 
   it("is empty for a learner who did nothing yet", () => {
     const { result } = renderHook(() => useProgressViewModel(curriculum, [deck]), {
-      wrapper: createProgressWrapper(
-        new InMemoryProgressRepository(),
-        new InMemoryActivityRepository(),
-        { now: () => NOW },
-      ),
+      wrapper: createProgressWrapper({
+        progress: new InMemoryProgressRepository(),
+        activity: new InMemoryActivityRepository(),
+        clock: { now: () => NOW },
+      }),
     });
 
     expect(result.current).toMatchObject({ streak: 0, studyDays: 0, weakPoints: [] });

@@ -1,4 +1,5 @@
 import { render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import { aCurriculum, aLevel, aModule } from "@/features/curriculum/model/testing/builders";
 import { EMPTY_ACTIVITY, recordQuizResult, recordStudyDay } from "../model/ActivityLog";
@@ -31,7 +32,11 @@ function renderScreen(
   const activity = new InMemoryActivityRepository();
   setup(progress, activity);
   return render(<ProgressScreen curriculum={curriculum} decks={[deck]} />, {
-    wrapper: createProgressWrapper(progress, activity, { now: () => NOW }),
+    wrapper: createProgressWrapper({
+      progress: progress,
+      activity: activity,
+      clock: { now: () => NOW },
+    }),
   });
 }
 
@@ -77,5 +82,43 @@ describe("ProgressScreen", () => {
 
     const weak = screen.getByRole("region", { name: "Para reforçar" });
     expect(within(weak).getByRole("link", { name: "Alfabeto" })).toBeInTheDocument();
+  });
+});
+
+describe("ProgressScreen: starting over", () => {
+  const withProgress = (
+    progress: InMemoryProgressRepository,
+    activity: InMemoryActivityRepository,
+  ) => {
+    progress.save(
+      recordCardProgress(EMPTY_PROGRESS, aCardProgress({ cardId: "a", box: 5, right: 3 })),
+    );
+    activity.save(recordStudyDay(EMPTY_ACTIVITY, NOW));
+  };
+
+  it("asks before wiping, and keeps everything when the learner cancels", async () => {
+    const user = userEvent.setup();
+    renderScreen(withProgress);
+
+    await user.click(screen.getByRole("button", { name: "Zerar meu progresso" }));
+
+    const dialog = screen.getByRole("alertdialog", { name: "Quer mesmo apagar o seu progresso?" });
+    expect(within(dialog).getByRole("button", { name: "Cancelar" })).toHaveFocus();
+    await user.click(within(dialog).getByRole("button", { name: "Cancelar" }));
+    expect(screen.queryByRole("alertdialog")).not.toBeInTheDocument();
+    expect(screen.getByText("1 dia seguido")).toBeInTheDocument();
+  });
+
+  it("wipes everything on confirmation and shows the empty dashboard", async () => {
+    const user = userEvent.setup();
+    renderScreen(withProgress);
+    expect(screen.getByText("1 dia seguido")).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "Zerar meu progresso" }));
+    await user.click(screen.getByRole("button", { name: "Sim, apagar tudo" }));
+
+    expect(screen.getByRole("status")).toHaveTextContent("O seu progresso foi apagado");
+    expect(screen.getByText("0 dias seguidos")).toBeInTheDocument();
+    expect(screen.getByText(/Estude um cartão ou termine um quiz/)).toBeInTheDocument();
   });
 });

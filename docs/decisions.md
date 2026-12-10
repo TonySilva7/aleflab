@@ -263,3 +263,6 @@ O verso segue a frente (borda fina, etiqueta "Resposta", dica "Toque para voltar
 ### D-066 · O mesmo visual no quiz e na trilha
 Os tons ficaram em `src/shared/ui/tones.ts` (`toneAt`) e o visual limpo dos baralhos foi levado à trilha (cartões de módulo com a etiqueta "Disponível" no tom do nível e uma bolinha no título do nível), à lista de quizzes (selo com o número de perguntas), às opções de múltipla escolha (cartões; depois de responder, a certa fica em sálvia e a errada em argila, sempre com o texto "Resposta certa" ou "Sua resposta") e ao painel de feedback (sálvia se acertou, argila se errou).
 
+### D-067 · Começar do zero
+No fim de `/progresso` há a seção "Começar do zero": o botão "Zerar meu progresso" abre uma confirmação (`role="alertdialog"`, foco em "Cancelar") antes de apagar. Ao confirmar, os três repositórios (`aleflab:progress`, `aleflab:mistakes` e `aleflab:activity`) são salvos vazios, sem mudar as interfaces, e o painel recarrega do armazenamento. Se o navegador não deixar gravar, a tela avisa. A preferência de tema não é apagada.
+

@@ -1,11 +1,14 @@
 "use client";
 
 import Link from "next/link";
+import { useState } from "react";
 import type { Curriculum } from "@/features/curriculum/model/Curriculum";
 import type { Deck } from "@/features/flashcards/model/Card";
 import { ClientOnly } from "@/shared/components/ClientOnly";
 import type { LevelProgress, ModuleProgress } from "../model/progressOverview";
 import { useProgressViewModel } from "../viewmodel/useProgressViewModel";
+import { useResetProgressViewModel } from "../viewmodel/useResetProgressViewModel";
+import { ResetProgress } from "./ResetProgress";
 
 const percentText = (value: number | undefined): string =>
   value === undefined ? "ainda sem dados" : `${value}%`;
@@ -127,10 +130,27 @@ interface ProgressScreenProps {
   decks: readonly Deck[];
 }
 
+/** The dashboard and, below it, the way to start over. Wiping reloads the dashboard from storage. */
+function ProgressContent({ curriculum, decks }: ProgressScreenProps) {
+  const [resets, setResets] = useState(0);
+  const reset = useResetProgressViewModel(() => setResets((count) => count + 1));
+  return (
+    <div className="space-y-6">
+      <Dashboard key={resets} curriculum={curriculum} decks={decks} />
+      <ResetProgress
+        status={reset.status}
+        onAsk={reset.ask}
+        onCancel={reset.cancel}
+        onConfirm={reset.confirm}
+      />
+    </div>
+  );
+}
+
 export function ProgressScreen({ curriculum, decks }: ProgressScreenProps) {
   return (
     <ClientOnly fallback={<p className="text-muted-foreground">Carregando o seu progresso…</p>}>
-      <Dashboard curriculum={curriculum} decks={decks} />
+      <ProgressContent curriculum={curriculum} decks={decks} />
     </ClientOnly>
   );
 }
