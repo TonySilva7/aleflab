@@ -1,7 +1,7 @@
 import type { Card, Deck } from "@/features/flashcards/model/Card";
 import { nounState } from "@/features/hebrew/model/morphology";
 import { CONSTRUCT_CHAINS, ROOT_FAMILIES, STATE_NOUNS, VERB_EXAMPLES, VERBAL_CLAUSES } from "../level3/analysis";
-import { verbAudio } from "../audio/audioClips";
+import { passageWordAudio, verbAudio } from "../audio/audioClips";
 import { firstMeaning, mainPart } from "../passages/words";
 
 // Revisado por uma pessoa (D-071). Cards are calculated from the analysis of the Genesis
@@ -20,7 +20,7 @@ export const NOUN_STATES_DECK: Deck = {
   cards: STATE_NOUNS.flatMap(({ word }) => {
     const main = mainPart(word);
     const state = main && nounState(main);
-    return state ? [card("noun-states", word.id, { front: word.text, back: `${word.translit} · ${firstMeaning(word.meaning)} · estado ${state}` })] : [];
+    return state ? [card("noun-states", word.id, { front: word.text, back: `${word.translit} · ${firstMeaning(word.meaning)} · estado ${state}`, audio: passageWordAudio(word.translit) })] : [];
   }),
 };
 

@@ -1,5 +1,6 @@
 import type { Lesson, LessonBlock } from "@/features/lessons/model/Lesson";
 import { nounAgreement } from "@/features/hebrew/model/morphology";
+import { passageWordAudio } from "../audio/audioClips";
 import { AGREEMENT_NOUNS } from "../decks/level2Decks";
 import { PARTICLE_WORDS } from "../level2/particles";
 import { prefixesWithRole } from "../level2/prefixes";
@@ -33,6 +34,15 @@ const particleTable = (kind: "preposicao" | "conjuncao", caption: string): Lesso
   caption,
   headers: ["Palavra", "Leitura", "Quer dizer"],
   rows: PARTICLE_WORDS.filter((word) => word.kind === kind).map((word) => [word.hebrew, word.translit, word.meaning]),
+});
+
+/** The rows of the table of nouns and their form, each with the recording of its word, if there is one. */
+const AGREEMENT_ROWS = AGREEMENT_NOUNS.flatMap(({ word }) => {
+  const main = mainPart(word);
+  const agreement = main && nounAgreement(main);
+  return agreement
+    ? [{ row: [word.text, word.translit, firstMeaning(word.meaning) ?? "", `${agreement.gender}, ${agreement.number}`], audio: passageWordAudio(word.translit) }]
+    : [];
 });
 
 export const PREPOSITIONS_LESSON: Lesson = {
@@ -119,11 +129,8 @@ export const GENDER_NUMBER_LESSON: Lesson = {
       type: "table",
       caption: "Palavras de Gênesis e a sua forma",
       headers: ["Palavra", "Leitura", "Quer dizer", "Forma"],
-      rows: AGREEMENT_NOUNS.flatMap(({ word }) => {
-        const main = mainPart(word);
-        const agreement = main && nounAgreement(main);
-        return agreement ? [[word.text, word.translit, firstMeaning(word.meaning) ?? "", `${agreement.gender}, ${agreement.number}`]] : [];
-      }),
+      rows: AGREEMENT_ROWS.map(({ row }) => row),
+      audio: AGREEMENT_ROWS.map(({ audio }) => audio),
     },
   ],
 };

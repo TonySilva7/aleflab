@@ -1,5 +1,6 @@
 import type { Card, Deck } from "@/features/flashcards/model/Card";
 import { nounAgreement, roleOf } from "@/features/hebrew/model/morphology";
+import { passageWordAudio } from "../audio/audioClips";
 import { PARTICLE_WORDS } from "../level2/particles";
 import { prefixesWithRole } from "../level2/prefixes";
 import { VOCABULARY_WORDS } from "../level2/vocabulary";
@@ -9,7 +10,7 @@ import { firstMeaning, mainPart, partWithRole, uniqueByText, wordsWithRole, PASS
 // Revisado por uma pessoa (D-071). Cards are built from the generated vocabulary
 // and particles (S-001, S-003), from the prefixes (Gesenius, S-004) and from the words of the
 // Genesis passages (S-001). Portuguese meanings and readings are drafts.
-const card = (deckId: string, id: string, faces: { front: string; back: string; visual?: string }): Card => ({
+const card = (deckId: string, id: string, faces: { front: string; back: string; visual?: string; audio?: string }): Card => ({
   id: `${deckId}-${id}`,
   deckId,
   kind: "vocab",
@@ -57,7 +58,7 @@ export const ARTICLE_DECK: Deck = {
       const article = partWithRole(word, "artigo");
       const meaning = firstMeaning(word.meaning);
       return article && meaning
-        ? [card("article", word.id, { front: word.text, back: `${word.translit} · ${meaning} (com o artigo ${article.text})` })]
+        ? [card("article", word.id, { front: word.text, back: `${word.translit} · ${meaning} (com o artigo ${article.text})`, audio: passageWordAudio(word.translit) })]
         : [];
     }),
   ],
@@ -124,7 +125,7 @@ export const GENDER_NUMBER_DECK: Deck = {
     const main = mainPart(word);
     const agreement = main && nounAgreement(main);
     return agreement
-      ? [card("gender-number", word.id, { front: word.text, back: `${word.translit} · ${firstMeaning(word.meaning)} · ${agreement.gender}, ${agreement.number}` })]
+      ? [card("gender-number", word.id, { front: word.text, back: `${word.translit} · ${firstMeaning(word.meaning)} · ${agreement.gender}, ${agreement.number}`, audio: passageWordAudio(word.translit) })]
       : [];
   }),
 };

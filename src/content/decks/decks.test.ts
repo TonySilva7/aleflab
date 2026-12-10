@@ -128,3 +128,14 @@ describe("the verb deck", () => {
     expect(verbs?.cards.every((card) => card.audio?.startsWith("verbs/"))).toBe(true);
   });
 });
+
+describe("the decks of nouns of Genesis", () => {
+  it("play the recording on the cards of the words that have one, and only on those", () => {
+    const cards = DECKS.filter((deck) => ["article", "gender-number", "noun-states", "passage-words"].includes(deck.id)).flatMap((deck) => deck.cards);
+    const withAudio = cards.filter((card) => card.audio);
+
+    expect(withAudio.length).toBeGreaterThanOrEqual(14);
+    expect(withAudio.every((card) => card.audio?.startsWith("nouns/") || card.audio?.startsWith("verbs/"))).toBe(true);
+    expect(cards.filter((card) => card.back.startsWith("elohim")).every((card) => card.audio === undefined)).toBe(true);
+  });
+});

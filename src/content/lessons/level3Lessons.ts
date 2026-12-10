@@ -1,7 +1,7 @@
 import { nounState } from "@/features/hebrew/model/morphology";
 import type { Lesson, LessonBlock } from "@/features/lessons/model/Lesson";
 import { CONSTRUCT_CHAINS, ROOT_FAMILIES, STATE_NOUNS, VERB_EXAMPLES, VERBAL_CLAUSES } from "../level3/analysis";
-import { verbAudio } from "../audio/audioClips";
+import { passageWordAudio, verbAudio } from "../audio/audioClips";
 import { firstMeaning, mainPart } from "../passages/words";
 
 // Revisado por uma pessoa (D-071). Written for children from Gesenius' Hebrew Grammar (S-004), the OSHB
@@ -9,6 +9,13 @@ import { firstMeaning, mainPart } from "../passages/words";
 // sentence of the cited sections; every Hebrew word comes from the data. Needs human review
 // (docs/content-todo.md).
 const spaced = (root: string) => Array.from(root).join(" ");
+
+/** The rows of the table of nouns and their states, each with the recording of its word, if there is one. */
+const STATE_NOUN_ROWS = STATE_NOUNS.slice(0, 14).flatMap(({ word }) => {
+  const main = mainPart(word);
+  const state = main && nounState(main);
+  return state ? [{ row: [word.text, word.translit, firstMeaning(word.meaning) ?? "", state], audio: passageWordAudio(word.translit) }] : [];
+});
 
 export const NOUNS_LESSON: Lesson = {
   id: "nouns",
@@ -46,11 +53,8 @@ export const NOUNS_LESSON: Lesson = {
       type: "table",
       caption: "Substantivos de Gênesis e o estado de cada um",
       headers: ["Palavra", "Leitura", "Quer dizer", "Estado"],
-      rows: STATE_NOUNS.slice(0, 14).flatMap(({ word }) => {
-        const main = mainPart(word);
-        const state = main && nounState(main);
-        return state ? [[word.text, word.translit, firstMeaning(word.meaning) ?? "", state]] : [];
-      }),
+      rows: STATE_NOUN_ROWS.map(({ row }) => row),
+      audio: STATE_NOUN_ROWS.map(({ audio }) => audio),
     },
   ],
 };

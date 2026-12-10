@@ -1,5 +1,6 @@
 import type { Card, Deck } from "@/features/flashcards/model/Card";
 import { describePart, ROLE_LABELS, roleOf } from "@/features/hebrew/model/morphology";
+import { passageWordAudio } from "../audio/audioClips";
 import { firstMeaning, mainPart, uniqueByText, PASSAGE_WORDS } from "../passages/words";
 
 // Revisado por uma pessoa (D-071). Cards come from the OSHB analysis of the passages.
@@ -14,7 +15,7 @@ export const PASSAGE_WORDS_DECK: Deck = {
   cards: ANALYZED_WORDS.flatMap(({ word }): Card[] => {
     const main = mainPart(word);
     return main
-      ? [{ id: `passage-words-${word.id}`, deckId: "passage-words", kind: "vocab", front: word.text, back: `${word.translit} · ${firstMeaning(word.meaning)} · ${describePart(main)}` }]
+      ? [{ id: `passage-words-${word.id}`, deckId: "passage-words", kind: "vocab", front: word.text, back: `${word.translit} · ${firstMeaning(word.meaning)} · ${describePart(main)}`, audio: passageWordAudio(word.translit) }]
       : [];
   }),
 };

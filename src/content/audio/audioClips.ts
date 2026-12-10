@@ -37,8 +37,27 @@ export function verbAudio(translit: string): string | undefined {
   return (VERB_SLUGS as readonly string[]).includes(slug) ? `verbs/${slug}.mp3` : undefined;
 }
 
+/** The 14 nouns of Genesis 1:1-2 and 1:4-5 that have a recording, named like the verbs. */
+export const NOUN_SLUGS = [
+  "bereshit", "hashamayim", "haaretz", "vehaaretz", "tohu", "vavohu", "vechoshech",
+  "pene", "tehom", "veruach", "hamayim", "or", "haor", "hachoshech",
+] as const;
+
+export function nounAudio(translit: string): string | undefined {
+  const slug = audioSlug(translit);
+  return (NOUN_SLUGS as readonly string[]).includes(slug) ? `nouns/${slug}.mp3` : undefined;
+}
+
+/** The recording of a word of the readings (a verb or a noun), found by its transliteration. */
+export function passageWordAudio(translit: string): string | undefined {
+  return verbAudio(translit) ?? nounAudio(translit);
+}
+
 /** The recordings of the words of the readings, by name: a plain object, so a page can hand it to the screen. */
-export const WORD_AUDIO: Readonly<Record<string, string>> = Object.fromEntries(VERB_SLUGS.map((slug) => [slug, `verbs/${slug}.mp3`]));
+export const WORD_AUDIO: Readonly<Record<string, string>> = Object.fromEntries([
+  ...VERB_SLUGS.map((slug) => [slug, `verbs/${slug}.mp3`]),
+  ...NOUN_SLUGS.map((slug) => [slug, `nouns/${slug}.mp3`]),
+]);
 
 /** The Hebrew text of a passage, read slowly with pauses. */
 export function passageAudio(passageId: string): string {
