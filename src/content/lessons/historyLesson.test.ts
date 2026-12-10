@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { HISTORY_LESSON } from "./level1Lessons";
+import { HISTORY_LESSON } from "./historyLesson";
 
 describe("HISTORY_LESSON", () => {
   const table = HISTORY_LESSON.blocks.find((block) => block.type === "table");

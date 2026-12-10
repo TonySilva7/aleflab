@@ -59,7 +59,7 @@ describe("DECKS", () => {
   });
 });
 
-const LEVEL1_IDS = ["alphabet", "alphabet-finals", "consonant-families", "vowel-signs", "markers", "dagesh-context"];
+const LEVEL1_IDS = ["alphabet", "alphabet-finals", "consonant-families", "begadkefat-sounds", "vowel-signs", "markers", "dagesh-context"];
 const LEVEL2_IDS = ["vocab-pessoas", "vocab-natureza", "vocab-corpo", "vocab-lugares", "vocab-ideias", "vocab-acoes", "article", "object-marker", "prepositions", "conjunctions", "gender-number"];
 const LEVEL3_IDS = ["noun-states", "construct-chains", "verb-forms", "roots", "verbal-clauses"];
 const LEVEL4_IDS = ["passage-words"];

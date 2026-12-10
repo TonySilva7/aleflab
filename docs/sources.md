@@ -22,6 +22,11 @@ Todo conteúdo em hebraico dos níveis 1 a 4, além da aula (spec 6.1 a 6.8), ve
 | **Kalam** (Indian Type Foundry), via Google Fonts | SIL Open Font License 1.1 (`google/fonts`, `ofl/kalam`) | Texto curto em português dos cartões e dos quizzes (D-068) |
 | **Cardo** | SIL Open Font License 1.1 | Hebraico (D-014) |
 
+## Áudio da pronúncia
+| Conteúdo | Origem | Licença |
+|---|---|---|
+| 22 consoantes, 12 sons das begadkefat e 3 leituras de Gênesis (`public/audio/`) | Fornecidos pelo responsável pelo projeto (os originais ficam fora do repositório) | **A confirmar.** Antes de tornar o repositório ou o site divulgados, registrar aqui quem gravou ou gerou os áudios, com que ferramenta ou voz, e sob que licença |
+
 ## Ressalvas
 - **Significados em inglês → pt-BR:** léxicos como S-003 trazem glosas em inglês. A tradução para o português é nossa, portanto **rascunho**, e a glosa original é citada no item.
 - **Dados gerados por IA:** o README do S-002 informa que seus conjuntos de nomes próprios e de conceitos foram criados com IA. **Não usar esses conjuntos** sem verificar cada item em outra fonte.

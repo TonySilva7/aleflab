@@ -36,3 +36,34 @@ describe("FlashcardCard back", () => {
     expect(container.querySelector("img[src$='/emoji/1f411.svg']")).not.toBeNull();
   });
 });
+
+describe("FlashcardCard audio", () => {
+  const withAudio = card({ back: "alef · Quase sem som.", audio: "letters/alef.mp3" });
+
+  it("does not offer the recording before the card is turned, so the name is not given away", () => {
+    render(<FlashcardCard card={withAudio} isFlipped={false} onFlip={() => undefined} />);
+
+    expect(screen.queryByRole("button", { name: /Ouvir a pronúncia/ })).not.toBeInTheDocument();
+  });
+
+  it("offers the recording once the card is turned", () => {
+    render(<FlashcardCard card={withAudio} isFlipped onFlip={() => undefined} />);
+
+    expect(
+      screen.getByRole("button", { name: "Ouvir a pronúncia: alef · Quase sem som." }),
+    ).toBeInTheDocument();
+  });
+
+  it("offers nothing for a card that has no recording", () => {
+    render(<FlashcardCard card={card()} isFlipped onFlip={() => undefined} />);
+
+    expect(screen.queryByRole("button", { name: /Ouvir a pronúncia/ })).not.toBeInTheDocument();
+  });
+
+  it("keeps the listen button outside the button that turns the card", () => {
+    render(<FlashcardCard card={withAudio} isFlipped onFlip={() => undefined} />);
+
+    const listen = screen.getByRole("button", { name: /Ouvir a pronúncia/ });
+    expect(listen.closest("button[aria-expanded]")).toBeNull();
+  });
+});

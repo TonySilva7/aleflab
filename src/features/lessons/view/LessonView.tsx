@@ -1,5 +1,6 @@
 import { Hebrew } from "@/shared/components/Hebrew";
 import { MixedText } from "@/shared/components/MixedText";
+import { PlayButton } from "@/shared/components/PlayButton";
 import { WordVisual } from "@/shared/components/WordVisual";
 import { isHebrewOnly } from "@/shared/lib/isHebrewOnly";
 import type { CalloutKind, Lesson, LessonBlock } from "../model/Lesson";
@@ -53,6 +54,11 @@ function Block({ block }: { block: LessonBlock }) {
             <caption className="pb-2 text-start font-medium">{block.caption}</caption>
             <thead>
               <tr>
+                {block.audio && (
+                  <th scope="col" className="w-12 border-b border-border p-1 text-start">
+                    <span className="sr-only">Ouvir</span>
+                  </th>
+                )}
                 {block.icons && (
                   <th scope="col" className="w-10 border-b border-border p-1 text-start">
                     <span className="sr-only">Imagem</span>
@@ -68,6 +74,17 @@ function Block({ block }: { block: LessonBlock }) {
             <tbody>
               {block.rows.map((row, rowIndex) => (
                 <tr key={row.join("|")}>
+                  {block.audio && (
+                    <td className="border-b border-border p-1 align-middle">
+                      {block.audio[rowIndex] && (
+                        <PlayButton
+                          src={block.audio[rowIndex]}
+                          label={`Ouvir a pronúncia: ${row.join(", ")}`}
+                          className="size-8"
+                        />
+                      )}
+                    </td>
+                  )}
                   {block.icons && (
                     <td className="border-b border-border p-1 align-middle">
                       {block.icons[rowIndex] && (

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Hebrew } from "@/shared/components/Hebrew";
 import { MixedText } from "@/shared/components/MixedText";
+import { PlayButton } from "@/shared/components/PlayButton";
 import { WordVisual } from "@/shared/components/WordVisual";
 import type { Card } from "../model/Card";
 import { hasHebrewFront } from "../model/hasHebrewFront";
@@ -69,7 +70,7 @@ function Turnable({ card, isFlipped, onFlip }: FlashcardCardProps) {
   const isAnimated = isFlipped || hasTurned;
   const direction = isFlipped ? "a" : "b";
   return (
-    <div className="mx-auto w-full max-w-sm [perspective:1400px]">
+    <div className="relative mx-auto w-full max-w-sm [perspective:1400px]">
       <button
         type="button"
         ref={focusWithoutScrolling}
@@ -111,6 +112,15 @@ function Turnable({ card, isFlipped, onFlip }: FlashcardCardProps) {
         </span>
         <span className="sr-only"> Pressione Espaço ou Enter para virar o cartão.</span>
       </button>
+      {/* Outside the card button (a button cannot hold a button), over its top corner, and only
+          once the answer is shown: hearing the name would give the answer away. */}
+      {card.audio && isFlipped && (
+        <PlayButton
+          src={card.audio}
+          label={`Ouvir a pronúncia: ${card.back}`}
+          className="card-audio absolute end-5 top-5 z-10"
+        />
+      )}
       <div role="status" className="sr-only">
         {isFlipped && `Verso: ${card.back}`}
       </div>

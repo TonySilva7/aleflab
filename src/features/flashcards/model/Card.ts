@@ -15,6 +15,8 @@ export interface Card {
   readonly kind: CardKind;
   /** A picture that helps to remember the meaning, shown on the back (a name in public/emoji). */
   readonly visual?: string;
+  /** A recording of the pronunciation, played from the back (a path inside public/audio). */
+  readonly audio?: string;
 }
 
 export interface Deck {

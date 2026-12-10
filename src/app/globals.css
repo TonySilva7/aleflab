@@ -191,7 +191,21 @@
   }
 }
 
+@keyframes card-audio {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
+  /* The listen button appears once the card has finished turning. */
+  .card-audio {
+    animation: card-audio 250ms ease-out 450ms backwards;
+  }
+
   .card-pop {
     animation: card-pop 300ms ease-out;
   }

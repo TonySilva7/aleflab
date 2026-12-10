@@ -24,7 +24,7 @@ export const MODULES: readonly Module[] = [
     summary: "Descubra que as letras formam famílias, como as guturais, e o que cada família tem de especial.",
     status: "revisado",
     sourceIds: ["S-004", "S-005"],
-    deckIds: ["consonant-families"],
+    deckIds: ["consonant-families", "begadkefat-sounds"],
     quizIds: ["consonants"],
     lessonIds: ["consonants"],
     flowchartIds: [],

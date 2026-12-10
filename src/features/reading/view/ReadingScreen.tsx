@@ -2,6 +2,7 @@
 
 import type { Passage } from "@/features/hebrew/model/Passage";
 import type { ReadingNote } from "../model/ReadingNote";
+import { PlayButton } from "@/shared/components/PlayButton";
 import { useReadingViewModel } from "../viewmodel/useReadingViewModel";
 import { HighlightLegend } from "./HighlightLegend";
 import { ReadingControls } from "./ReadingControls";
@@ -12,14 +13,23 @@ interface ReadingScreenProps {
   passage: Passage;
   notes: readonly ReadingNote[];
   translation?: string;
+  /** A recording of the passage read slowly (a path inside public/audio). */
+  audio?: string;
 }
 
-export function ReadingScreen({ passage, notes, translation }: ReadingScreenProps) {
+export function ReadingScreen({ passage, notes, translation, audio }: ReadingScreenProps) {
   const viewModel = useReadingViewModel(passage, notes, translation);
   const isChecking = viewModel.mode === "check";
   return (
     <div className="space-y-6">
       <h1 className="text-3xl font-semibold tracking-tight">{viewModel.title}</h1>
+      {audio && (
+        <PlayButton
+          src={audio}
+          label={`Ouvir a leitura de ${viewModel.title}, devagar`}
+          text="Ouvir a leitura"
+        />
+      )}
       <ReadingControls
         mode={viewModel.mode}
         layers={viewModel.layers}
