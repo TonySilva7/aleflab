@@ -10,10 +10,11 @@ public/audio/. For each file it:
      stays within 0.1 dB of the originals) and drops all metadata.
 
 Needs ffmpeg and ffprobe. Usage:
-    python3 -I scripts/audio/process_audio.py <originals> <output> [--vowels <folder>] [--verbs <folder>]
+    python3 -I scripts/audio/process_audio.py <originals> <output> [--vowels <folder>] [--verbs <folder>] [--nouns <folder>]
 Example:
     python3 -I scripts/audio/process_audio.py ~/Downloads/audios-hebraico public/audio \\
-        --vowels ~/Downloads/hebraico-vogais-todas-v4 --verbs ~/Downloads/hebraico-verbos-genesis-v2
+        --vowels ~/Downloads/hebraico-vogais-todas-v4 --verbs ~/Downloads/hebraico-verbos-genesis-v3 \\
+        --nouns ~/Downloads/hebraico-substantivos-genesis-v1
 """
 import os
 import argparse
@@ -143,10 +144,19 @@ def verb_jobs(verbs, out):
         yield os.path.join(verbs, name), os.path.join(out, "verbs", f"{slug}.mp3")
 
 
-def main(source, out, vowels=None, verbs=None):
+def noun_jobs(nouns, out):
+    """The 14 nouns of Genesis 1:1-2 and 1:4-5, named like the verbs: the transliteration without the apostrophe."""
+    names = sorted(f for f in os.listdir(nouns) if re.match(r"\d\d-.*\.mp3$", f))
+    assert len(names) == 14, f"expected 14 noun files, found {len(names)}"
+    for name in names:
+        slug = re.sub(r"^\d\d-", "", name[:-4]).replace("-", "")
+        yield os.path.join(nouns, name), os.path.join(out, "nouns", f"{slug}.mp3")
+
+
+def main(source, out, vowels=None, verbs=None, nouns=None):
     total_in = total_out = 0
     with tempfile.TemporaryDirectory() as tmp:
-        all_jobs = list(jobs(source, out)) + (list(vowel_jobs(vowels, out)) if vowels else []) + (list(verb_jobs(verbs, out)) if verbs else [])
+        all_jobs = list(jobs(source, out)) + (list(vowel_jobs(vowels, out)) if vowels else []) + (list(verb_jobs(verbs, out)) if verbs else []) + (list(noun_jobs(nouns, out)) if nouns else [])
         for source_file, target in all_jobs:
             trimmed = os.path.join(tmp, "trimmed.wav")
             trim_start(source_file, trimmed)
@@ -163,5 +173,6 @@ if __name__ == "__main__":
     parser.add_argument("out")
     parser.add_argument("--vowels")
     parser.add_argument("--verbs")
+    parser.add_argument("--nouns")
     arguments = parser.parse_args()
-    main(arguments.source, arguments.out, arguments.vowels, arguments.verbs)
+    main(arguments.source, arguments.out, arguments.vowels, arguments.verbs, arguments.nouns)
