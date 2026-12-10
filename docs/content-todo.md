@@ -55,7 +55,7 @@ O conteúdo inicial foi reconstituído a partir da transcrição de uma aula (se
 
 - [x] **Imagens do vocabulário** (`src/content/level2/visuals.ts`): revisar qual desenho acompanha cada palavra (66 de 100) e se algum ilustra mal o significado em contexto bíblico (por exemplo, "espírito; vento" com o desenho do vento)
 
-- [ ] **Áudios** (`public/audio/`): (1) registrar a origem e a licença em `docs/sources.md`; (2) conferir de ouvido se cada arquivo corresponde ao nome (o tratamento seguiu a ordem dos arquivos: 22 consoantes, begadkefat com/sem dagesh, 3 passagens); (3) conferir como os sons suaves estão escritos nos cartões das begadkefat (gh, dh, th, vindos dos nomes dos arquivos; ch e f seguem a convenção do site); (4) as vogais seguiram a numeração e os nomes dos arquivos (01 qamets, 02 patah...); as 4 variantes (tsere com yod, hiriq com yod, holam com vav, kamatz hatuf) não foram usadas porque o site ainda não as ensina
+- [ ] **Áudios** (`public/audio/`): (1) a origem está registrada (gravados por um familiar do responsável, professor de idiomas); **falta a autorização por escrito** para o uso e a publicação pública e a licença, em `docs/sources.md`; (2) conferir de ouvido se cada arquivo corresponde ao nome (o tratamento seguiu a ordem dos arquivos: 22 consoantes, begadkefat com/sem dagesh, 3 passagens); (3) conferir como os sons suaves estão escritos nos cartões das begadkefat (gh, dh, th, vindos dos nomes dos arquivos; ch e f seguem a convenção do site); (4) as vogais seguiram a numeração e os nomes dos arquivos (01 qamets, 02 patah...); as 4 variantes (tsere com yod, hiriq com yod, holam com vav, kamatz hatuf) não foram usadas porque o site ainda não as ensina
 
 ## Lacunas conhecidas
 - Áudio de pronúncia: fora do escopo desta versão.
