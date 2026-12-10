@@ -30,11 +30,13 @@ function freshState(quiz: Quiz): QuizState {
   return { session: startQuiz(quiz), mistakesAdded: 0, hasSaveError: false };
 }
 
+const NOTHING_SAVED = { mistakesAdded: 0, hasSaveError: false } as const;
+
 /** Turns the wrong answers into "Meus erros" cards; nothing is written when there is nothing new. */
 function saveMistakes(session: QuizSession, repository: MistakesRepository) {
   const existing = repository.load();
   const merged = mergeMistakeCards(existing, buildMistakeCards(session));
-  if (merged.length === existing.length) return { mistakesAdded: 0, hasSaveError: false };
+  if (merged.length === existing.length) return NOTHING_SAVED;
   return {
     mistakesAdded: merged.length - existing.length,
     hasSaveError: !repository.save(merged).ok,
@@ -77,7 +79,16 @@ export function useQuizViewModel(quiz: Quiz) {
   const [state, setState] = useState(() => freshState(quiz));
 
   const submit = (answer: Answer) => {
-    setState({ ...state, session: submitAnswer(state.session, answer) });
+    const session = submitAnswer(state.session, answer);
+    // A wrong answer becomes a card at once, not when the quiz ends: the learner may leave before.
+    const isNewMistake = wrongResults(session).length > wrongResults(state.session).length;
+    const saved = isNewMistake ? saveMistakes(session, repository) : NOTHING_SAVED;
+    setState({
+      ...state,
+      session,
+      mistakesAdded: state.mistakesAdded + saved.mistakesAdded,
+      hasSaveError: state.hasSaveError || saved.hasSaveError,
+    });
   };
 
   const next = () => {
@@ -87,7 +98,7 @@ export function useQuizViewModel(quiz: Quiz) {
       const { correct, total } = scoreOf(session);
       activity.recordQuiz({ quizId: session.quiz.id, correct, total });
     }
-    setState({ ...state, session, ...(justFinished ? saveMistakes(session, repository) : {}) });
+    setState({ ...state, session });
   };
 
   const restart = () => setState(freshState(quiz));

@@ -111,13 +111,31 @@ describe("useQuizViewModel", () => {
     expect(repository.load().map((card) => card.id)).toEqual(["mistake-q1"]);
   });
 
-  it("does not save anything before the quiz is finished", () => {
+  it("saves a wrong answer at once, so it is kept even if the learner leaves before the end", () => {
     const { result } = renderViewModel();
 
     act(() => result.current.submit(wrong));
-    act(() => result.current.next());
+
+    expect(repository.load().map((card) => card.id)).toEqual(["mistake-q1"]);
+    expect(result.current.isFinished).toBe(false);
+  });
+
+  it("saves nothing for a right answer", () => {
+    const { result } = renderViewModel();
+
+    act(() => result.current.submit(right));
 
     expect(repository.load()).toEqual([]);
+  });
+
+  it("counts a mistake only once, when the same question is answered again", () => {
+    const { result } = renderViewModel();
+    act(() => result.current.submit(wrong));
+
+    act(() => result.current.submit(right));
+
+    expect(repository.load()).toHaveLength(1);
+    expect(result.current.mistakesAdded).toBe(1);
   });
 
   it("does not duplicate a mistake that is already in 'Meus erros'", () => {

@@ -284,3 +284,6 @@ Lição "Um pouco de história do hebraico escrito" no módulo Alfabeto, com **c
 ### D-073 · Divisor automático de sílabas: não feito
 O item era opcional ("dados curados vencem"). Nenhuma tela o usaria: as lições, os quizzes e os fluxogramas usam as divisões curadas (D-003), e o padrão de engenharia proíbe abstração sem uso concreto (YAGNI). Se um dia houver uma tela em que a pessoa digita ou escolhe uma palavra qualquer para dividir, vale reabrir, validando contra as palavras curadas.
 
+### D-074 · Dois defeitos achados no site publicado
+(1) **Quebra de linha no verso do cartão:** ao pôr a imagem acima do texto (D-069), o verso virou uma coluna flexível, e o `MixedText` devolve pedaços soltos (texto e hebraico), então cada pedaço ganhou a sua linha e os parênteses se separaram do hebraico. O texto agora fica num único envoltório; um teste garante que o envoltório não é flexível. (2) **"Meus erros" só recebia os erros ao terminar o quiz:** quem errava e saía antes da última pergunta não ganhava cartão, ao contrário do que o texto da tela promete. Agora cada resposta errada vira cartão **na hora** (sem duplicar), e o aviso do resultado continua contando as perguntas adicionadas.
+
