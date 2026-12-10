@@ -241,3 +241,8 @@ O lint pegou uma mutação de variável durante a renderização no ViewModel (c
 ### D-060 · Fora da Fase 9
 A linha do tempo não foi feita: só confirmei uma fato com fonte (Gesenius §7: os sinais de vogal foram desenvolvidos entre os séculos VI e VII d.C.), pouco para uma linha do tempo. O divisor automático de sílabas (opcional) também ficou de fora.
 
+## Decisões da Fase 10 (parcial)
+
+### D-061 · Rotas `.html` e arquivos de implantação
+Mantido `trailingSlash: false`; o Nginx usa `try_files $uri $uri.html $uri/ =404` (receita oficial do Next, `docs/app/guides/static-exports`). `/dev/hebrew` removida (D-018) e favicon `src/app/icon.svg` (a letra alef, escrita como entidade `&#x5D0;`). `Dockerfile` (Node 26 + `nginx-unprivileged`, porta 8080), `docker-compose.yml` e `deploy/k8s/` foram escritos **sem ser executados**. Falta: Lighthouse, README final, teste das receitas.
+

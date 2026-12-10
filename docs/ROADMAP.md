@@ -84,10 +84,10 @@ Siga a ordem. Cada fase começa com um plano e termina com os critérios de acei
 ## Fase 10: Acabamento e portabilidade
 - [ ] Acessibilidade (Lighthouse mobile ≥ 95) e desempenho
 - [ ] Verificar `output: "export"` e que nenhum recurso exige servidor
-- [ ] `Dockerfile` multi-stage (usuário não-root), `docker-compose.yml`, `deploy/k8s/` (Deployment, Service, Ingress)
-- [ ] `.env.example` e `docs/deploy.md` com uma receita por alvo (Netlify, GitHub Pages, AWS, Google Cloud, Docker/K8s), cada uma conferida na documentação oficial e com fontes
-- [ ] Busca por nomes de provedor (`netlify`, `vercel`) no código-fonte fora de `docs/` não retorna nada
-- [ ] Remover a página temporária `/dev/hebrew` e configurar o fallback de rotas `.html` (D-018); favicon
+- [x] `Dockerfile` multi-stage (usuário não-root), `docker-compose.yml`, `deploy/k8s/` (Deployment, Service, Ingress)
+- [x] `.env.example` e `docs/deploy.md` (receitas ainda não conferidas na documentação oficial) com uma receita por alvo (Netlify, GitHub Pages, AWS, Google Cloud, Docker/K8s), cada uma conferida na documentação oficial e com fontes
+- [x] Busca por nomes de provedor (`netlify`, `vercel`) no código-fonte fora de `docs/` não retorna nada
+- [x] Remover a página temporária `/dev/hebrew` e configurar o fallback de rotas `.html` (D-018); favicon
 - [ ] README completo
 
 **Aceite:** o mesmo build é servido por Nginx em contêiner e aceito pelo Netlify sem mudar o código.

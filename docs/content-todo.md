@@ -46,6 +46,8 @@ O conteúdo inicial foi reconstituído a partir da transcrição de uma aula (se
 - [ ] **Nível 4** (`src/content/reading/notes.ts`, `translations.ts`, `level4Lessons.ts`, `level4Decks.ts`, `level4Quizzes.ts`): anotações "o que observar" das palavras da tabela 6.4, a tradução livre de Gênesis 1:14-15 (da spec), as lições de leitura e de análise e as dicas de cada destaque
 - [ ] **Passagens sem tradução** (Gênesis 1:1-5 e 1:26-27): decidir se e de onde virá uma tradução de versículo (uma tradução pública citada, com licença conferida)
 
+- [ ] **Implantação:** executar `docker build`/`docker compose up` e conferir as receitas de `docs/deploy.md` (Netlify, GitHub Pages, AWS, Google Cloud) na documentação oficial; rodar Lighthouse mobile (meta ≥ 95)
+
 ## Lacunas conhecidas
 - Áudio de pronúncia: fora do escopo desta versão.
 - Versículos seguintes ao 1:15 (marcadores de objeto direto, lista de palavras com artigo): ainda sem texto.

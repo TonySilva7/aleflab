@@ -1,0 +1,17 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: aleflab
+spec:
+  # ingressClassName: nginx   # set the class your cluster uses
+  rules:
+    - host: aleflab.example.com # replace with your domain
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: aleflab
+                port:
+                  number: 80
