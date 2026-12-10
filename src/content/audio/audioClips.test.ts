@@ -6,8 +6,9 @@ import { PASSAGE_WORDS } from "../passages/words";
 import { LETTERS } from "../level1/alphabet";
 import { VOWEL_SIGNS } from "../level1/signs";
 import { BEGADKEFAT_SOUNDS } from "../level1/begadkefatSounds";
+import { VOCABULARY_WORDS } from "../level2/vocabulary";
 import { VERB_EXAMPLES } from "../level3/analysis";
-import { BEGADKEFAT_IDS, NOUN_SLUGS, VERB_SLUGS, WORD_AUDIO, begadkefatAudio, letterAudio, nounAudio, passageAudio, passageWordAudio, verbAudio, vowelAudio } from "./audioClips";
+import { BEGADKEFAT_IDS, NOUN_SLUGS, VERB_SLUGS, WORD_AUDIO, begadkefatAudio, letterAudio, nounAudio, passageAudio, passageWordAudio, verbAudio, vocabularyAudio, vowelAudio } from "./audioClips";
 
 const fileOf = (path: string | undefined) => join(process.cwd(), "public", "audio", path ?? "missing");
 
@@ -51,8 +52,9 @@ describe("audio clips", () => {
       ...PASSAGES.map((passage) => passageAudio(passage.id)),
       ...VERB_SLUGS.map((slug) => verbAudio(slug)),
       ...NOUN_SLUGS.map((slug) => nounAudio(slug)),
+      ...VOCABULARY_WORDS.map((word) => vocabularyAudio(word.id)),
     ];
-    const shipped = ["letters", "begadkefat", "vowels", "passages", "verbs", "nouns"].flatMap((dir) => readdirSync(fileOf(dir)).map((name) => `${dir}/${name}`));
+    const shipped = ["letters", "begadkefat", "vowels", "passages", "verbs", "nouns", "vocabulary"].flatMap((dir) => readdirSync(fileOf(dir)).map((name) => `${dir}/${name}`));
 
     expect(shipped.sort()).toEqual([...new Set(used)].sort());
   });
@@ -81,17 +83,24 @@ describe("audio clips", () => {
     expect(passageWordAudio("elohim")).toBeUndefined();
   });
 
+  it("has a recording for each of the 100 words of the vocabulary, found by the Strong number", () => {
+    expect(VOCABULARY_WORDS).toHaveLength(100);
+    expect(VOCABULARY_WORDS.every((word) => existsSync(fileOf(vocabularyAudio(word.id))))).toBe(true);
+    expect(vocabularyAudio("H430")).toBe("vocabulary/H430.mp3");
+    expect(vocabularyAudio("H0")).toBeUndefined();
+  });
+
   it("has a recording for every passage that can be read", () => {
     expect(PASSAGES.every((passage) => existsSync(fileOf(passageAudio(passage.id))))).toBe(true);
   });
 
-  it("keeps the files small: every letter clip under 10 KB and the whole folder under 1 MB", async () => {
+  it("keeps the files small: every letter clip under 10 KB and the whole folder under 2 MB", async () => {
     const { statSync, readdirSync } = await import("node:fs");
     const size = (path: string) => statSync(fileOf(path)).size;
     const all = (dir: string) => readdirSync(fileOf(dir)).map((name) => `${dir}/${name}`);
 
     expect(LETTERS.every((letter) => size(letterAudio(letter.id) ?? "") < 10 * 1024)).toBe(true);
-    expect(["letters", "begadkefat", "vowels", "passages", "verbs", "nouns"].flatMap(all).reduce((sum, path) => sum + size(path), 0)).toBeLessThan(1024 * 1024);
+    expect(["letters", "begadkefat", "vowels", "passages", "verbs", "nouns", "vocabulary"].flatMap(all).reduce((sum, path) => sum + size(path), 0)).toBeLessThan(2 * 1024 * 1024);
   });
 });
 

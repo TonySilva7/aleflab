@@ -1,6 +1,6 @@
 import type { Card, Deck } from "@/features/flashcards/model/Card";
 import { nounAgreement, roleOf } from "@/features/hebrew/model/morphology";
-import { passageWordAudio } from "../audio/audioClips";
+import { passageWordAudio, vocabularyAudio } from "../audio/audioClips";
 import { PARTICLE_WORDS } from "../level2/particles";
 import { prefixesWithRole } from "../level2/prefixes";
 import { VOCABULARY_WORDS } from "../level2/vocabulary";
@@ -39,6 +39,7 @@ export const VOCABULARY_DECKS: readonly Deck[] = VOCABULARY_THEMES.map((theme) =
         front: word.hebrew,
         back: `${word.translit} · ${word.meaning}${word.kind === "verbo" ? " (verbo)" : ""}`,
         visual: visualOf(word.id),
+        audio: vocabularyAudio(word.id),
       }),
     ),
   };

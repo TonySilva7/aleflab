@@ -2,6 +2,7 @@
 // The values are paths inside public/audio, without the base path of the site.
 import { audioSlug } from "@/shared/lib/audioSlug";
 import { LETTERS } from "../level1/alphabet";
+import { VOCABULARY_WORDS } from "../level2/vocabulary";
 import { VOWEL_SIGNS } from "../level1/signs";
 
 /** The six letters with a hard and a soft sound, in the order of the alphabet. */
@@ -27,6 +28,11 @@ const VOWEL_AUDIO_ALIASES: Readonly<Record<string, string>> = { sheva: "hatef-se
 export function vowelAudio(signId: string): string | undefined {
   if (!VOWEL_SIGNS.some((sign) => sign.id === signId)) return undefined;
   return `vowels/${VOWEL_AUDIO_ALIASES[signId] ?? signId}.mp3`;
+}
+
+/** Every word of the vocabulary (100) has a recording, found by its Strong number, which is unique. */
+export function vocabularyAudio(wordId: string): string | undefined {
+  return VOCABULARY_WORDS.some((word) => word.id === wordId) ? `vocabulary/${wordId}.mp3` : undefined;
 }
 
 /** The 17 verb forms of Genesis 1 that have a recording, by their transliteration without the apostrophe. */

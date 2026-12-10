@@ -11,6 +11,65 @@ const CALLOUT_TITLES: Readonly<Record<CalloutKind, string>> = {
   excecao: "Exceção",
 };
 
+type TableBlock = Extract<LessonBlock, { type: "table" }>;
+
+/** A table of the lesson. A column on the left holds the recording and the picture of a row, when it has any. */
+function LessonTable({ block }: { block: TableBlock }) {
+  return (
+    <div className="overflow-x-auto">
+      <table className="w-full border-collapse text-sm">
+        <caption className="pb-2 text-start font-medium">{block.caption}</caption>
+        <thead>
+          <tr>
+            {(block.audio || block.icons) && (
+              <th scope="col" className="border-b border-border p-1 text-start">
+                <span className="sr-only">{block.audio ? "Ouvir" : "Imagem"}</span>
+              </th>
+            )}
+            {block.headers.map((header) => (
+              <th key={header} scope="col" className="border-b border-border p-2 text-start">
+                {header}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {block.rows.map((row, rowIndex) => (
+            <tr key={row.join("|")}>
+              {(block.audio || block.icons) && (
+                <td className="border-b border-border p-1 align-middle">
+                  {/* The recording and the picture of the word share one narrow column. */}
+                  <div className="flex items-center gap-1">
+                    {block.audio?.[rowIndex] && (
+                      <PlayButton
+                        src={block.audio[rowIndex]}
+                        label={`Ouvir a pronúncia: ${row.join(", ")}`}
+                        className="size-8"
+                      />
+                    )}
+                    {block.icons?.[rowIndex] && (
+                      <WordVisual code={block.icons[rowIndex]} size="sm" />
+                    )}
+                  </div>
+                </td>
+              )}
+              {row.map((cell, index) => (
+                <td key={index} className="border-b border-border p-2 align-top">
+                  {isHebrewOnly(cell) ? (
+                    <Hebrew className="text-center text-4xl">{cell}</Hebrew>
+                  ) : (
+                    <MixedText>{cell}</MixedText>
+                  )}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 function Block({ block }: { block: LessonBlock }) {
   switch (block.type) {
     case "heading":
@@ -48,65 +107,7 @@ function Block({ block }: { block: LessonBlock }) {
         </figure>
       );
     case "table":
-      return (
-        <div className="overflow-x-auto">
-          <table className="w-full border-collapse text-sm">
-            <caption className="pb-2 text-start font-medium">{block.caption}</caption>
-            <thead>
-              <tr>
-                {block.audio && (
-                  <th scope="col" className="w-12 border-b border-border p-1 text-start">
-                    <span className="sr-only">Ouvir</span>
-                  </th>
-                )}
-                {block.icons && (
-                  <th scope="col" className="w-10 border-b border-border p-1 text-start">
-                    <span className="sr-only">Imagem</span>
-                  </th>
-                )}
-                {block.headers.map((header) => (
-                  <th key={header} scope="col" className="border-b border-border p-2 text-start">
-                    {header}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {block.rows.map((row, rowIndex) => (
-                <tr key={row.join("|")}>
-                  {block.audio && (
-                    <td className="border-b border-border p-1 align-middle">
-                      {block.audio[rowIndex] && (
-                        <PlayButton
-                          src={block.audio[rowIndex]}
-                          label={`Ouvir a pronúncia: ${row.join(", ")}`}
-                          className="size-8"
-                        />
-                      )}
-                    </td>
-                  )}
-                  {block.icons && (
-                    <td className="border-b border-border p-1 align-middle">
-                      {block.icons[rowIndex] && (
-                        <WordVisual code={block.icons[rowIndex]} size="sm" />
-                      )}
-                    </td>
-                  )}
-                  {row.map((cell, index) => (
-                    <td key={index} className="border-b border-border p-2 align-top">
-                      {isHebrewOnly(cell) ? (
-                        <Hebrew className="text-center text-4xl">{cell}</Hebrew>
-                      ) : (
-                        <MixedText>{cell}</MixedText>
-                      )}
-                    </td>
-                  ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      );
+      return <LessonTable block={block} />;
   }
 }
 

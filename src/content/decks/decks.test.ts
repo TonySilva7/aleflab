@@ -139,3 +139,12 @@ describe("the decks of nouns of Genesis", () => {
     expect(cards.filter((card) => card.back.startsWith("elohim")).every((card) => card.audio === undefined)).toBe(true);
   });
 });
+
+describe("the vocabulary decks", () => {
+  it("play a recording on every card, since all 100 words were recorded", () => {
+    const cards = DECKS.filter((deck) => deck.id.startsWith("vocab-")).flatMap((deck) => deck.cards);
+
+    expect(cards).toHaveLength(100);
+    expect(cards.every((card) => card.audio?.startsWith("vocabulary/H"))).toBe(true);
+  });
+});

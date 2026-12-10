@@ -16,7 +16,7 @@ Curso didático de **hebraico bíblico** em 4 níveis, pensado para que qualquer
 - **Quiz** (`/quiz`): múltipla escolha, verdadeiro ou falso, dividir em sílabas e contar vogais, com feedback imediato. O que você erra vira cartões em **Meus erros**.
 - **Progresso** (`/progresso`): cartões estudados e aprendidos, notas dos quizzes, sequência de dias, pontos para reforçar e o botão **Zerar meu progresso**.
 - **Glossário** (`/glossario`) com busca.
-- **Áudio da pronúncia** (botão de alto-falante): letras, os dois sons das seis begadkefat, os sinais das vogais, os verbos e substantivos de Gênesis e a leitura lenta de cada passagem. Os arquivos só são baixados ao tocar.
+- **Áudio da pronúncia** (botão de alto-falante): letras, os dois sons das seis begadkefat, os sinais das vogais, as 100 palavras do vocabulário, os verbos e substantivos de Gênesis e a leitura lenta de cada passagem. Os arquivos só são baixados ao tocar.
 - Tema claro e escuro, textos curtos em fonte manuscrita (Kalam) e o hebraico sempre em Cardo.
 
 ## Conteúdo e fontes

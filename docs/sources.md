@@ -25,7 +25,7 @@ Todo conteúdo em hebraico dos níveis 1 a 4, além da aula (spec 6.1 a 6.8), ve
 ## Áudio da pronúncia
 | Conteúdo | Origem | Licença |
 |---|---|---|
-| 22 consoantes, 12 sons das begadkefat, 12 sinais de vogais, 17 formas verbais e 14 substantivos de Gênesis e 3 leituras de Gênesis (`public/audio/`) | **Gravados por uma pessoa**, familiar do responsável pelo projeto e professor de idiomas (voz humana, não gerada por IA), e tratados por `scripts/audio/process_audio.py`. Os originais ficam fora do repositório | **A formalizar.** Como a voz é de uma pessoa, ela é a titular dos direitos. Antes de divulgar o site, registrar aqui que ela autoriza o uso e a publicação pública dos áudios no AlefLab e sob que licença (por exemplo, CC BY 4.0, que pede crédito, ou uma autorização escrita só para o projeto), e se quer ser creditada no site |
+| 22 consoantes, 12 sons das begadkefat, 12 sinais de vogais, 17 formas verbais, 14 substantivos e 3 leituras de Gênesis e as 100 palavras do vocabulário (`public/audio/`) | **Gravados por uma pessoa**, familiar do responsável pelo projeto e professor de idiomas (voz humana, não gerada por IA), e tratados por `scripts/audio/process_audio.py`. Os originais ficam fora do repositório | **A formalizar.** Como a voz é de uma pessoa, ela é a titular dos direitos. Antes de divulgar o site, registrar aqui que ela autoriza o uso e a publicação pública dos áudios no AlefLab e sob que licença (por exemplo, CC BY 4.0, que pede crédito, ou uma autorização escrita só para o projeto), e se quer ser creditada no site |
 
 ## Ressalvas
 - **Significados em inglês → pt-BR:** léxicos como S-003 trazem glosas em inglês. A tradução para o português é nossa, portanto **rascunho**, e a glosa original é citada no item.

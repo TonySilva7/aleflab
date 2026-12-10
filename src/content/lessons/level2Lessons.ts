@@ -2,6 +2,7 @@ import type { Lesson, LessonBlock } from "@/features/lessons/model/Lesson";
 import { VOCABULARY_THEMES } from "../decks/level2Decks";
 import { PARTICLE_WORDS } from "../level2/particles";
 import { VOCABULARY_WORDS } from "../level2/vocabulary";
+import { vocabularyAudio } from "../audio/audioClips";
 import { visualOf } from "../level2/visuals";
 import { firstMeaning, wordsWithRole, type LocatedWord } from "../passages/words";
 
@@ -46,6 +47,7 @@ export const VOCABULARY_LESSON: Lesson = {
         headers: ["Palavra", "Leitura", "Significado", "Aparece (vezes)"],
         rows: VOCABULARY_WORDS.filter((word) => word.theme === theme).map((word) => [word.hebrew, word.translit, word.meaning, times.format(word.occurrences)]),
         icons: VOCABULARY_WORDS.filter((word) => word.theme === theme).map((word) => visualOf(word.id)),
+        audio: VOCABULARY_WORDS.filter((word) => word.theme === theme).map((word) => vocabularyAudio(word.id)),
       },
     ]),
   ],
