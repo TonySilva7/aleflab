@@ -1,3 +1,4 @@
+import { WordVisual } from "@/shared/components/WordVisual";
 import { MixedText } from "@/shared/components/MixedText";
 import type { Answer } from "../model/Answer";
 import type { Question } from "../model/Question";
@@ -77,6 +78,11 @@ export function QuestionView(props: QuestionViewProps) {
   return (
     <section aria-labelledby={headingId} className="space-y-4">
       <Heading question={props.question} id={headingId} />
+      {props.question.type === "mcq" && props.question.visual?.show === "prompt" && (
+        <div className="flex justify-center">
+          <WordVisual code={props.question.visual.code} size="lg" className="size-28 p-4" />
+        </div>
+      )}
       <Controls {...props} headingId={headingId} />
     </section>
   );

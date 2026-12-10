@@ -1,5 +1,6 @@
 import { Hebrew } from "@/shared/components/Hebrew";
 import { MixedText } from "@/shared/components/MixedText";
+import { WordVisual } from "@/shared/components/WordVisual";
 import { isHebrewOnly } from "@/shared/lib/isHebrewOnly";
 import type { CalloutKind, Lesson, LessonBlock } from "../model/Lesson";
 
@@ -52,6 +53,11 @@ function Block({ block }: { block: LessonBlock }) {
             <caption className="pb-2 text-start font-medium">{block.caption}</caption>
             <thead>
               <tr>
+                {block.icons && (
+                  <th scope="col" className="w-10 border-b border-border p-1 text-start">
+                    <span className="sr-only">Imagem</span>
+                  </th>
+                )}
                 {block.headers.map((header) => (
                   <th key={header} scope="col" className="border-b border-border p-2 text-start">
                     {header}
@@ -60,8 +66,15 @@ function Block({ block }: { block: LessonBlock }) {
               </tr>
             </thead>
             <tbody>
-              {block.rows.map((row) => (
+              {block.rows.map((row, rowIndex) => (
                 <tr key={row.join("|")}>
+                  {block.icons && (
+                    <td className="border-b border-border p-1 align-middle">
+                      {block.icons[rowIndex] && (
+                        <WordVisual code={block.icons[rowIndex]} size="sm" />
+                      )}
+                    </td>
+                  )}
                   {row.map((cell, index) => (
                     <td key={index} className="border-b border-border p-2 align-top">
                       {isHebrewOnly(cell) ? (

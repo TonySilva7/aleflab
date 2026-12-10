@@ -16,7 +16,9 @@ export function buildMistakeCards(session: QuizSession): readonly Card[] {
     id: `mistake-${question.id}`,
     deckId: MISTAKES_DECK_ID,
     kind: "concept",
-    front: promptOf(question),
+    front:
+      question.type === "mcq" && question.cardPrompt ? question.cardPrompt : promptOf(question),
     back: `${endWithPunctuation(correctAnswerOf(question))} ${question.explanation}`,
+    ...(question.type === "mcq" && question.visual ? { visual: question.visual.code } : {}),
   }));
 }

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Cardo, Geist, Kalam } from "next/font/google";
 import { AppProviders } from "./AppProviders";
+import { SiteFooter } from "@/shared/components/SiteFooter";
 import { SiteHeader } from "@/shared/components/SiteHeader";
 import { ThemeProvider } from "@/shared/components/ThemeProvider";
 import "./globals.css";
@@ -47,6 +48,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <AppProviders>
             <SiteHeader />
             <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-8">{children}</main>
+            <SiteFooter />
           </AppProviders>
         </ThemeProvider>
       </body>

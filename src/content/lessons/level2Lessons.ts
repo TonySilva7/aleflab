@@ -2,6 +2,7 @@ import type { Lesson, LessonBlock } from "@/features/lessons/model/Lesson";
 import { VOCABULARY_THEMES } from "../decks/level2Decks";
 import { PARTICLE_WORDS } from "../level2/particles";
 import { VOCABULARY_WORDS } from "../level2/vocabulary";
+import { visualOf } from "../level2/visuals";
 import { firstMeaning, wordsWithRole, type LocatedWord } from "../passages/words";
 
 // TODO(conteúdo): draft written for children from Gesenius' Hebrew Grammar (S-004), the OSHB
@@ -44,6 +45,7 @@ export const VOCABULARY_LESSON: Lesson = {
         caption: `Palavras: ${theme}`,
         headers: ["Palavra", "Leitura", "Significado", "Aparece (vezes)"],
         rows: VOCABULARY_WORDS.filter((word) => word.theme === theme).map((word) => [word.hebrew, word.translit, word.meaning, times.format(word.occurrences)]),
+        icons: VOCABULARY_WORDS.filter((word) => word.theme === theme).map((word) => visualOf(word.id)),
       },
     ]),
   ],

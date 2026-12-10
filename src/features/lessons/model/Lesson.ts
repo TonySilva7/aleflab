@@ -18,6 +18,8 @@ export type LessonBlock =
       readonly caption: string;
       readonly headers: readonly string[];
       readonly rows: readonly (readonly string[])[];
+      /** A picture for each row (a name in public/emoji), shown in a first column; a row may have none. */
+      readonly icons?: readonly (string | undefined)[];
     };
 
 /** A short, plain-language lesson. It is part of a module and is a draft until reviewed. */

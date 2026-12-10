@@ -4,6 +4,7 @@ import { AGREEMENT_NOUNS } from "../decks/level2Decks";
 import { PARTICLE_WORDS } from "../level2/particles";
 import { PREFIXES, prefixesWithRole } from "../level2/prefixes";
 import { VOCABULARY_WORDS } from "../level2/vocabulary";
+import { visualOf } from "../level2/visuals";
 import { firstMeaning, mainPart, partWithRole, wordsWithRole } from "../passages/words";
 import { buildChoiceQuiz, type ChoiceItem } from "./choiceQuiz";
 import { VOCABULARY_THEMES } from "../decks/level2Decks";
@@ -21,7 +22,30 @@ const vocabularyItems: readonly ChoiceItem[] = VOCABULARY_THEMES.flatMap((theme)
       prompt: `O que significa esta palavra: ${word.hebrew} (${word.translit})?`,
       answer: word.meaning,
       explanation: `${word.hebrew} (${word.translit}) significa “${word.meaning}”. Ela aparece ${times.format(word.occurrences)} vezes na Bíblia Hebraica.`,
+      // The picture would give the answer away, so it only appears after the answer.
+      visual: visualOf(word.id) ? { code: visualOf(word.id) as string, show: "feedback" as const } : undefined,
     })),
+);
+
+const PICTURE_QUESTIONS = 15;
+// "adam" (man; human being) is left out: its picture would also fit "ish" (man) and be unfair.
+const AMBIGUOUS_PICTURES = ["H120"];
+const pictured = VOCABULARY_WORDS.filter((word) => visualOf(word.id) !== undefined && word.kind !== "verbo" && !AMBIGUOUS_PICTURES.includes(word.id));
+// Spread over the list, so that the quiz does not only ask about the first theme.
+const picturedStep = Math.max(1, Math.floor(pictured.length / PICTURE_QUESTIONS));
+const picturedSample = pictured.filter((_, index) => index % picturedStep === 0).slice(0, PICTURE_QUESTIONS);
+
+export const VOCABULARY_PICTURES_QUIZ: Quiz = buildChoiceQuiz(
+  { id: "vocabulary-pictures", title: "Quiz de imagens", description: "Veja a imagem e ache a palavra em hebraico.", idPrefix: "imagens" },
+  picturedSample.map((word) => ({
+    id: word.id,
+    prompt: "Que palavra em hebraico combina com esta imagem?",
+    cardPrompt: `Qual é a palavra em hebraico para “${word.meaning}”?`,
+    answer: word.hebrew,
+    explanation: `${word.hebrew} (${word.translit}) significa “${word.meaning}”.`,
+    visual: { code: visualOf(word.id) as string, show: "prompt" as const },
+    candidates: pictured.map((candidate) => candidate.hebrew),
+  })),
 );
 
 export const VOCABULARY_QUIZ: Quiz = buildChoiceQuiz(

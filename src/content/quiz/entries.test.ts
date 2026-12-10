@@ -10,6 +10,7 @@ it("lists every quiz with the title of its module, in the order of the trail", (
     ["dagesh", "Marcadores"],
     ["lesson", "Sílabas e guturais"],
     ["vocabulary-words", "Vocabulário"],
+    ["vocabulary-pictures", "Vocabulário"],
     ["article", "Artigo"],
     ["object-marker", "Marcador de objeto direto"],
     ["prepositions", "Preposições"],

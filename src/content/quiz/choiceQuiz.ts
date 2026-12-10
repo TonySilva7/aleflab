@@ -1,4 +1,4 @@
-import type { McqQuestion, Quiz } from "@/features/quiz/model/Question";
+import type { McqQuestion, Quiz, QuestionVisual } from "@/features/quiz/model/Question";
 
 export interface ChoiceItem {
   readonly id: string;
@@ -7,6 +7,10 @@ export interface ChoiceItem {
   readonly explanation: string;
   /** Wrong options to draw from for this question only; by default, the answers of the whole set. */
   readonly candidates?: readonly string[];
+  /** A picture of the word, and when to show it. */
+  readonly visual?: QuestionVisual;
+  /** The flashcard version of the question, for "Meus erros". */
+  readonly cardPrompt?: string;
 }
 
 interface QuizDescription {
@@ -39,7 +43,7 @@ function questionFor(item: ChoiceItem, { index, pool, idPrefix }: Position): Mcq
   const wrong = distractorsFor(item.answer, item.candidates ?? pool, index * 3);
   const answerIndex = index % (wrong.length + 1);
   const options = [...wrong.slice(0, answerIndex), item.answer, ...wrong.slice(answerIndex)];
-  return { type: "mcq", id: `${idPrefix}-${item.id}`, prompt: item.prompt, options, answer: answerIndex, explanation: item.explanation };
+  return { type: "mcq", id: `${idPrefix}-${item.id}`, prompt: item.prompt, options, answer: answerIndex, explanation: item.explanation, ...(item.visual ? { visual: item.visual } : {}), ...(item.cardPrompt ? { cardPrompt: item.cardPrompt } : {}) };
 }
 
 /**

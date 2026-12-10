@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Hebrew } from "@/shared/components/Hebrew";
 import { MixedText } from "@/shared/components/MixedText";
+import { WordVisual } from "@/shared/components/WordVisual";
 import type { Card } from "../model/Card";
 import { hasHebrewFront } from "../model/hasHebrewFront";
 import { BACK_LABEL, CARD_ACCENT, CARD_LABEL } from "./accents";
@@ -28,7 +29,8 @@ function Front({ card }: { card: Card }) {
 
 function Back({ card }: { card: Card }) {
   return (
-    <span className="block text-center font-hand text-xl leading-relaxed font-normal">
+    <span className="flex flex-col items-center gap-4 text-center font-hand text-xl leading-relaxed font-normal">
+      {card.visual && <WordVisual code={card.visual} size="lg" />}
       <MixedText>{card.back}</MixedText>
     </span>
   );

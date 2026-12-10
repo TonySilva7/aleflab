@@ -38,6 +38,11 @@ export function QuizPlayer({ quiz }: { quiz: Quiz }) {
           isCorrect={feedback.isCorrect}
           correctAnswer={feedback.correctAnswer}
           explanation={feedback.explanation}
+          visual={
+            question.type === "mcq" && question.visual?.show === "feedback"
+              ? question.visual.code
+              : undefined
+          }
           isLastQuestion={viewModel.isLastQuestion}
           onNext={viewModel.next}
         />

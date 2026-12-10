@@ -77,7 +77,7 @@ export const MODULES: readonly Module[] = [
     status: "rascunho",
     sourceIds: ["S-001", "S-003", "S-004"],
     deckIds: ["vocab-pessoas", "vocab-natureza", "vocab-corpo", "vocab-lugares", "vocab-ideias", "vocab-acoes"],
-    quizIds: ["vocabulary-words"],
+    quizIds: ["vocabulary-words", "vocabulary-pictures"],
     lessonIds: ["vocabulary-words"],
     flowchartIds: [],
     passageIds: [],

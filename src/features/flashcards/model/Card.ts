@@ -13,6 +13,8 @@ export interface Card {
   readonly front: string;
   readonly back: string;
   readonly kind: CardKind;
+  /** A picture that helps to remember the meaning, shown on the back (a name in public/emoji). */
+  readonly visual?: string;
 }
 
 export interface Deck {

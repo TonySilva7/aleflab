@@ -50,6 +50,8 @@ O conteúdo inicial foi reconstituído a partir da transcrição de uma aula (se
 
 - [ ] **Dagesh (Marcadores):** revisar a lição, os 17 exemplos (`src/content/level1/dageshExamples.ts`, `geseniusDagesh.ts`), o baralho `dagesh-context`, o quiz `dagesh` e o fluxograma `dagesh-kind`. Falta cobrir o dagesh depois de palavra que termina em vogal (depende do acento) e as exceções de §21 d
 
+- [ ] **Imagens do vocabulário** (`src/content/level2/visuals.ts`): revisar qual desenho acompanha cada palavra (64 de 100) e se algum ilustra mal o significado em contexto bíblico (por exemplo, "espírito; vento" com o desenho do vento)
+
 ## Lacunas conhecidas
 - Áudio de pronúncia: fora do escopo desta versão.
 - Versículos seguintes ao 1:15 (marcadores de objeto direto, lista de palavras com artigo): ainda sem texto.
