@@ -7,6 +7,9 @@ interface WordVisualProps {
   className?: string;
 }
 
+// The same prefix as basePath in next.config.ts: plain <img> tags do not get it automatically.
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 const SIZES = { sm: "size-8 p-1", md: "size-12 p-2", lg: "size-20 p-3" } as const;
 
 /**
@@ -26,7 +29,7 @@ export function WordVisual({ code, size = "md", className }: WordVisualProps) {
       {/* A plain img: the site is a static export, and these are tiny SVG files. */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src={`/emoji/${code}.svg`}
+        src={`${BASE_PATH}/emoji/${code}.svg`}
         alt=""
         className="size-full"
         loading="lazy"
