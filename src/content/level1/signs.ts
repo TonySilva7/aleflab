@@ -39,8 +39,8 @@ export interface Marker {
 }
 
 export const MARKERS: readonly Marker[] = [
-  { id: "dagesh-forte", sign: onCircle(0x05bc), name: "dagesh forte", role: "Dobra a letra e divide a sílaba nela." },
-  { id: "dagesh-leve", sign: onCircle(0x05bc), name: "dagesh leve", role: "Mostra o som duro das letras bet, gimel, dalet, kaf, pe e tav." },
+  { id: "dagesh-forte", sign: onCircle(0x05bc), name: "dagesh forte", role: "Dobra a letra e divide a sílaba nela. Pode estar em quase qualquer letra e sempre vem depois de uma vogal." },
+  { id: "dagesh-leve", sign: onCircle(0x05bc), name: "dagesh leve", role: "Só aparece em bet, gimel, dalet, kaf, pe e tav e mostra o som duro. Nunca vem depois de uma vogal: fica no começo da palavra ou depois de um shevá parado." },
   { id: "mapik", sign: `${cp(0x05d4)}${cp(0x05bc)}`, name: "mapik", role: "Mostra que o he no fim da palavra é uma consoante pronunciada." },
   { id: "maqef", sign: cp(0x05be), name: "maqef", role: "Liga duas palavras, que passam a ser lidas juntas." },
   { id: "ponto-shin", sign: `${cp(0x05e9)}${cp(0x05c1)}`, name: "ponto do shin", role: "Ponto no alto à direita: a letra soa “sh”." },
