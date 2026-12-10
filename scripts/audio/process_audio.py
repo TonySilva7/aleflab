@@ -13,7 +13,7 @@ Needs ffmpeg and ffprobe. Usage:
     python3 -I scripts/audio/process_audio.py <originals> <output> [--vowels <folder>] [--verbs <folder>] [--nouns <folder>]
 Example:
     python3 -I scripts/audio/process_audio.py ~/Downloads/audios-hebraico public/audio \\
-        --vowels ~/Downloads/hebraico-vogais-todas-v4 --verbs ~/Downloads/hebraico-verbos-genesis-v3 \\
+        --vowels ~/Downloads/hebraico-vogais-todas-v5 --verbs ~/Downloads/hebraico-verbos-genesis-v3 \\
         --nouns ~/Downloads/hebraico-substantivos-genesis-v1
 """
 import os
@@ -41,23 +41,14 @@ LETTER_IDS = [
 # the "tav" of the consonants folder was wrong; the right one is the tav with the dagesh.
 LETTER_SOURCES = {"tav": ("hebraico-begadkefat-v5", "11-tav-com-daguesh-he.mp3")}
 BEGADKEFAT = ["bet", "gimel", "dalet", "kaf", "pe", "tav"]
-# The vowel recordings by their number: (id of the sign on the site, words that its file name must
-# have). The folder also has four variants that the site does not teach yet (tsere with yod, hiriq
-# with yod, holam with vav and kamatz hatuf, numbers 04, 09, 11 and 13); they are left out on purpose.
-VOWELS = {
-    "01": ("kamatz", "qamets-longa"),
-    "02": ("patach", "patah-breve"),
-    "03": ("hatef-patach", "hatef-patah"),
-    "05": ("tsere", "tsere-longa"),
-    "06": ("segol", "segol-breve"),
-    "07": ("hatef-segol", "hatef-segol"),
-    "08": ("sheva", "sheva"),
-    "10": ("hiriq", "hireq-breve"),
-    "12": ("holam", "holem-longa"),
-    "14": ("hatef-kamatz", "hatef-qamets"),
-    "15": ("shureq", "shureq"),
-    "16": ("kubutz", "qubuts"),
-}
+# The vowel sounds of the sign ids of the site, in the order of the recording (hebraico-vogais-todas-v5).
+VOWEL_IDS = [
+    "kamatz", "patach", "segol", "tsere", "hiriq", "holam", "kubutz", "shureq", "sheva",
+    "hatef-patach", "hatef-segol", "hatef-kamatz",
+]
+# The author asked to leave the recording of the sheva out: the site plays the one of the hatef segol
+# for it (see vowelAudio in src/content/audio/audioClips.ts), so it is not written.
+DISCARDED_VOWELS = {"sheva"}
 PASSAGES = {
     "Gênesis 1_1-5": "genesis-1-1-5",
     "Gênesis 1_14-15": "genesis-1-14-15",
@@ -124,14 +115,12 @@ def jobs(source, out):
 
 def vowel_jobs(vowels, out):
     names = sorted(f for f in os.listdir(vowels) if re.match(r"\d\d-.*\.mp3$", f))
-    assert len(names) == 16, f"expected 16 vowel files, found {len(names)}"
-    for name in names:
-        wanted = VOWELS.get(name[:2])
-        if wanted is None:
-            continue
-        sign_id, token = wanted
-        assert token in name, f"{name} does not look like the {sign_id}"
-        yield os.path.join(vowels, name), os.path.join(out, "vowels", f"{sign_id}.mp3")
+    assert len(names) == len(VOWEL_IDS), f"expected {len(VOWEL_IDS)} vowel files, found {len(names)}"
+    for name, expected in zip(names, VOWEL_IDS):
+        sign_id = re.sub(r"^\d\d-", "", name[:-4])
+        assert sign_id == expected, f"{name} should be the {expected}"
+        if sign_id not in DISCARDED_VOWELS:
+            yield os.path.join(vowels, name), os.path.join(out, "vowels", f"{sign_id}.mp3")
 
 
 def verb_jobs(verbs, out):
