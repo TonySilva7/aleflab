@@ -10,11 +10,12 @@ public/audio/. For each file it:
      stays within 0.1 dB of the originals) and drops all metadata.
 
 Needs ffmpeg and ffprobe. Usage:
-    python3 -I scripts/audio/process_audio.py <originals> <output> [--vowels <folder>] [--verbs <folder>] [--nouns <folder>]
+    python3 -I scripts/audio/process_audio.py <originals> <output> [--vowels <folder>] [--verbs <folder>] [--nouns <folder>] [--vocabulary <folder>]
 Example:
     python3 -I scripts/audio/process_audio.py ~/Downloads/audios-hebraico public/audio \\
         --vowels ~/Downloads/hebraico-vogais-todas-v5 --verbs ~/Downloads/hebraico-verbos-genesis-v3 \\
-        --nouns ~/Downloads/hebraico-substantivos-genesis-v1
+        --nouns ~/Downloads/hebraico-substantivos-genesis-v1 \\
+        --vocabulary ~/Downloads/hebraico-vocabulario-v1
 """
 import os
 import argparse
@@ -142,10 +143,20 @@ def noun_jobs(nouns, out):
         yield os.path.join(nouns, name), os.path.join(out, "nouns", f"{slug}.mp3")
 
 
-def main(source, out, vowels=None, verbs=None, nouns=None):
+def vocabulary_jobs(vocabulary, out):
+    """The 100 words of the vocabulary. A file "001-elohim-H430.mp3" becomes "H430.mp3": the Strong
+    number is the id of the word on the site, and it is unique (the transliteration is not)."""
+    names = sorted(f for f in os.listdir(vocabulary) if re.match(r"\d{3}-.*-H\d+\.mp3$", f))
+    assert len(names) == 100, f"expected 100 vocabulary files, found {len(names)}"
+    for name in names:
+        word_id = re.search(r"-(H\d+)\.mp3$", name).group(1)
+        yield os.path.join(vocabulary, name), os.path.join(out, "vocabulary", f"{word_id}.mp3")
+
+
+def main(source, out, vowels=None, verbs=None, nouns=None, vocabulary=None):
     total_in = total_out = 0
     with tempfile.TemporaryDirectory() as tmp:
-        all_jobs = list(jobs(source, out)) + (list(vowel_jobs(vowels, out)) if vowels else []) + (list(verb_jobs(verbs, out)) if verbs else []) + (list(noun_jobs(nouns, out)) if nouns else [])
+        all_jobs = list(jobs(source, out)) + (list(vowel_jobs(vowels, out)) if vowels else []) + (list(verb_jobs(verbs, out)) if verbs else []) + (list(noun_jobs(nouns, out)) if nouns else []) + (list(vocabulary_jobs(vocabulary, out)) if vocabulary else [])
         for source_file, target in all_jobs:
             trimmed = os.path.join(tmp, "trimmed.wav")
             trim_start(source_file, trimmed)
@@ -163,5 +174,6 @@ if __name__ == "__main__":
     parser.add_argument("--vowels")
     parser.add_argument("--verbs")
     parser.add_argument("--nouns")
+    parser.add_argument("--vocabulary")
     arguments = parser.parse_args()
-    main(arguments.source, arguments.out, arguments.vowels, arguments.verbs, arguments.nouns)
+    main(arguments.source, arguments.out, arguments.vowels, arguments.verbs, arguments.nouns, arguments.vocabulary)
