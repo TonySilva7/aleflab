@@ -10,11 +10,13 @@ public/audio/. For each file it:
      stays within 0.1 dB of the originals) and drops all metadata.
 
 Needs ffmpeg and ffprobe. Usage:
-    python3 -I scripts/audio/process_audio.py <folder with the originals> <output folder>
+    python3 -I scripts/audio/process_audio.py <originals> <output> [--vowels <folder with the vowels>]
 Example:
-    python3 -I scripts/audio/process_audio.py ~/Downloads/audios-hebraico public/audio
+    python3 -I scripts/audio/process_audio.py ~/Downloads/audios-hebraico public/audio \\
+        --vowels ~/Downloads/hebraico-vogais-todas-v4
 """
 import os
+import argparse
 import re
 import subprocess
 import sys
@@ -38,6 +40,23 @@ LETTER_IDS = [
 # the "tav" of the consonants folder was wrong; the right one is the tav with the dagesh.
 LETTER_SOURCES = {"tav": ("hebraico-begadkefat-v5", "11-tav-com-daguesh-he.mp3")}
 BEGADKEFAT = ["bet", "gimel", "dalet", "kaf", "pe", "tav"]
+# The vowel recordings by their number: (id of the sign on the site, words that its file name must
+# have). The folder also has four variants that the site does not teach yet (tsere with yod, hiriq
+# with yod, holam with vav and kamatz hatuf, numbers 04, 09, 11 and 13); they are left out on purpose.
+VOWELS = {
+    "01": ("kamatz", "qamets-longa"),
+    "02": ("patach", "patah-breve"),
+    "03": ("hatef-patach", "hatef-patah"),
+    "05": ("tsere", "tsere-longa"),
+    "06": ("segol", "segol-breve"),
+    "07": ("hatef-segol", "hatef-segol"),
+    "08": ("sheva", "sheva"),
+    "10": ("hiriq", "hireq-breve"),
+    "12": ("holam", "holem-longa"),
+    "14": ("hatef-kamatz", "hatef-qamets"),
+    "15": ("shureq", "shureq"),
+    "16": ("kubutz", "qubuts"),
+}
 PASSAGES = {
     "Gênesis 1_1-5": "genesis-1-1-5",
     "Gênesis 1_14-15": "genesis-1-14-15",
@@ -59,9 +78,14 @@ def trim_start(source, target):
 
 
 def loudness(path):
-    report = subprocess.run(["ffmpeg", "-nostats", "-i", path, "-af", "ebur128", "-f", "null", "-"],
+    # The loudness meter needs at least 0.4 s of sound, and some clips are shorter. Silence is
+    # added after the clip, only to measure: the meter ignores silence, so the result is the
+    # loudness of the clip itself.
+    report = subprocess.run(["ffmpeg", "-nostats", "-i", path, "-af", "apad=pad_dur=0.8,ebur128", "-f", "null", "-"],
                             capture_output=True, text=True).stderr
-    return float(re.findall(r"I:\s+(-?[\d.]+) LUFS", report)[-1])
+    value = float(re.findall(r"I:\s+(-?[\d.]+) LUFS", report)[-1])
+    assert value > -60, f"{path} measured as silent ({value} LUFS)"
+    return value
 
 
 def finish(trimmed, target):
@@ -97,10 +121,23 @@ def jobs(source, out):
                 yield os.path.join(source, folder, name), os.path.join(out, "passages", f"{passage_id}.mp3")
 
 
-def main(source, out):
+def vowel_jobs(vowels, out):
+    names = sorted(f for f in os.listdir(vowels) if re.match(r"\d\d-.*\.mp3$", f))
+    assert len(names) == 16, f"expected 16 vowel files, found {len(names)}"
+    for name in names:
+        wanted = VOWELS.get(name[:2])
+        if wanted is None:
+            continue
+        sign_id, token = wanted
+        assert token in name, f"{name} does not look like the {sign_id}"
+        yield os.path.join(vowels, name), os.path.join(out, "vowels", f"{sign_id}.mp3")
+
+
+def main(source, out, vowels=None):
     total_in = total_out = 0
     with tempfile.TemporaryDirectory() as tmp:
-        for source_file, target in jobs(source, out):
+        all_jobs = list(jobs(source, out)) + (list(vowel_jobs(vowels, out)) if vowels else [])
+        for source_file, target in all_jobs:
             trimmed = os.path.join(tmp, "trimmed.wav")
             trim_start(source_file, trimmed)
             gain = finish(trimmed, target)
@@ -111,4 +148,9 @@ def main(source, out):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2])
+    parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    parser.add_argument("source")
+    parser.add_argument("out")
+    parser.add_argument("--vowels")
+    arguments = parser.parse_args()
+    main(arguments.source, arguments.out, arguments.vowels)
