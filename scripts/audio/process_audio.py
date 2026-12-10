@@ -34,6 +34,9 @@ LETTER_IDS = [
     "alef", "bet", "gimel", "dalet", "he", "vav", "zayin", "chet", "tet", "yod", "kaf", "lamed",
     "mem", "nun", "samech", "ayin", "pe", "tzadi", "qof", "resh", "shin", "tav",
 ]
+# The recording of a letter that is not the one in the consonants folder (confirmed by the author):
+# the "tav" of the consonants folder was wrong; the right one is the tav with the dagesh.
+LETTER_SOURCES = {"tav": ("hebraico-begadkefat-v5", "11-tav-com-daguesh-he.mp3")}
 BEGADKEFAT = ["bet", "gimel", "dalet", "kaf", "pe", "tav"]
 PASSAGES = {
     "Gênesis 1_1-5": "genesis-1-1-5",
@@ -76,7 +79,8 @@ def jobs(source, out):
     consonants = sorted(f for f in os.listdir(os.path.join(source, "hebraico-consoantes-v3")) if f.endswith(".mp3"))
     assert len(consonants) == 22, f"expected 22 consonant files, found {len(consonants)}"
     for name, letter_id in zip(consonants, LETTER_IDS):
-        yield os.path.join(source, "hebraico-consoantes-v3", name), os.path.join(out, "letters", f"{letter_id}.mp3")
+        folder_name, file_name = LETTER_SOURCES.get(letter_id, ("hebraico-consoantes-v3", name))
+        yield os.path.join(source, folder_name, file_name), os.path.join(out, "letters", f"{letter_id}.mp3")
     begad = sorted(f for f in os.listdir(os.path.join(source, "hebraico-begadkefat-v5")) if re.match(r"\d\d-.*\.mp3$", f))
     assert len(begad) == 12, f"expected 12 begadkefat files, found {len(begad)}"
     for index, name in enumerate(begad):
