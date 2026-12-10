@@ -20,9 +20,13 @@ export function begadkefatAudio(letterId: string, variant: BegadkefatVariant): s
   return (BEGADKEFAT_IDS as readonly string[]).includes(letterId) ? `begadkefat/${letterId}-${variant}.mp3` : undefined;
 }
 
-/** Every vowel sign taught on the site has a recording of its sound. */
+/** A sign that has no recording of its own plays the one of another sign (chosen by the author). */
+const VOWEL_AUDIO_ALIASES: Readonly<Record<string, string>> = { sheva: "hatef-segol" };
+
+/** Every vowel sign taught on the site has a recording of its sound; the sheva plays the one of the hatef segol. */
 export function vowelAudio(signId: string): string | undefined {
-  return VOWEL_SIGNS.some((sign) => sign.id === signId) ? `vowels/${signId}.mp3` : undefined;
+  if (!VOWEL_SIGNS.some((sign) => sign.id === signId)) return undefined;
+  return `vowels/${VOWEL_AUDIO_ALIASES[signId] ?? signId}.mp3`;
 }
 
 /** The 17 verb forms of Genesis 1 that have a recording, by their transliteration without the apostrophe. */

@@ -36,6 +36,12 @@ describe("audio clips", () => {
     expect(vowelAudio("nope")).toBeUndefined();
   });
 
+  it("plays the recording of the hatef segol for the sheva, which has none of its own", () => {
+    expect(vowelAudio("sheva")).toBe("vowels/hatef-segol.mp3");
+    expect(vowelAudio("sheva")).toBe(vowelAudio("hatef-segol"));
+    expect(existsSync(fileOf("vowels/sheva.mp3"))).toBe(false);
+  });
+
   it("ships no recording that nothing uses", async () => {
     const { readdirSync } = await import("node:fs");
     const used = [
