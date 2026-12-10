@@ -1,6 +1,6 @@
-import { Button } from "@/shared/ui/button";
 import type { Answer } from "../model/Answer";
 import type { TrueFalseQuestion } from "../model/Question";
+import { optionClasses } from "./optionClasses";
 
 interface TrueFalseQuestionViewProps {
   question: TrueFalseQuestion;
@@ -25,12 +25,18 @@ export function TrueFalseQuestionView({
   return (
     <div role="group" aria-labelledby={headingId} className="grid grid-cols-2 gap-3">
       {CHOICES.map(({ value, label }) => (
-        <Button
+        <button
           key={label}
-          size="lg"
-          variant={chosen === value ? "default" : "outline"}
+          type="button"
           disabled={given !== undefined}
           onClick={() => onSubmit({ type: "tf", value })}
+          className={`rounded-2xl border p-4 text-center font-hand text-lg transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring enabled:cursor-pointer motion-reduce:transition-none ${optionClasses(
+            {
+              isAnswered: given !== undefined,
+              isCorrectAnswer: value === question.answer,
+              isChosen: chosen === value,
+            },
+          )}`}
         >
           {label}
           {given !== undefined && value === question.answer && (
@@ -39,7 +45,7 @@ export function TrueFalseQuestionView({
           {chosen === value && value !== question.answer && (
             <span className="ms-2 text-xs">✗ sua resposta</span>
           )}
-        </Button>
+        </button>
       ))}
     </div>
   );

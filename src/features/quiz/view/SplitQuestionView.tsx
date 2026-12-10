@@ -27,7 +27,7 @@ function CutButton({ position, isCut, isLocked, onToggle }: CutButtonProps) {
       aria-label={`Cortar depois da letra ${position}`}
       disabled={isLocked}
       onClick={onToggle}
-      className="mx-1 h-12 min-w-8 rounded-md border border-dashed border-border font-sans text-2xl font-bold hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-pressed:border-solid aria-pressed:border-primary"
+      className="mx-1 h-12 min-w-8 rounded-xl border border-dashed border-border font-sans text-2xl font-bold hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-pressed:border-solid aria-pressed:border-primary"
     >
       {isCut ? "|" : "·"}
     </button>
