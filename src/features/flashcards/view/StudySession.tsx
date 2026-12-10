@@ -31,6 +31,21 @@ export function StudySession({ deck }: { deck: Deck }) {
           Estudar tudo
         </Button>
       </header>
+      {currentCard && (
+        <div
+          role="progressbar"
+          aria-label="Progresso da sessão"
+          aria-valuemin={0}
+          aria-valuemax={queueSize}
+          aria-valuenow={position}
+          className="h-3 w-full overflow-hidden rounded-full bg-muted"
+        >
+          <div
+            className="h-full rounded-full bg-duo-green transition-[width] duration-500"
+            style={{ width: `${(position / queueSize) * 100}%` }}
+          />
+        </div>
+      )}
       {viewModel.hasSaveError && (
         <p
           role="alert"

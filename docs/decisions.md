@@ -254,3 +254,6 @@ O módulo mostrava os dois dageshes como o mesmo ponto e não dava como distingu
 ### D-063 · Cartões que viram
 O cartão agora gira (CSS 3D, 500 ms) para mostrar o verso, sobe um pouco ao passar o mouse e entra com uma animação curta a cada cartão novo. Com `prefers-reduced-motion`, a troca é imediata. As duas faces ficam na página; a face virada para trás fica com `aria-hidden` e uma região `role="status"` (só para leitores de tela) diz "Verso: …". Sem dependência nova.
 
+### D-064 · Visual dos cartões
+Cartões em formato de carta (retrato, cantos bem arredondados, borda grossa colorida embaixo), com cores em `--duo-*` (`globals.css`), todas escuras o bastante para texto branco (contraste mínimo 4,5:1). Cartão de palavra é azul e cartão de pergunta é roxo; os botões de avaliação são vermelho, laranja, verde e azul, que afundam ao clicar; os baralhos ganham cor por posição, com etiquetas "para revisar", "novos" e "cartões"; a sessão tem barra de progresso. A altura do cartão é limitada (42% da altura da tela) para os botões caberem num celular.
+

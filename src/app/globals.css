@@ -46,9 +46,31 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+  --color-duo-green: var(--duo-green);
+  --color-duo-green-edge: var(--duo-green-edge);
+  --color-duo-blue: var(--duo-blue);
+  --color-duo-blue-edge: var(--duo-blue-edge);
+  --color-duo-orange: var(--duo-orange);
+  --color-duo-orange-edge: var(--duo-orange-edge);
+  --color-duo-red: var(--duo-red);
+  --color-duo-red-edge: var(--duo-red-edge);
+  --color-duo-purple: var(--duo-purple);
+  --color-duo-purple-edge: var(--duo-purple-edge);
 }
 
 :root {
+  /* Playful accents for flashcards and deck tiles. Each is dark enough for white text (contrast
+     of at least 4.5:1); the "edge" is the darker shade of the chunky bottom border. */
+  --duo-green: oklch(0.55 0.15 145);
+  --duo-green-edge: oklch(0.42 0.13 145);
+  --duo-blue: oklch(0.54 0.18 250);
+  --duo-blue-edge: oklch(0.42 0.16 250);
+  --duo-orange: oklch(0.55 0.15 50);
+  --duo-orange-edge: oklch(0.43 0.13 50);
+  --duo-red: oklch(0.55 0.21 27);
+  --duo-red-edge: oklch(0.43 0.18 27);
+  --duo-purple: oklch(0.52 0.19 300);
+  --duo-purple-edge: oklch(0.41 0.17 300);
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);

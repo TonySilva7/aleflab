@@ -3,22 +3,29 @@
 import Link from "next/link";
 import { ClientOnly } from "@/shared/components/ClientOnly";
 import { DraftBadge } from "@/shared/components/DraftNotice";
+import { accentAt, type Accent } from "./accents";
 import type { DeckGroup } from "../model/DeckGroup";
 import { useDeckListViewModel, type DeckListItem } from "../viewmodel/useDeckListViewModel";
 
-function DeckCard({ deck, summary }: DeckListItem) {
+function DeckCard({ deck, summary, accent }: DeckListItem & { accent: Accent }) {
   return (
     <Link
       href={`/flashcards/${deck.id}`}
-      className="block h-full space-y-2 rounded-xl border border-border p-5 hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+      className={`block h-full space-y-3 rounded-3xl border-2 border-b-8 border-border bg-card p-5 shadow-sm transition-transform hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none ${accent.edge}`}
     >
-      <h3 className="text-lg font-semibold">{deck.title}</h3>
+      <h3 className="text-lg font-bold">{deck.title}</h3>
       <p className="text-sm text-muted-foreground">{deck.description}</p>
-      <p className="text-sm">
-        {summary.total === 0
-          ? "Nenhum cartão ainda"
-          : `${summary.reviewCount} para revisar · ${summary.newCount} novos · ${summary.total} cartões`}
-      </p>
+      {summary.total === 0 ? (
+        <p className="text-sm">Nenhum cartão ainda</p>
+      ) : (
+        <p className="flex flex-wrap gap-2 text-sm font-semibold">
+          <span className={`rounded-full px-3 py-1 text-white ${accent.tint}`}>
+            {summary.reviewCount} para revisar
+          </span>
+          <span className="rounded-full bg-muted px-3 py-1">{summary.newCount} novos</span>
+          <span className="rounded-full bg-muted px-3 py-1">{summary.total} cartões</span>
+        </p>
+      )}
     </Link>
   );
 }
@@ -34,9 +41,9 @@ function DeckSections({ groups }: { groups: readonly DeckGroup[] }) {
             {section.isDraft && <DraftBadge />}
           </h2>
           <ul className="grid gap-4 sm:grid-cols-2">
-            {section.items.map((item) => (
+            {section.items.map((item, index) => (
               <li key={item.deck.id}>
-                <DeckCard {...item} />
+                <DeckCard {...item} accent={accentAt(index)} />
               </li>
             ))}
           </ul>

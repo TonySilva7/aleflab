@@ -2,6 +2,7 @@ import { Hebrew } from "@/shared/components/Hebrew";
 import { MixedText } from "@/shared/components/MixedText";
 import type { Card } from "../model/Card";
 import { hasHebrewFront } from "../model/hasHebrewFront";
+import { CARD_ACCENT } from "./accents";
 
 interface FlashcardCardProps {
   card: Card;
@@ -26,44 +27,52 @@ function Front({ card }: { card: Card }) {
 
 function Back({ card }: { card: Card }) {
   return (
-    <span className="block text-center text-xl">
+    <span className="block text-center text-2xl font-medium">
       <MixedText>{card.back}</MixedText>
     </span>
   );
 }
 
 const FACE =
-  "flex min-h-52 flex-col items-center justify-center gap-3 rounded-2xl border border-border p-6 [backface-visibility:hidden] [grid-area:1/1]";
+  "flex h-full flex-col items-center justify-center gap-4 rounded-3xl border-2 border-b-8 p-6 [backface-visibility:hidden] [grid-area:1/1]";
 
 /**
- * The card is one native button, so click, Space and Enter all flip it. Both faces are always on
+ * The card is one native button, so click, Space and Enter all flip it. It looks like a real card:
+ * portrait, with rounded corners and a thick colored edge at the bottom. Both faces are always on
  * the page and the card turns around to show the other one (a still swap when the person asks
  * the system for less motion). The face that is turned away is hidden from screen readers, and a
  * hidden live region says out loud what the back shows.
  */
 export function FlashcardCard({ card, isFlipped, onFlip }: FlashcardCardProps) {
+  const accent = CARD_ACCENT[card.kind];
   return (
-    <div className="[perspective:1200px]">
+    <div className="mx-auto w-full max-w-sm [perspective:1200px]">
       <button
         key={card.id}
         ref={focusWithoutScrolling}
         type="button"
         onClick={onFlip}
         aria-expanded={isFlipped}
-        className="card-pop block w-full cursor-pointer rounded-2xl text-card-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+        className="card-pop block w-full cursor-pointer rounded-3xl text-card-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
       >
         <span
-          className={`grid transition-transform duration-500 ease-out [transform-style:preserve-3d] motion-safe:hover:-translate-y-1 motion-reduce:transition-none ${
+          className={`grid aspect-[5/6] max-h-[42svh] w-full transition-transform duration-500 ease-out [transform-style:preserve-3d] motion-safe:hover:-translate-y-1 motion-reduce:transition-none ${
             isFlipped ? "[transform:rotateY(180deg)]" : ""
           }`}
         >
-          <span aria-hidden={isFlipped} className={`${FACE} bg-card shadow-sm`}>
+          <span
+            aria-hidden={isFlipped}
+            className={`${FACE} border-border bg-card shadow-md ${accent.frontEdge}`}
+          >
             <Front card={card} />
-            <span className="text-xs text-muted-foreground" aria-hidden="true">
+            <span className="text-sm font-medium text-muted-foreground" aria-hidden="true">
               Toque para virar ↻
             </span>
           </span>
-          <span aria-hidden={!isFlipped} className={`${FACE} [transform:rotateY(180deg)] bg-muted`}>
+          <span
+            aria-hidden={!isFlipped}
+            className={`${FACE} [transform:rotateY(180deg)] shadow-md ${accent.solid}`}
+          >
             <Back card={card} />
           </span>
         </span>

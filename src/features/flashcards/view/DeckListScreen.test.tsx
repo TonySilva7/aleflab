@@ -34,7 +34,9 @@ describe("DeckListScreen", () => {
       "href",
       "/flashcards/deck-1",
     );
-    expect(screen.getByText("1 para revisar · 2 novos · 3 cartões")).toBeInTheDocument();
+    expect(screen.getByText("1 para revisar")).toBeInTheDocument();
+    expect(screen.getByText("2 novos")).toBeInTheDocument();
+    expect(screen.getByText("3 cartões")).toBeInTheDocument();
   });
 
   it("groups the decks under the title of their module and labels a draft with text", () => {

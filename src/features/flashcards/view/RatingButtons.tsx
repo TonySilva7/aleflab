@@ -1,4 +1,3 @@
-import { Button } from "@/shared/ui/button";
 import { REVIEW_RATINGS, type ReviewRating } from "../model/ReviewRating";
 import { RATING_LABELS, shortcutKeyFor } from "./ratingLabels";
 
@@ -7,27 +6,34 @@ interface RatingButtonsProps {
   onRate: (rating: ReviewRating) => void;
 }
 
+const RATING_COLORS: Readonly<Record<ReviewRating, string>> = {
+  again: "bg-duo-red border-duo-red-edge",
+  hard: "bg-duo-orange border-duo-orange-edge",
+  good: "bg-duo-green border-duo-green-edge",
+  easy: "bg-duo-blue border-duo-blue-edge",
+};
+
 export function RatingButtons({ isEnabled, onRate }: RatingButtonsProps) {
   return (
     <div
       role="group"
       aria-label="Como foi a resposta?"
-      className="grid grid-cols-2 gap-3 sm:grid-cols-4"
+      className="mx-auto grid max-w-sm grid-cols-2 gap-3"
     >
       {REVIEW_RATINGS.map((rating) => (
-        <Button
+        <button
           key={rating}
-          variant={rating === "again" ? "outline" : "default"}
-          size="lg"
+          type="button"
           disabled={!isEnabled}
           aria-keyshortcuts={shortcutKeyFor(rating)}
           onClick={() => onRate(rating)}
+          className={`rounded-2xl border-2 border-b-4 px-4 py-3 font-bold text-white transition-transform focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring enabled:cursor-pointer enabled:active:translate-y-0.5 enabled:active:border-b-2 disabled:opacity-40 disabled:grayscale ${RATING_COLORS[rating]}`}
         >
           {RATING_LABELS[rating]}
-          <span aria-hidden="true" className="ms-1 text-xs opacity-70">
+          <span aria-hidden="true" className="ms-1 text-xs opacity-80">
             ({shortcutKeyFor(rating)})
           </span>
-        </Button>
+        </button>
       ))}
     </div>
   );
