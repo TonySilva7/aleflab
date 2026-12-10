@@ -3,7 +3,7 @@ import { nounState } from "@/features/hebrew/model/morphology";
 import { CONSTRUCT_CHAINS, ROOT_FAMILIES, STATE_NOUNS, VERB_EXAMPLES, VERBAL_CLAUSES } from "../level3/analysis";
 import { firstMeaning, mainPart } from "../passages/words";
 
-// TODO(conteúdo): draft (docs/content-todo.md). Cards are calculated from the analysis of the Genesis
+// Revisado por uma pessoa (D-071). Cards are calculated from the analysis of the Genesis
 // passages (OSHB, S-001) and the lexicon (S-003). Portuguese meanings are drafts.
 const card = (deckId: string, id: string, faces: { front: string; back: string }): Card => ({
   id: `${deckId}-${id}`,

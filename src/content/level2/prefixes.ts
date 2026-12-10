@@ -1,4 +1,4 @@
-// TODO(conteúdo): draft (docs/content-todo.md). The prefixes are built from Unicode code points
+// Revisado por uma pessoa (D-071). The prefixes are built from Unicode code points
 // (S-005), never typed. Meanings follow Gesenius §35 (the article), §102 (the prefixed
 // prepositions: "בְּ in, at, with. לְ towards, to, for. כְּ like, as, according to") and §104
 // (the conjunction vav), S-004. The preposition "from" is §101 and §102.

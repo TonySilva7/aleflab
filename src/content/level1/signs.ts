@@ -1,4 +1,4 @@
-// TODO(conteúdo): draft. Signs are built from Unicode code points (S-005), never typed. Families
+// Revisado por uma pessoa (D-071). Signs are built from Unicode code points (S-005), never typed. Families
 // and sounds follow Gesenius §8 and §10 (vowels) and §6, §12, §13, §14 and §16 (markers), S-004.
 const cp = (code: number): string => String.fromCodePoint(code);
 const DOTTED_CIRCLE = cp(0x25cc);

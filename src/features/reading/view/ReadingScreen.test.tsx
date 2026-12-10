@@ -26,7 +26,7 @@ describe("ReadingScreen", () => {
     );
     expect(screen.getByText(/Tente ler primeiro sem ajuda/)).toBeInTheDocument();
     expect(screen.getByRole("checkbox", { name: "Transliteração" })).toBeDisabled();
-    expect(screen.queryByText("Tradução livre (rascunho)")).not.toBeInTheDocument();
+    expect(screen.queryByText("Tradução livre")).not.toBeInTheDocument();
   });
 
   it("does not make the words buttons while reading without help", () => {
@@ -55,7 +55,7 @@ describe("ReadingScreen", () => {
     expect(screen.getByRole("checkbox", { name: "Transliteração" })).toBeEnabled();
     expect(screen.getByText("vayomer")).toBeInTheDocument();
     expect(screen.getByText("O que cada destaque quer dizer")).toBeInTheDocument();
-    expect(screen.getByText("Tradução livre (rascunho)")).toBeInTheDocument();
+    expect(screen.getByText("Tradução livre")).toBeInTheDocument();
   });
 
   it("names each highlight with text and a style, in the legend", async () => {

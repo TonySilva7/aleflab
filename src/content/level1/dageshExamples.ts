@@ -3,7 +3,7 @@ import { GENESIS_PASSAGES } from "../passages/genesis1";
 import { LETTERS } from "./alphabet";
 import { GESENIUS_DAGESH_WORDS } from "./geseniusDagesh";
 
-// TODO(conteúdo): draft (docs/content-todo.md). The rules are those of Gesenius §12, §13, §20 and
+// Revisado por uma pessoa (D-071). The rules are those of Gesenius §12, §13, §20 and
 // §21 (S-004). Every example is classified by the code in features/hebrew/model/dagesh.ts, never
 // by hand, and shows the neighbors that decide the answer. Words come from the passages of
 // Genesis (OSHB, S-001) and from Gesenius §13 b.

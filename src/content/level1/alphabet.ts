@@ -1,6 +1,6 @@
 import type { Letter } from "@/features/hebrew/model/Letter";
 
-// TODO(conteúdo): draft. Letters come from the Unicode Hebrew block (S-005) and are built from
+// Revisado por uma pessoa (D-071). Letters come from the Unicode Hebrew block (S-005) and are built from
 // their code points, never typed. Names follow the Unicode character names written with the
 // project's simple spelling; sounds are plain-language descriptions of the pronunciation column
 // of Gesenius §5 and §6 (S-004). Needs human review (docs/content-todo.md).

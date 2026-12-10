@@ -4,7 +4,7 @@ import { CONSONANT_FAMILIES } from "../level1/families";
 import { DAGESH_EXAMPLES, DAGESH_KIND_LABELS } from "../level1/dageshExamples";
 import { MARKERS, VOWEL_SIGNS } from "../level1/signs";
 
-// TODO(conteúdo): draft (docs/content-todo.md). Every card is built from the data of
+// Revisado por uma pessoa (D-071). Every card is built from the data of
 // src/content/level1, whose Hebrew comes from Unicode code points (S-005) and whose
 // explanations follow Gesenius (S-004).
 const card = (deckId: string, id: string, faces: { front: string; back: string }): Card => ({

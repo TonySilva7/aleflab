@@ -1,7 +1,7 @@
 import type { Flowchart } from "@/features/flowcharts/model/Flowchart";
 import { LETTERS } from "../level1/alphabet";
 
-// TODO(conteúdo): draft (docs/content-todo.md). The steps follow the rules of spec sections 6.1
+// Revisado por uma pessoa (D-071). The steps follow the rules of spec sections 6.1
 // and 6.2, which agree with Gesenius §26 (syllables) and §22 (gutturals). Letters come from the
 // Level 1 data, never typed.
 const letter = (id: string): string => LETTERS.find((candidate) => candidate.id === id)?.letter ?? "";

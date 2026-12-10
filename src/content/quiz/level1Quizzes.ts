@@ -5,7 +5,7 @@ import { DAGESH_EXAMPLES, DAGESH_KIND_LABELS } from "../level1/dageshExamples";
 import { MARKERS, VOWEL_SIGNS } from "../level1/signs";
 import { buildChoiceQuiz, type ChoiceItem } from "./choiceQuiz";
 
-// TODO(conteúdo): draft (docs/content-todo.md). Questions are built from the Level 1 data; the
+// Revisado por uma pessoa (D-071). Questions are built from the Level 1 data; the
 // wrong options are other real answers of the same set.
 const nameItems: readonly ChoiceItem[] = LETTERS.map(({ id, letter, name, sound }) => ({
   id: `nome-${id}`,
@@ -51,7 +51,7 @@ export const MARKERS_QUIZ: Quiz = buildChoiceQuiz(
 
 const DAGESH_CHOICES = Object.values(DAGESH_KIND_LABELS);
 
-// TODO(conteúdo): draft. Each question names the letter and shows the neighbors that decide the
+// Revisado por uma pessoa (D-071). Each question names the letter and shows the neighbors that decide the
 // answer; the answers are computed by features/hebrew/model/dagesh.ts from Gesenius §12 to §21.
 export const DAGESH_QUIZ: Quiz = buildChoiceQuiz(
   { id: "dagesh", title: "Quiz: que dagesh é este?", description: "Olhe a letra de antes e a palavra de antes para decidir.", idPrefix: "dagesh" },

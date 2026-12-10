@@ -3,7 +3,7 @@ import type { Lesson, LessonBlock } from "@/features/lessons/model/Lesson";
 import { CONSTRUCT_CHAINS, ROOT_FAMILIES, STATE_NOUNS, VERB_EXAMPLES, VERBAL_CLAUSES } from "../level3/analysis";
 import { firstMeaning, mainPart } from "../passages/words";
 
-// TODO(conteúdo): draft written for children from Gesenius' Hebrew Grammar (S-004), the OSHB
+// Revisado por uma pessoa (D-071). Written for children from Gesenius' Hebrew Grammar (S-004), the OSHB
 // morphology and data (S-001) and the lexicon (S-003). Every statement of grammar repeats a
 // sentence of the cited sections; every Hebrew word comes from the data. Needs human review
 // (docs/content-todo.md).

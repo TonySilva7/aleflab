@@ -1,6 +1,6 @@
 import type { ReadingNote } from "@/features/reading/model/ReadingNote";
 
-// TODO(conteúdo): draft (docs/content-todo.md). These remarks come from the table of the
+// Revisado por uma pessoa (D-071). These remarks come from the table of the
 // reading of Gênesis 1:14-15 in the spec (section 6.4), rewritten for children.
 const P = "genesis-1-14-15";
 

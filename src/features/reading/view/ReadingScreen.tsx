@@ -46,7 +46,7 @@ export function ReadingScreen({ passage, notes, translation }: ReadingScreenProp
       ))}
       {viewModel.translation && (
         <section aria-label="Tradução" className="rounded-xl border border-border bg-muted p-4">
-          <h2 className="font-medium">Tradução livre (rascunho)</h2>
+          <h2 className="font-medium">Tradução livre</h2>
           <p className="mt-1 leading-relaxed">{viewModel.translation}</p>
         </section>
       )}

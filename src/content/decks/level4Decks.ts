@@ -2,7 +2,7 @@ import type { Card, Deck } from "@/features/flashcards/model/Card";
 import { describePart, ROLE_LABELS, roleOf } from "@/features/hebrew/model/morphology";
 import { firstMeaning, mainPart, uniqueByText, PASSAGE_WORDS } from "../passages/words";
 
-// TODO(conteúdo): draft (docs/content-todo.md). Cards come from the OSHB analysis of the passages.
+// Revisado por uma pessoa (D-071). Cards come from the OSHB analysis of the passages.
 const STUDIED_WORDS = 40;
 
 export const ANALYZED_WORDS = uniqueByText(PASSAGE_WORDS.filter(({ word }) => word.meaning && mainPart(word))).slice(0, STUDIED_WORDS);

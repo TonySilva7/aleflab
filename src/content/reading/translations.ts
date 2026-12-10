@@ -1,4 +1,4 @@
-// TODO(conteúdo): draft (docs/content-todo.md). Free translation of Gênesis 1:14-15 taken from the
+// Revisado por uma pessoa (D-071). Free translation of Gênesis 1:14-15 taken from the
 // spec (section 6.4). The other passages have no verse translation yet: the learner sees the
 // meaning of each word instead.
 export const PASSAGE_TRANSLATIONS: Readonly<Record<string, string>> = {

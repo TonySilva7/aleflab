@@ -5,7 +5,7 @@ import { VOCABULARY_WORDS } from "../level2/vocabulary";
 import { visualOf } from "../level2/visuals";
 import { firstMeaning, wordsWithRole, type LocatedWord } from "../passages/words";
 
-// TODO(conteúdo): draft written for children from Gesenius' Hebrew Grammar (S-004), the OSHB
+// Revisado por uma pessoa (D-071). Written for children from Gesenius' Hebrew Grammar (S-004), the OSHB
 // morphology codes and data (S-001) and the lexicon (S-003). Needs human review
 // (docs/content-todo.md). Every Hebrew word is taken from the data, never typed.
 const times = new Intl.NumberFormat("pt-BR");

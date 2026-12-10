@@ -1,4 +1,4 @@
-// TODO(conteúdo): draft. Families follow Gesenius §6 (gutturals, sibilants) and §12 and §13
+// Revisado por uma pessoa (D-071). Families follow Gesenius §6 (gutturals, sibilants) and §12 and §13
 // (the letters bet, gimel, dalet, kaf, pe and tav, which take the dagesh lene). Source S-004.
 export interface ConsonantFamily {
   readonly id: "guturais" | "sibilantes" | "begadkefat";

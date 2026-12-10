@@ -4,7 +4,7 @@ import { ANALYZED_WORDS, WORD_CLASSES } from "../decks/level4Decks";
 import { firstMeaning, mainPart } from "../passages/words";
 import { buildChoiceQuiz } from "./choiceQuiz";
 
-// TODO(conteúdo): draft (docs/content-todo.md). Questions come from the OSHB analysis of the passages.
+// Revisado por uma pessoa (D-071). Questions come from the OSHB analysis of the passages.
 export const WORD_ROLES_QUIZ: Quiz = buildChoiceQuiz(
   { id: "word-roles", title: "Quiz de análise de palavras", description: "Diga que classe de palavra é a principal de cada palavra.", idPrefix: "analise" },
   ANALYZED_WORDS.flatMap(({ word }) => {

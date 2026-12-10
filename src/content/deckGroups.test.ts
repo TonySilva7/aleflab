@@ -17,6 +17,6 @@ it("holds all of a module's decks", () => {
   expect(byId.get("vocabulario")).toHaveLength(6);
 });
 
-it("marks every module as a draft until it is reviewed", () => {
-  expect(DECK_GROUPS.every((group) => group.isDraft)).toBe(true);
+it("does not mark a reviewed module as a draft", () => {
+  expect(DECK_GROUPS.some((group) => group.isDraft)).toBe(false);
 });

@@ -24,8 +24,8 @@ it("lists every quiz with the title of its module, in the order of the trail", (
   ]);
 });
 
-it("marks quizzes of draft modules as drafts", () => {
-  expect(QUIZ_ENTRIES.every((entry) => entry.isDraft)).toBe(true);
+it("does not mark the quizzes of reviewed modules as drafts", () => {
+  expect(QUIZ_ENTRIES.some((entry) => entry.isDraft)).toBe(false);
 });
 
 it("asks about the dagesh with the letter and its neighbors, and a right answer that follows the rules", () => {

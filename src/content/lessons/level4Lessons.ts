@@ -3,7 +3,7 @@ import type { Lesson, LessonBlock } from "@/features/lessons/model/Lesson";
 import { HIGHLIGHTS } from "@/features/reading/model/highlights";
 import { PASSAGE_WORDS } from "../passages/words";
 
-// TODO(conteúdo): draft (docs/content-todo.md). The reading layers and the highlights are
+// Revisado por uma pessoa (D-071). The reading layers and the highlights are
 // calculated from the OSHB analysis (S-001); the explanations repeat the lessons of Levels 1 to 3.
 const example = PASSAGE_WORDS.find(({ word }) => word.parts.length === 2 && word.meaning)?.word;
 

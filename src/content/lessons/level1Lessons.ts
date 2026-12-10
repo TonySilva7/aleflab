@@ -5,7 +5,7 @@ import { SPEC_WORDS, GAVOAH } from "../level1/specWords";
 import { DAGESH_EXAMPLES, type DageshExampleKind } from "../level1/dageshExamples";
 import { MARKERS, VOWEL_SIGNS } from "../level1/signs";
 
-// TODO(conteúdo): draft written for children from Gesenius' Hebrew Grammar (S-004) and the Unicode
+// Revisado por uma pessoa (D-071). Written for children from Gesenius' Hebrew Grammar (S-004) and the Unicode
 // character names (S-005). Each paragraph states only what the cited sections say. Needs human
 // review (docs/content-todo.md). Hebrew is built from code points or quoted from the spec verses.
 const letterOf = (id: string): string => LETTERS.find((letter) => letter.id === id)?.letter ?? "";

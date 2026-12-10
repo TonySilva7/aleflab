@@ -1,6 +1,6 @@
 import type { GlossaryTerm } from "@/features/glossary/model/GlossaryTerm";
 
-// TODO(conteúdo): draft written for children (docs/content-todo.md). Each definition repeats what
+// Revisado por uma pessoa (D-071). Written for children (docs/content-todo.md). Each definition repeats what
 // the lesson of its module says, and the lesson cites its sources (Gesenius, S-004; OSHB, S-001).
 type Entry = readonly [id: string, term: string, definition: string, moduleId: string];
 

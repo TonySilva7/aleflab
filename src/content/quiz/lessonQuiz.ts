@@ -1,7 +1,7 @@
 import type { SyllabifiedWord } from "@/features/hebrew/model/Word";
 import type { Quiz } from "@/features/quiz/model/Question";
 
-// TODO(conteúdo): needs human review (docs/content-todo.md). Hebrew words are extracted verbatim from
+// Revisado por uma pessoa (D-071). Hebrew words are extracted verbatim from
 // spec section 6.6; each is cut into syllables following the transliteration and the types the spec gives.
 // Wrong options of the multiple choice questions and the true/false statements are written in Portuguese
 // from the facts of spec sections 6.1 to 6.3.

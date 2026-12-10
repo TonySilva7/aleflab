@@ -1,4 +1,4 @@
-// TODO(conteúdo): draft (docs/content-todo.md). Which picture goes with which vocabulary word.
+// Revisado por uma pessoa (D-071). Which picture goes with which vocabulary word.
 // The pictures are Twemoji graphics (CC BY 4.0, see public/emoji/LICENSE-GRAPHICS.txt); the value is
 // the name of the file in public/emoji, without ".svg". They only illustrate the meaning that the
 // lexicon gives (S-003); they never add meaning. Words that cannot be pictured honestly have no

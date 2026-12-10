@@ -9,7 +9,7 @@ import { firstMeaning, mainPart, partWithRole, wordsWithRole } from "../passages
 import { buildChoiceQuiz, type ChoiceItem } from "./choiceQuiz";
 import { VOCABULARY_THEMES } from "../decks/level2Decks";
 
-// TODO(conteúdo): draft (docs/content-todo.md). Questions are built from the Level 2 data; the
+// Revisado por uma pessoa (D-071). Questions are built from the Level 2 data; the
 // wrong options are real answers of the same or of related sets.
 const FIVE_PER_THEME = 5;
 const times = new Intl.NumberFormat("pt-BR");

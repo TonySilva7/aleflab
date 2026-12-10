@@ -4,7 +4,7 @@ import { CONSTRUCT_CHAINS, ROOT_FAMILIES, STATE_NOUNS, VERB_EXAMPLES, VERBAL_CLA
 import { firstMeaning, mainPart } from "../passages/words";
 import { buildChoiceQuiz, type ChoiceItem } from "./choiceQuiz";
 
-// TODO(conteúdo): draft (docs/content-todo.md). Questions are calculated from the analysis of the
+// Revisado por uma pessoa (D-071). Questions are calculated from the analysis of the
 // Genesis passages; wrong options are real answers of the same kind.
 const STATES = ["absoluto", "construto"];
 

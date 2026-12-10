@@ -1,6 +1,6 @@
 import type { Deck } from "@/features/flashcards/model/Card";
 
-// TODO(conteúdo): meanings and readings come from spec section 6.5 and still need human
+// Revisado por uma pessoa (D-071): meanings and readings come from spec section 6.5 and still need human
 // review (see docs/content-todo.md). Hebrew is extracted verbatim from the spec.
 export const VOCABULARY_DECK: Deck = {
   id: "vocabulary",

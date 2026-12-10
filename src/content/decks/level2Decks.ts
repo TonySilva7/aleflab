@@ -6,7 +6,7 @@ import { VOCABULARY_WORDS } from "../level2/vocabulary";
 import { visualOf } from "../level2/visuals";
 import { firstMeaning, mainPart, partWithRole, uniqueByText, wordsWithRole, PASSAGE_WORDS } from "../passages/words";
 
-// TODO(conteúdo): draft (docs/content-todo.md). Cards are built from the generated vocabulary
+// Revisado por uma pessoa (D-071). Cards are built from the generated vocabulary
 // and particles (S-001, S-003), from the prefixes (Gesenius, S-004) and from the words of the
 // Genesis passages (S-001). Portuguese meanings and readings are drafts.
 const card = (deckId: string, id: string, faces: { front: string; back: string; visual?: string }): Card => ({

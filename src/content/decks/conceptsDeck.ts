@@ -1,6 +1,6 @@
 import type { Deck } from "@/features/flashcards/model/Card";
 
-// TODO(conteúdo): answers were rewritten in Portuguese from spec sections 6.1 to 6.3 and
+// Revisado por uma pessoa (D-071): answers were rewritten in Portuguese from spec sections 6.1 to 6.3 and
 // need human review (see docs/content-todo.md). Hebrew is extracted verbatim from the spec.
 export const CONCEPTS_DECK: Deck = {
   id: "concepts",

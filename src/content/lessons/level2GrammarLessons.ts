@@ -5,7 +5,7 @@ import { PARTICLE_WORDS } from "../level2/particles";
 import { prefixesWithRole } from "../level2/prefixes";
 import { firstMeaning, mainPart, partWithRole, PASSAGE_WORDS, type LocatedWord } from "../passages/words";
 
-// TODO(conteúdo): draft written for children from Gesenius' Hebrew Grammar (S-004), the OSHB
+// Revisado por uma pessoa (D-071). Written for children from Gesenius' Hebrew Grammar (S-004), the OSHB
 // data (S-001) and the lexicon (S-003). Needs human review (docs/content-todo.md).
 const cp = (...codes: readonly number[]): string => String.fromCodePoint(...codes);
 const CIRCLE = cp(0x25cc);

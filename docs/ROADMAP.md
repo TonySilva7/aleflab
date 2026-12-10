@@ -3,8 +3,8 @@
 Siga a ordem. Cada fase começa com um plano e termina com os critérios de aceite atendidos **e com o checklist de revisão** (`docs/standards/engineering-standards.md`, seção 10) percorrido. Marque os checkboxes ao concluir. Detalhes de cada item: `docs/spec/aleflab-spec.md`.
 
 ## Fase 0: Pré-requisito (manual, feito pelo usuário)
-- [ ] Mover `_claude-setup/` para `.claude/` conforme `_claude-setup/LEIA-ME.md`
-- [ ] `git init` (se ainda não for um repositório) e conferir `git config user.name` / `user.email`
+- [x] Mover `_claude-setup/` para `.claude/` conforme `_claude-setup/LEIA-ME.md`
+- [x] `git init` (se ainda não for um repositório) e conferir `git config user.name` / `user.email`
 
 ## Fase 1: Fundação
 - [x] **Levantar versões:** estável mais recente de cada tecnologia (Node.js em LTS), conferindo a documentação/release oficial e a compatibilidade entre elas; registrar a tabela em `docs/decisions.md`; criar `.nvmrc` e `engines`

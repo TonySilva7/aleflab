@@ -76,9 +76,9 @@ describe("CURRICULUM", () => {
     expect(texts.every((text) => text.trim() !== "" && !HEBREW.test(text))).toBe(true);
   });
 
-  it("has every module available now, all still drafts", () => {
+  it("has every module available now, all reviewed by a person", () => {
     expect(modules.filter(isModuleAvailable)).toHaveLength(modules.length);
-    expect(modules.every((module) => module.status === "rascunho")).toBe(true);
+    expect(modules.every((module) => module.status === "revisado")).toBe(true);
   });
 
   it("cites the sources of every new module and none for the module written from the spec", () => {
