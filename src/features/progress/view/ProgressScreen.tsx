@@ -32,7 +32,10 @@ function ProgressBar({ label, value, max }: { label: string; value: number; max:
 function ModuleRow({ module }: { module: ModuleProgress }) {
   return (
     <li className="space-y-1 border-t border-border pt-3 text-sm">
-      <Link href={`/modulos/${module.moduleId}`} className="font-medium hover:underline">
+      <Link
+        href={`/modulos/${module.moduleId}`}
+        className="inline-block py-1.5 font-medium hover:underline"
+      >
         {module.title}
       </Link>
       <ProgressBar
@@ -108,7 +111,7 @@ function Dashboard({ curriculum, decks }: { curriculum: Curriculum; decks: reado
           <ul className="list-disc space-y-1 ps-6">
             {overview.weakPoints.map((module) => (
               <li key={module.moduleId}>
-                <Link href={`/modulos/${module.moduleId}`} className="underline">
+                <Link href={`/modulos/${module.moduleId}`} className="inline-block py-1 underline">
                   {module.title}
                 </Link>
                 : acertos nos cartões {percentText(module.accuracyPercent)}, quiz{" "}
