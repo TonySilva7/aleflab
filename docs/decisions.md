@@ -281,3 +281,6 @@ O responsável informou em 10/12/2026 que o conteúdo foi revisado por um profes
 ### D-072 · Linha do tempo
 Lição "Um pouco de história do hebraico escrito" no módulo Alfabeto, com **cinco marcos** que a gramática de Gesenius registra, cada um com a seção (§2: inscrição de Mesa, por volta de 850 a.C.; inscrição do túnel de Siloé, século VIII a.C.; moedas de Simão, 140 e 139 a.C.; §7: os sinais das vogais, séculos VI e VII d.C.; Ben-Asher e Ben-Naftali, século X d.C.). Há um aviso de que as datas são as de um livro de 1910. Ficou de fora o que não tem data ou fonte explícita (por exemplo, a origem do alfabeto).
 
+### D-073 · Divisor automático de sílabas: não feito
+O item era opcional ("dados curados vencem"). Nenhuma tela o usaria: as lições, os quizzes e os fluxogramas usam as divisões curadas (D-003), e o padrão de engenharia proíbe abstração sem uso concreto (YAGNI). Se um dia houver uma tela em que a pessoa digita ou escolhe uma palavra qualquer para dividir, vale reabrir, validando contra as palavras curadas.
+

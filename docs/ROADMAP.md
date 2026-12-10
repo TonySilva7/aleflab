@@ -79,7 +79,7 @@ Siga a ordem. Cada fase começa com um plano e termina com os critérios de acei
 ## Fase 9: Progresso (+ opcional)
 - [x] Painel de progresso por nível e módulo (caixas, acertos, sequência de dias, pontos fracos)
 - [x] Linha do tempo só com fatos da aula (6.7); demais fatos só com fonte citada (lição "Um pouco de história", D-072)
-- [ ] *Opcional:* divisor automático de sílabas, validado contra a tabela 6.1 (dados curados vencem)
+- [x] *Opcional:* divisor automático de sílabas — **decidido não fazer** (D-073): nada o usaria, porque as divisões são curadas à mão
 
 ## Fase 10: Acabamento e portabilidade
 - [x] Acessibilidade e desempenho: contraste WCAG calculado nos dois temas (todos ≥ 4,5:1), varredura das 71 páginas (título, idioma, h1, nomes acessíveis, imagens, rótulos, alvos de toque) e carga leve. **A medição formal do Lighthouse (meta ≥ 95) precisa ser rodada por quem tiver a ferramenta** (`npx lighthouse <url> --form-factor=mobile`)
