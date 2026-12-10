@@ -31,7 +31,11 @@ function Back({ card }: { card: Card }) {
   return (
     <span className="flex flex-col items-center gap-4 text-center font-hand text-xl leading-relaxed font-normal">
       {card.visual && <WordVisual code={card.visual} size="lg" />}
-      <MixedText>{card.back}</MixedText>
+      {/* One wrapper for the whole text: MixedText returns loose text and Hebrew pieces, and in a
+          flex column each piece would take a line of its own. */}
+      <span>
+        <MixedText>{card.back}</MixedText>
+      </span>
     </span>
   );
 }
