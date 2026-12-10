@@ -40,23 +40,22 @@ const FACE =
 const LABEL = "absolute start-6 top-6 rounded-full px-3 py-1 text-xs font-medium text-tone-ink";
 const HINT = "absolute bottom-6 text-xs tracking-wide text-muted-foreground";
 
-/** A light that sweeps over the card while it turns, so the turn catches the eye. */
-function Sheen({ isFlipped }: { isFlipped: boolean }) {
+/** The face darkens a little while the card passes edge-on, as a real card would in the light. */
+function Shade({ isFlipped, isAnimated }: { isFlipped: boolean; isAnimated: boolean }) {
   return (
     <span
       aria-hidden="true"
-      className={`pointer-events-none absolute inset-0 rounded-[2rem] bg-gradient-to-r from-transparent via-white/30 to-transparent opacity-0 dark:via-white/10 ${
-        isFlipped ? "card-sheen-a" : "card-sheen-b"
+      className={`pointer-events-none absolute inset-0 rounded-[2rem] bg-black/15 opacity-0 dark:bg-black/30 ${
+        isAnimated ? (isFlipped ? "card-shade-a" : "card-shade-b") : ""
       }`}
     />
   );
 }
 
 /**
- * A card that turns around like a real one: it lifts toward the viewer, turns on its vertical
- * axis, and settles back, with a shadow on the "table" that shrinks while it is in the air and a
- * light that sweeps over it. Nothing moves until the first turn, and with reduced motion the
- * card swaps faces at once.
+ * A card that turns around smoothly on its vertical axis, seen in perspective. While it turns,
+ * the face darkens a little and the shadow on the "table" shrinks and softens. Nothing moves
+ * until the first turn, and with reduced motion the card swaps faces at once.
  */
 function Turnable({ card, isFlipped, onFlip }: FlashcardCardProps) {
   const [hasTurned, setHasTurned] = useState(false);
@@ -64,7 +63,7 @@ function Turnable({ card, isFlipped, onFlip }: FlashcardCardProps) {
   const isAnimated = isFlipped || hasTurned;
   const direction = isFlipped ? "a" : "b";
   return (
-    <div className="mx-auto w-full max-w-sm [perspective:900px]">
+    <div className="mx-auto w-full max-w-sm [perspective:1400px]">
       <button
         type="button"
         ref={focusWithoutScrolling}
@@ -80,9 +79,9 @@ function Turnable({ card, isFlipped, onFlip }: FlashcardCardProps) {
           className={`absolute inset-x-8 -bottom-4 h-8 rounded-full bg-black/25 blur-xl ${isAnimated ? `card-ground-${direction}` : ""}`}
         />
         <span
-          className={`relative grid aspect-[5/6] max-h-[42svh] w-full [transform-style:preserve-3d] ${
+          className={`relative grid aspect-[5/6] max-h-[42svh] w-full transition-transform duration-[650ms] ease-[cubic-bezier(0.4,0.15,0.2,1)] [transform-style:preserve-3d] motion-reduce:transition-none ${
             isFlipped ? "[transform:rotateY(180deg)]" : ""
-          } ${isAnimated ? (isFlipped ? "card-flip-forward" : "card-flip-back") : ""}`}
+          }`}
         >
           <span aria-hidden={isFlipped} className={`${FACE} bg-card`}>
             <span className={`${LABEL} ${accent.tint}`}>{CARD_LABEL[card.kind]}</span>
@@ -90,7 +89,7 @@ function Turnable({ card, isFlipped, onFlip }: FlashcardCardProps) {
             <span className={HINT} aria-hidden="true">
               Toque para virar ↻
             </span>
-            <Sheen isFlipped={isFlipped} />
+            <Shade isFlipped={isFlipped} isAnimated={isAnimated} />
           </span>
           <span
             aria-hidden={!isFlipped}
@@ -101,7 +100,7 @@ function Turnable({ card, isFlipped, onFlip }: FlashcardCardProps) {
             <span className={HINT} aria-hidden="true">
               Toque para voltar ↻
             </span>
-            <Sheen isFlipped={isFlipped} />
+            <Shade isFlipped={isFlipped} isAnimated={isAnimated} />
           </span>
         </span>
         <span className="sr-only"> Pressione Espaço ou Enter para virar o cartão.</span>
