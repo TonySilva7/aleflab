@@ -260,3 +260,6 @@ Cartões em formato de carta (retrato, cantos bem arredondados, borda fina e som
 ### D-065 · O giro do cartão e o verso
 O verso segue a frente (borda fina, etiqueta "Resposta", dica "Toque para voltar") com um degradê suave do tom do cartão para a cor da superfície, em vez de um bloco chapado. O giro é uma transição CSS contínua de 650 ms no eixo vertical, em perspectiva (1400 px), sem "salto" para a frente (a versão com keyframes de 800 ms, `translateZ` e brilho foi descartada por parecer brusca). Para dar realismo, a face escurece um pouco ao passar de lado e uma sombra "na mesa" encolhe e suaviza. Nada se mexe antes do primeiro giro, e com movimento reduzido a troca é imediata. Os botões de avaliação voltaram ao estilo dos outros botões do site (contorno neutro), com só uma bolinha da paleta para distinguir cada resposta.
 
+### D-066 · O mesmo visual no quiz e na trilha
+Os tons ficaram em `src/shared/ui/tones.ts` (`toneAt`) e o visual limpo dos baralhos foi levado à trilha (cartões de módulo com a etiqueta "Disponível" no tom do nível e uma bolinha no título do nível), à lista de quizzes (selo com o número de perguntas), às opções de múltipla escolha (cartões; depois de responder, a certa fica em sálvia e a errada em argila, sempre com o texto "Resposta certa" ou "Sua resposta") e ao painel de feedback (sálvia se acertou, argila se errou).
+

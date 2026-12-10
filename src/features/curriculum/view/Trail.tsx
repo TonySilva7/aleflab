@@ -1,5 +1,6 @@
 import type { Curriculum, Level } from "../model/Curriculum";
 import { modulesOfLevel } from "../model/curriculumQueries";
+import { toneAt } from "@/shared/ui/tones";
 import { ModuleCard } from "./ModuleCard";
 
 function LevelSection({ level, curriculum }: { level: Level; curriculum: Curriculum }) {
@@ -7,7 +8,11 @@ function LevelSection({ level, curriculum }: { level: Level; curriculum: Curricu
   return (
     <section aria-labelledby={headingId} className="space-y-4">
       <div>
-        <h2 id={headingId} className="text-xl font-semibold">
+        <h2 id={headingId} className="flex items-center gap-3 text-xl font-semibold tracking-tight">
+          <span
+            aria-hidden="true"
+            className={`size-3 rounded-full ${toneAt(level.order - 1).tint}`}
+          />
           Nível {level.order} · {level.title}
         </h2>
         <p className="text-muted-foreground">{level.goal}</p>
@@ -15,7 +20,7 @@ function LevelSection({ level, curriculum }: { level: Level; curriculum: Curricu
       <ul className="grid gap-3 sm:grid-cols-2">
         {modulesOfLevel(curriculum, level.id).map((module) => (
           <li key={module.id}>
-            <ModuleCard module={module} />
+            <ModuleCard module={module} tone={toneAt(level.order - 1)} />
           </li>
         ))}
       </ul>

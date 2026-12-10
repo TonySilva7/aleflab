@@ -13,6 +13,20 @@ interface McqQuestionViewProps {
   onSubmit: (answer: Answer) => void;
 }
 
+interface OptionState {
+  isAnswered: boolean;
+  isCorrectAnswer: boolean;
+  isChosen: boolean;
+}
+
+/** After the answer, the right option is tinted sage and a wrong choice clay; the text says it too. */
+function optionClasses({ isAnswered, isCorrectAnswer, isChosen }: OptionState): string {
+  if (isAnswered && isCorrectAnswer) return "border-tone-sage-edge bg-tone-sage/45";
+  if (isAnswered && isChosen) return "border-tone-clay-edge bg-tone-clay/45";
+  if (isAnswered) return "border-border bg-card opacity-70";
+  return "border-border bg-card hover:bg-muted has-[:checked]:border-foreground/40 has-[:checked]:bg-muted";
+}
+
 export function McqQuestionView({ question, headingId, given, onSubmit }: McqQuestionViewProps) {
   const [choice, setChoice] = useState<number | null>(null);
   const chosen = given?.type === "mcq" ? given.choice : choice;
@@ -30,7 +44,13 @@ export function McqQuestionView({ question, headingId, given, onSubmit }: McqQue
         {question.options.map((option, index) => (
           <label
             key={option}
-            className="flex cursor-pointer items-start gap-3 rounded-lg border border-border p-3 has-[:checked]:border-primary has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-ring"
+            className={`flex cursor-pointer items-start gap-3 rounded-2xl border p-4 transition has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-ring motion-reduce:transition-none ${optionClasses(
+              {
+                isAnswered,
+                isCorrectAnswer: index === question.answer,
+                isChosen: index === chosen,
+              },
+            )}`}
           >
             <input
               type="radio"

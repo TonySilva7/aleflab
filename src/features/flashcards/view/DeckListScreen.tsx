@@ -3,11 +3,11 @@
 import Link from "next/link";
 import { ClientOnly } from "@/shared/components/ClientOnly";
 import { DraftBadge } from "@/shared/components/DraftNotice";
-import { accentAt, type Accent } from "./accents";
+import { toneAt, type Tone } from "@/shared/ui/tones";
 import type { DeckGroup } from "../model/DeckGroup";
 import { useDeckListViewModel, type DeckListItem } from "../viewmodel/useDeckListViewModel";
 
-function DeckCard({ deck, summary, accent }: DeckListItem & { accent: Accent }) {
+function DeckCard({ deck, summary, accent }: DeckListItem & { accent: Tone }) {
   return (
     <Link
       href={`/flashcards/${deck.id}`}
@@ -57,7 +57,7 @@ function DeckSections({ groups }: { groups: readonly DeckGroup[] }) {
           <ul className="grid gap-4 sm:grid-cols-2">
             {section.items.map((item, index) => (
               <li key={item.deck.id}>
-                <DeckCard {...item} accent={accentAt(index)} />
+                <DeckCard {...item} accent={toneAt(index)} />
               </li>
             ))}
           </ul>
