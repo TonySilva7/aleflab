@@ -1,66 +1,82 @@
 # AlefLab
 
-Curso didático de **hebraico bíblico** em 4 níveis (Alfabetização, Formação de palavras, Gramática bíblica, Leitura e interpretação), pensado para que qualquer criança entenda: lições, flash cards com repetição espaçada, quizzes, fluxogramas e leitura de versículos com camadas. Contexto sempre bíblico. Interface em pt-BR.
+Curso didático de **hebraico bíblico** em 4 níveis, pensado para que qualquer criança entenda: lições, flash cards com repetição espaçada, quizzes, fluxogramas e leitura de versículos de Gênesis com camadas. O contexto é sempre bíblico, a interface é em pt-BR e o site é 100% estático (sem servidor, sem conta: o progresso fica no navegador de cada pessoa).
 
-**Status:** escopo ampliado para 4 níveis (decisão D-030). Fases 1 a 8 concluídas (Fundação, Flash cards, Quiz, Currículo e os Níveis 1 a 4); a Fase 9 (Progresso) é a próxima; as próximas fases seguem o `docs/ROADMAP.md`. O README final será escrito na Fase 7.
+## O que tem no site
+
+| Nível | Módulos |
+|---|---|
+| **1. Alfabetização** | Alfabeto, Tipos de consoantes, Vogais, Marcadores (com o dagesh forte e o leve explicados pelo contexto), Sílabas e guturais |
+| **2. Formação de palavras** | Vocabulário (100 palavras por tema, 66 com imagem), Artigo, Marcador de objeto direto, Preposições, Conjunções, Gênero e número |
+| **3. Gramática bíblica** | Substantivos, Verbos, Raízes, Construções sintáticas |
+| **4. Leitura e interpretação** | Leitura com camadas (`/leitura/<id>`), Análise palavra por palavra, Mais passagens |
+
+- **Trilha** (`/`) e uma página por módulo (`/modulos/<id>`), com lições, fluxogramas, baralhos, quizzes e fontes.
+- **Flash cards** (`/flashcards`): cartões que viram, repetição espaçada Leitner de 5 caixas, fila do dia e "estudar tudo". Teclado: clique, Espaço ou Enter viram o cartão; as teclas 1 a 4 avaliam.
+- **Quiz** (`/quiz`): múltipla escolha, verdadeiro ou falso, dividir em sílabas e contar vogais, com feedback imediato. O que você erra vira cartões em **Meus erros**.
+- **Progresso** (`/progresso`): cartões estudados e aprendidos, notas dos quizzes, sequência de dias, pontos para reforçar e o botão **Zerar meu progresso**.
+- **Glossário** (`/glossario`) com busca.
+- Tema claro e escuro, textos curtos em fonte manuscrita (Kalam) e o hebraico sempre em Cardo.
+
+## Conteúdo e fontes
+
+O hebraico nunca é digitado de memória: vem da especificação (`docs/spec/aleflab-spec.md`) ou de fontes públicas com licença conferida, registradas em `docs/sources.md` (Open Scriptures Hebrew Bible, HebrewLexicon, a gramática de Gesenius, o Unicode e o Twemoji para as imagens). Scripts em `scripts/content/` geram os dados a partir delas. O conteúdo dos níveis 1 a 4 foi revisado por uma pessoa (D-071); conteúdo novo entra como rascunho, com aviso no site, até ser revisado. O que ainda não é coberto está em `docs/content-todo.md`.
+
+## Como rodar
+
+Precisa do Node da `.nvmrc` e do npm.
+
+```bash
+nvm use
+npm install
+npm run dev            # http://localhost:3000
+```
+
+| Comando | O que faz |
+|---|---|
+| `npm run lint` | ESLint, com as fronteiras MVVM e a proibição de ciclos |
+| `npm run typecheck` | `next typegen` e `tsc --noEmit` |
+| `npm test` | Vitest (execução única) |
+| `npm run build` | Gera o site estático em `out/` |
+| `npm run format` | Prettier (não toca em `docs/`, `*.md` nem em `src/content/`) |
+
+## Como publicar
+
+O `npm run build` gera `out/`, que é só uma pasta de arquivos. Cada rota é uma pasta com `index.html` (`trailingSlash`), o formato que toda hospedagem entende. O passo a passo para Netlify (recomendado), GitHub Pages, AWS, Google Cloud e Docker/Kubernetes, conferido na documentação oficial, está em **`docs/deploy.md`**.
+
+Para servir em um subcaminho (por exemplo, GitHub Pages em `usuario.github.io/aleflab`), faça o build com `NEXT_PUBLIC_BASE_PATH=/aleflab npm run build`. Não há variáveis obrigatórias.
+
+Hospedagem própria: `docker compose up --build` (Nginx sem privilégios, porta 8080) e os manifestos em `deploy/k8s/`.
+
+## Como o código é organizado
+
+Arquitetura **MVVM** por feature. As fronteiras View → ViewModel → Model são reforçadas pelo ESLint (`eslint/boundaries.mjs`, testado em `eslint/boundaries.test.ts`).
+
+```
+src/app/                        rotas finas e layout
+src/features/<feature>/         model/ (puro) · viewmodel/ (hooks) · view/ (componentes burros)
+src/shared/{ui,components,lib}  shadcn, <Hebrew>, utilitários puros
+src/shared/infra/               adaptadores (repositórios em localStorage)
+src/content/                    dados estáticos tipados (baralhos, quizzes, lições, passagens)
+public/emoji/                   imagens das palavras (Twemoji, CC BY 4.0)
+scripts/content/                geradores de conteúdo a partir das fontes
+```
+
+Os dados da pessoa ficam no `localStorage`, com o prefixo `aleflab:` (`progress`, `mistakes`, `activity`). Os ids guardados nesses dados nunca são renomeados (um teste os fixa).
 
 ## Onde está cada coisa
 
 | Arquivo | Para quê |
 |---|---|
-| `AGENTS.md` | Regras de trabalho (git, arquitetura, qualidade, conteúdo) |
-| `CLAUDE.md` | Importa o `AGENTS.md` e traz orientações específicas do Claude Code |
-| `docs/spec/aleflab-spec.md` | Especificação do produto (o que construir) |
+| `AGENTS.md` / `CLAUDE.md` | Regras de trabalho (git, arquitetura, qualidade, conteúdo) |
+| `docs/spec/aleflab-spec.md` | Especificação do produto |
 | `docs/ROADMAP.md` | Fases e checklists |
-| `docs/standards/engineering-standards.md` | Padrões de código (clean code, SOLID, testes, React/Next) e checklist de revisão |
-| `docs/decisions.md` | Registro de decisões |
-| `docs/content-todo.md` | Conteúdo que precisa de revisão humana |
-| `docs/sources.md` | Fontes públicas e licenças do conteúdo (todo conteúdo novo é rascunho com fonte citada) |
-| `.claude/settings.json` | Configuração compartilhada do Claude Code (sem atribuição de IA em commits/PRs) |
-| `.claude/rules/` | Regras que carregam por caminho (hebraico, MVVM) |
-
-## Como rodar
-Requer o Node da `.nvmrc` (`nvm use`) e npm.
-
-```bash
-npm install
-npm run dev          # http://localhost:3000
-npm run lint && npm run typecheck && npm test && npm run build
-```
-
-O `build` exporta o site estático em `out/` (`output: "export"`). Todos os comandos estão em `AGENTS.md`, seção 6.
-
-## Versões instaladas
-Node 26.15.0 (LTS) · Next.js 16.5.1 · React 19.3.1 · TypeScript 6.0.3 · Tailwind CSS 4.3.5 · shadcn/ui CLI 4.24.1 · Vitest 5.1.2 · ESLint 10.16.0. Tabela completa, com fontes e desvios: `docs/decisions.md`.
-
-## O que já funciona
-- **Trilha** (`/`): os 4 níveis e os 18 módulos. O **Nível 1 (Alfabetização)** está completo (rascunho): Alfabeto, Tipos de consoantes, Vogais, Marcadores e Sílabas e guturais, cada um com lição, baralhos, quiz e (nas sílabas) 4 fluxogramas. O **Nível 2 (Formação de palavras)** também tem conteúdo (rascunho): vocabulário de 100 palavras por tema, artigo, marcador de objeto direto, preposições, conjunções e gênero e número, com exemplos reais de Gênesis. O **Nível 3 (Gramática bíblica)** também: substantivos (absoluto e construto), verbos (família e forma), raízes e como as frases se montam, tudo analisado a partir de Gênesis 1. O **Nível 4 (Leitura e interpretação)** tem a leitura de Gênesis com camadas (ler sem ajuda e depois conferir, com transliteração, significados, destaques e tradução), o painel de análise por palavra e mais duas passagens (`/leitura/<id>`). Todos os 18 módulos têm conteúdo. O **glossário** (`/glossario`) tem busca. Cada módulo tem uma página (`/modulos/<id>`).
-- **Flash cards** (`/flashcards`): dois baralhos ("Primeiras palavras" e "Conceitos"), repetição espaçada Leitner de 5 caixas, fila do dia e "estudar tudo". O progresso fica no navegador (`localStorage`, chave `aleflab:progress`). Teclado: clique, Espaço ou Enter viram o cartão; as teclas 1 a 4 avaliam (Errei, Difícil, Acertei, Fácil).
-- **Quiz** (`/quiz` lista os quizzes; `/quiz/lesson` abre o de sílabas e guturais): 22 questões (múltipla escolha, verdadeiro/falso, "divida a palavra" e "contar vogais") com feedback imediato e nota. As perguntas que você errar viram cartões do baralho **Meus erros** (`/flashcards/meus-erros`), guardados no navegador (`aleflab:mistakes`).
-
-## Estrutura MVVM
-```
-src/app/                        rotas finas e layout
-src/features/<feature>/         model/ (puro) · viewmodel/ (hooks) · view/ (componentes burros)
-src/shared/{ui,components,lib}  shadcn, <Hebrew>, utilitários puros
-src/shared/infra/               adaptadores (ex.: LocalStorageProgressRepository)
-src/content/                    dados estáticos tipados (hebraico copiado da spec)
-```
-As fronteiras são reforçadas pelo ESLint (`eslint/boundaries.mjs`) e testadas em `eslint/boundaries.test.ts`.
-
-## Fonte hebraica
-**Cardo** (OFL, via `next/font/google`), de aparência de edição impressa da Bíblia Hebraica, testada com as palavras e versículos da spec na rota temporária `/dev/hebrew`. Escolha e alternativas: D-014 em `docs/decisions.md`.
-
-| Desktop | Mobile (390 px) |
-|---|---|
-| ![Texto hebraico com niqqud, desktop](docs/images/hebrew-font-desktop.png) | ![Texto hebraico com niqqud, mobile](docs/images/hebrew-font-mobile.png) |
-
-Revisão humana do hebraico pendente: `docs/content-todo.md`.
+| `docs/decisions.md` | Registro de decisões (D-001 em diante) |
+| `docs/standards/engineering-standards.md` | Padrões de código e checklist de revisão |
+| `docs/sources.md` | Fontes e licenças |
+| `docs/content-todo.md` | Estado da revisão do conteúdo e lacunas |
+| `docs/deploy.md` | Publicação |
 
 ## Stack
-Next.js (App Router) · TypeScript · Tailwind CSS 4 · shadcn/ui · MVVM · deploy portátil (compatível com Netlify, Docker/Kubernetes etc.).
 
-## Como continuar o desenvolvimento
-1. Abra o Claude Code na raiz deste diretório.
-2. Peça: "Comece a Fase 1 do `docs/ROADMAP.md`, em modo de plano."
-3. Revise o plano, aprove e acompanhe os commits (sem marcas de IA).
+Next.js 16 (App Router, exportação estática) · React 19 · TypeScript 6 (estrito) · Tailwind CSS 4 · shadcn/ui · Vitest · ESLint. Versões exatas e justificativas: `docs/decisions.md`.

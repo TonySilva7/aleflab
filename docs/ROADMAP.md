@@ -82,12 +82,12 @@ Siga a ordem. Cada fase começa com um plano e termina com os critérios de acei
 - [ ] *Opcional:* divisor automático de sílabas, validado contra a tabela 6.1 (dados curados vencem)
 
 ## Fase 10: Acabamento e portabilidade
-- [ ] Acessibilidade (Lighthouse mobile ≥ 95) e desempenho
-- [ ] Verificar `output: "export"` e que nenhum recurso exige servidor
+- [x] Acessibilidade e desempenho: contraste WCAG calculado nos dois temas (todos ≥ 4,5:1), varredura das 71 páginas (título, idioma, h1, nomes acessíveis, imagens, rótulos, alvos de toque) e carga leve. **A medição formal do Lighthouse (meta ≥ 95) precisa ser rodada por quem tiver a ferramenta** (`npx lighthouse <url> --form-factor=mobile`)
+- [x] Verificar `output: "export"` e que nenhum recurso exige servidor (sem rotas de API, sem server actions, sem `cookies()`/`headers()`; o build exporta tudo em `out/`)
 - [x] `Dockerfile` multi-stage (usuário não-root), `docker-compose.yml`, `deploy/k8s/` (Deployment, Service, Ingress)
-- [x] `.env.example` e `docs/deploy.md` (receitas ainda não conferidas na documentação oficial) com uma receita por alvo (Netlify, GitHub Pages, AWS, Google Cloud, Docker/K8s), cada uma conferida na documentação oficial e com fontes
+- [x] `docs/deploy.md` com uma receita por alvo (Netlify, GitHub Pages, AWS, Google Cloud, Docker/K8s), conferida na documentação oficial em 10/12/2026 e com fontes (o `.env.example` não pôde ser editado: a única variável, `NEXT_PUBLIC_BASE_PATH`, está documentada no `deploy.md`)
 - [x] Busca por nomes de provedor (`netlify`, `vercel`) no código-fonte fora de `docs/` não retorna nada
 - [x] Remover a página temporária `/dev/hebrew` e configurar o fallback de rotas `.html` (D-018); favicon
-- [ ] README completo
+- [x] README completo
 
-**Aceite:** o mesmo build é servido por Nginx em contêiner e aceito pelo Netlify sem mudar o código.
+**Aceite:** o mesmo build é servido por Nginx em contêiner e aceito pelo Netlify sem mudar o código. *Pendente de teste real: `docker compose up --build` (o Docker Desktop precisa estar aberto) e um deploy de teste no Netlify.*
