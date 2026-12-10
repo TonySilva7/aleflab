@@ -32,7 +32,10 @@ describe("StudyScreen", () => {
     renderScreen();
 
     expect(screen.getByText(HEBREW_SAMPLES[0].text)).toHaveAttribute("lang", "he");
-    expect(screen.queryByText("av · pai")).not.toBeInTheDocument();
+    expect(screen.getByText("av · pai").closest("[aria-hidden]")).toHaveAttribute(
+      "aria-hidden",
+      "true",
+    );
     expect(screen.getByRole("button", { name: "Acertei" })).toBeDisabled();
     expect(screen.getByText(/Cartão 1 de 2/)).toBeInTheDocument();
   });
@@ -45,6 +48,23 @@ describe("StudyScreen", () => {
 
     expect(screen.getByText("av · pai")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Acertei" })).toBeEnabled();
+  });
+
+  it("turns the card around: the back becomes the face seen by screen readers, and it is announced", async () => {
+    const user = userEvent.setup();
+    renderScreen();
+
+    await user.click(flipButton());
+
+    expect(screen.getByText("av · pai").closest("[aria-hidden]")).toHaveAttribute(
+      "aria-hidden",
+      "false",
+    );
+    expect(screen.getByText(HEBREW_SAMPLES[0].text).closest("[aria-hidden]")).toHaveAttribute(
+      "aria-hidden",
+      "true",
+    );
+    expect(screen.getByRole("status")).toHaveTextContent("Verso: av · pai");
   });
 
   it.each(["{Enter}", " "])("flips the focused card with the key %j", async (key) => {

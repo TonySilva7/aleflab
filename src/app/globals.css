@@ -128,3 +128,21 @@
     @apply font-sans;
   }
 }
+
+/* A new flashcard pops in; skipped when the person asks for less motion. */
+@keyframes card-pop {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card-pop {
+    animation: card-pop 300ms ease-out;
+  }
+}
