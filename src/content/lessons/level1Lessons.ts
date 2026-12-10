@@ -1,5 +1,5 @@
 import type { Lesson, LessonBlock } from "@/features/lessons/model/Lesson";
-import { letterAudio } from "../audio/audioClips";
+import { letterAudio, vowelAudio } from "../audio/audioClips";
 import { LETTERS } from "../level1/alphabet";
 import { BEGADKEFAT_SOUNDS } from "../level1/begadkefatSounds";
 import { CONSONANT_FAMILIES } from "../level1/families";
@@ -134,6 +134,7 @@ export const VOWELS_LESSON: Lesson = {
       caption: "Os sinais das vogais",
       headers: ["Sinal", "Nome", "Família", "Como soa"],
       rows: VOWEL_SIGNS.map(({ sign, name, family, sound }) => [sign, name, family, sound]),
+      audio: VOWEL_SIGNS.map(({ id }) => vowelAudio(id)),
     },
     {
       type: "callout",

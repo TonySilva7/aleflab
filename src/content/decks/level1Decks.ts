@@ -1,5 +1,5 @@
 import type { Card, Deck } from "@/features/flashcards/model/Card";
-import { letterAudio } from "../audio/audioClips";
+import { letterAudio, vowelAudio } from "../audio/audioClips";
 import { BEGADKEFAT_SOUNDS } from "../level1/begadkefatSounds";
 import { LETTERS } from "../level1/alphabet";
 import { CONSONANT_FAMILIES } from "../level1/families";
@@ -50,7 +50,7 @@ export const VOWEL_SIGNS_DECK: Deck = {
   id: "vowel-signs",
   title: "Sinais das vogais",
   description: "Os sinaizinhos que dão som de vogal às letras.",
-  cards: VOWEL_SIGNS.map(({ id, sign, name, sound }) => card("vowel-signs", id, { front: sign, back: `${name} · ${sound}` })),
+  cards: VOWEL_SIGNS.map(({ id, sign, name, sound }) => card("vowel-signs", id, { front: sign, back: `${name} · ${sound}`, audio: vowelAudio(id) })),
 };
 
 export const MARKERS_DECK: Deck = {

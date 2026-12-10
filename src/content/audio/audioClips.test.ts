@@ -3,8 +3,9 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { PASSAGES } from "../passages";
 import { LETTERS } from "../level1/alphabet";
+import { VOWEL_SIGNS } from "../level1/signs";
 import { BEGADKEFAT_SOUNDS } from "../level1/begadkefatSounds";
-import { BEGADKEFAT_IDS, begadkefatAudio, letterAudio, passageAudio } from "./audioClips";
+import { BEGADKEFAT_IDS, begadkefatAudio, letterAudio, passageAudio, vowelAudio } from "./audioClips";
 
 const fileOf = (path: string | undefined) => join(process.cwd(), "public", "audio", path ?? "missing");
 
@@ -27,6 +28,25 @@ describe("audio clips", () => {
     }
   });
 
+  it("has a recording for every one of the 12 vowel signs taught on the site", () => {
+    expect(VOWEL_SIGNS).toHaveLength(12);
+    expect(VOWEL_SIGNS.every((sign) => existsSync(fileOf(vowelAudio(sign.id))))).toBe(true);
+    expect(vowelAudio("nope")).toBeUndefined();
+  });
+
+  it("ships no recording that nothing uses", async () => {
+    const { readdirSync } = await import("node:fs");
+    const used = [
+      ...LETTERS.map((letter) => letterAudio(letter.id)),
+      ...BEGADKEFAT_SOUNDS.map((sound) => sound.audio),
+      ...VOWEL_SIGNS.map((sign) => vowelAudio(sign.id)),
+      ...PASSAGES.map((passage) => passageAudio(passage.id)),
+    ];
+    const shipped = ["letters", "begadkefat", "vowels", "passages"].flatMap((dir) => readdirSync(fileOf(dir)).map((name) => `${dir}/${name}`));
+
+    expect(shipped.sort()).toEqual([...new Set(used)].sort());
+  });
+
   it("has a recording for every passage that can be read", () => {
     expect(PASSAGES.every((passage) => existsSync(fileOf(passageAudio(passage.id))))).toBe(true);
   });
@@ -37,7 +57,7 @@ describe("audio clips", () => {
     const all = (dir: string) => readdirSync(fileOf(dir)).map((name) => `${dir}/${name}`);
 
     expect(LETTERS.every((letter) => size(letterAudio(letter.id) ?? "") < 10 * 1024)).toBe(true);
-    expect(["letters", "begadkefat", "passages"].flatMap(all).reduce((sum, path) => sum + size(path), 0)).toBeLessThan(1024 * 1024);
+    expect(["letters", "begadkefat", "vowels", "passages"].flatMap(all).reduce((sum, path) => sum + size(path), 0)).toBeLessThan(1024 * 1024);
   });
 });
 
