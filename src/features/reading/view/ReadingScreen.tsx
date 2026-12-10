@@ -2,6 +2,7 @@
 
 import type { Passage } from "@/features/hebrew/model/Passage";
 import type { ReadingNote } from "../model/ReadingNote";
+import { audioSlug } from "@/shared/lib/audioSlug";
 import { PlayButton } from "@/shared/components/PlayButton";
 import { useReadingViewModel } from "../viewmodel/useReadingViewModel";
 import { HighlightLegend } from "./HighlightLegend";
@@ -15,9 +16,17 @@ interface ReadingScreenProps {
   translation?: string;
   /** A recording of the passage read slowly (a path inside public/audio). */
   audio?: string;
+  /** The recordings of words, by the name that audioSlug gives to their transliteration. */
+  wordAudio?: Readonly<Record<string, string>>;
 }
 
-export function ReadingScreen({ passage, notes, translation, audio }: ReadingScreenProps) {
+export function ReadingScreen({
+  passage,
+  notes,
+  translation,
+  audio,
+  wordAudio,
+}: ReadingScreenProps) {
   const viewModel = useReadingViewModel(passage, notes, translation);
   const isChecking = viewModel.mode === "check";
   return (
@@ -60,7 +69,12 @@ export function ReadingScreen({ passage, notes, translation, audio }: ReadingScr
           <p className="mt-1 leading-relaxed">{viewModel.translation}</p>
         </section>
       )}
-      {isChecking && <WordPanel detail={viewModel.selected} />}
+      {isChecking && (
+        <WordPanel
+          detail={viewModel.selected}
+          audio={viewModel.selected && wordAudio?.[audioSlug(viewModel.selected.translit)]}
+        />
+      )}
     </div>
   );
 }

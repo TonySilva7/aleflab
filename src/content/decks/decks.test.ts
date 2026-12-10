@@ -119,3 +119,12 @@ describe("the dagesh cards", () => {
     expect(cards.every((card) => card.kind === "concept")).toBe(true);
   });
 });
+
+describe("the verb deck", () => {
+  it("has a recording on every card, since each of the 17 forms was recorded", () => {
+    const verbs = DECKS.find((deck) => deck.id === "verb-forms");
+
+    expect(verbs?.cards).toHaveLength(17);
+    expect(verbs?.cards.every((card) => card.audio?.startsWith("verbs/"))).toBe(true);
+  });
+});

@@ -1,5 +1,6 @@
 // Pronunciation recordings, prepared by scripts/audio/process_audio.py into public/audio (D-075).
 // The values are paths inside public/audio, without the base path of the site.
+import { audioSlug } from "@/shared/lib/audioSlug";
 import { LETTERS } from "../level1/alphabet";
 import { VOWEL_SIGNS } from "../level1/signs";
 
@@ -23,6 +24,21 @@ export function begadkefatAudio(letterId: string, variant: BegadkefatVariant): s
 export function vowelAudio(signId: string): string | undefined {
   return VOWEL_SIGNS.some((sign) => sign.id === signId) ? `vowels/${signId}.mp3` : undefined;
 }
+
+/** The 17 verb forms of Genesis 1 that have a recording, by their transliteration without the apostrophe. */
+export const VERB_SLUGS = [
+  "bara", "haita", "merachefet", "vayomer", "yehi", "vaihi", "vayar", "vayavdel", "vayikra",
+  "kara", "lehavdil", "vehayu", "lehair", "naase", "veyirdu", "haromes", "vayivra",
+] as const;
+
+/** The recording of a verb form, found by its transliteration ("leha'ir" is stored as "lehair"). */
+export function verbAudio(translit: string): string | undefined {
+  const slug = audioSlug(translit);
+  return (VERB_SLUGS as readonly string[]).includes(slug) ? `verbs/${slug}.mp3` : undefined;
+}
+
+/** The recordings of the words of the readings, by name: a plain object, so a page can hand it to the screen. */
+export const WORD_AUDIO: Readonly<Record<string, string>> = Object.fromEntries(VERB_SLUGS.map((slug) => [slug, `verbs/${slug}.mp3`]));
 
 /** The Hebrew text of a passage, read slowly with pauses. */
 export function passageAudio(passageId: string): string {

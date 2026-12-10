@@ -1,6 +1,7 @@
 import { nounState } from "@/features/hebrew/model/morphology";
 import type { Lesson, LessonBlock } from "@/features/lessons/model/Lesson";
 import { CONSTRUCT_CHAINS, ROOT_FAMILIES, STATE_NOUNS, VERB_EXAMPLES, VERBAL_CLAUSES } from "../level3/analysis";
+import { verbAudio } from "../audio/audioClips";
 import { firstMeaning, mainPart } from "../passages/words";
 
 // Revisado por uma pessoa (D-071). Written for children from Gesenius' Hebrew Grammar (S-004), the OSHB
@@ -82,6 +83,7 @@ export const VERBS_LESSON: Lesson = {
       caption: "Verbos de Gênesis, a família e a forma de cada um",
       headers: ["Palavra", "Leitura", "Quer dizer", "Família", "Forma"],
       rows: VERB_EXAMPLES.map(({ located: { word }, verb }) => [word.text, word.translit, firstMeaning(word.meaning) ?? "", verb.stem, verb.form]),
+      audio: VERB_EXAMPLES.map(({ located: { word } }) => verbAudio(word.translit)),
     },
   ],
 };

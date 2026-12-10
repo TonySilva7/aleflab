@@ -5,7 +5,8 @@ import { PASSAGES } from "../passages";
 import { LETTERS } from "../level1/alphabet";
 import { VOWEL_SIGNS } from "../level1/signs";
 import { BEGADKEFAT_SOUNDS } from "../level1/begadkefatSounds";
-import { BEGADKEFAT_IDS, begadkefatAudio, letterAudio, passageAudio, vowelAudio } from "./audioClips";
+import { VERB_EXAMPLES } from "../level3/analysis";
+import { BEGADKEFAT_IDS, VERB_SLUGS, WORD_AUDIO, begadkefatAudio, letterAudio, passageAudio, verbAudio, vowelAudio } from "./audioClips";
 
 const fileOf = (path: string | undefined) => join(process.cwd(), "public", "audio", path ?? "missing");
 
@@ -41,10 +42,20 @@ describe("audio clips", () => {
       ...BEGADKEFAT_SOUNDS.map((sound) => sound.audio),
       ...VOWEL_SIGNS.map((sign) => vowelAudio(sign.id)),
       ...PASSAGES.map((passage) => passageAudio(passage.id)),
+      ...VERB_SLUGS.map((slug) => verbAudio(slug)),
     ];
-    const shipped = ["letters", "begadkefat", "vowels", "passages"].flatMap((dir) => readdirSync(fileOf(dir)).map((name) => `${dir}/${name}`));
+    const shipped = ["letters", "begadkefat", "vowels", "passages", "verbs"].flatMap((dir) => readdirSync(fileOf(dir)).map((name) => `${dir}/${name}`));
 
     expect(shipped.sort()).toEqual([...new Set(used)].sort());
+  });
+
+  it("has a recording for each of the 17 verb forms analyzed in Genesis, found by their transliteration", () => {
+    expect(VERB_EXAMPLES).toHaveLength(17);
+    expect(VERB_EXAMPLES.every(({ located }) => existsSync(fileOf(verbAudio(located.word.translit))))).toBe(true);
+    expect(VERB_SLUGS.every((slug) => VERB_EXAMPLES.some(({ located }) => located.word.translit.replace(/'/g, "") === slug))).toBe(true);
+    expect(verbAudio("leha'ir")).toBe("verbs/lehair.mp3");
+    expect(verbAudio("ben")).toBeUndefined();
+    expect(Object.keys(WORD_AUDIO).sort()).toEqual([...VERB_SLUGS].sort());
   });
 
   it("has a recording for every passage that can be read", () => {
@@ -57,7 +68,7 @@ describe("audio clips", () => {
     const all = (dir: string) => readdirSync(fileOf(dir)).map((name) => `${dir}/${name}`);
 
     expect(LETTERS.every((letter) => size(letterAudio(letter.id) ?? "") < 10 * 1024)).toBe(true);
-    expect(["letters", "begadkefat", "vowels", "passages"].flatMap(all).reduce((sum, path) => sum + size(path), 0)).toBeLessThan(1024 * 1024);
+    expect(["letters", "begadkefat", "vowels", "passages", "verbs"].flatMap(all).reduce((sum, path) => sum + size(path), 0)).toBeLessThan(1024 * 1024);
   });
 });
 

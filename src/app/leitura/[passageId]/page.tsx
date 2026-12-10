@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CURRICULUM } from "@/content/curriculum";
-import { passageAudio } from "@/content/audio/audioClips";
+import { passageAudio, WORD_AUDIO } from "@/content/audio/audioClips";
 import { findPassage, PASSAGES } from "@/content/passages";
 import { READING_NOTES } from "@/content/reading/notes";
 import { PASSAGE_TRANSLATIONS } from "@/content/reading/translations";
@@ -36,6 +36,7 @@ export default async function ReadingPage({ params }: PageProps<"/leitura/[passa
         notes={READING_NOTES}
         translation={PASSAGE_TRANSLATIONS[passageId]}
         audio={passageAudio(passageId)}
+        wordAudio={WORD_AUDIO}
       />
     </div>
   );

@@ -1,11 +1,12 @@
 import type { Card, Deck } from "@/features/flashcards/model/Card";
 import { nounState } from "@/features/hebrew/model/morphology";
 import { CONSTRUCT_CHAINS, ROOT_FAMILIES, STATE_NOUNS, VERB_EXAMPLES, VERBAL_CLAUSES } from "../level3/analysis";
+import { verbAudio } from "../audio/audioClips";
 import { firstMeaning, mainPart } from "../passages/words";
 
 // Revisado por uma pessoa (D-071). Cards are calculated from the analysis of the Genesis
 // passages (OSHB, S-001) and the lexicon (S-003). Portuguese meanings are drafts.
-const card = (deckId: string, id: string, faces: { front: string; back: string }): Card => ({
+const card = (deckId: string, id: string, faces: { front: string; back: string; audio?: string }): Card => ({
   id: `${deckId}-${id}`,
   deckId,
   kind: "vocab",
@@ -40,7 +41,7 @@ export const VERB_FORMS_DECK: Deck = {
   title: "Formas do verbo",
   description: "Verbos de Gênesis: a família (stem) e a forma de cada um.",
   cards: VERB_EXAMPLES.map(({ located: { word }, verb }) =>
-    card("verb-forms", word.id, { front: word.text, back: `${word.translit} · ${firstMeaning(word.meaning)} (verbo) · ${verb.stem}, ${verb.form}` }),
+    card("verb-forms", word.id, { front: word.text, back: `${word.translit} · ${firstMeaning(word.meaning)} (verbo) · ${verb.stem}, ${verb.form}`, audio: verbAudio(word.translit) }),
   ),
 };
 

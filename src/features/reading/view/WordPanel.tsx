@@ -1,8 +1,15 @@
 import { Hebrew } from "@/shared/components/Hebrew";
+import { PlayButton } from "@/shared/components/PlayButton";
 import { MixedText } from "@/shared/components/MixedText";
 import type { WordDetail } from "../viewmodel/useReadingViewModel";
 
-export function WordPanel({ detail }: { detail: WordDetail | undefined }) {
+interface WordPanelProps {
+  detail: WordDetail | undefined;
+  /** A recording of the word (a path inside public/audio), when there is one. */
+  audio?: string;
+}
+
+export function WordPanel({ detail, audio }: WordPanelProps) {
   return (
     <section
       aria-live="polite"
@@ -16,6 +23,15 @@ export function WordPanel({ detail }: { detail: WordDetail | undefined }) {
       ) : (
         <>
           <Hebrew className="text-center text-5xl">{detail.text}</Hebrew>
+          {audio && (
+            <div className="flex justify-center">
+              <PlayButton
+                src={audio}
+                label={`Ouvir a pronúncia de ${detail.translit}`}
+                text="Ouvir"
+              />
+            </div>
+          )}
           <p className="text-center">
             {detail.translit}
             {detail.meaning && ` · ${detail.meaning}`}

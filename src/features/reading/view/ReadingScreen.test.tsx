@@ -102,3 +102,41 @@ describe("ReadingScreen", () => {
     expect(screen.queryByRole("region", { name: "Detalhes da palavra" })).not.toBeInTheDocument();
   });
 });
+
+describe("ReadingScreen: recording of a word", () => {
+  const wordAudio = { birkia: "verbs/x.mp3" };
+
+  it("offers to hear a word that has a recording, once the word is chosen", async () => {
+    const user = userEvent.setup();
+    render(
+      <ReadingScreen
+        passage={passage}
+        notes={READING_NOTES}
+        translation={PASSAGE_TRANSLATIONS[passage.id]}
+        wordAudio={wordAudio}
+      />,
+    );
+    await user.click(screen.getByRole("button", { name: "Conferir com ajuda" }));
+
+    await user.click(screen.getAllByRole("button", { name: /birkia/ })[0]);
+
+    expect(screen.getByRole("button", { name: "Ouvir a pronúncia de birkia" })).toBeInTheDocument();
+  });
+
+  it("offers nothing for a word without a recording", async () => {
+    const user = userEvent.setup();
+    render(
+      <ReadingScreen
+        passage={passage}
+        notes={READING_NOTES}
+        translation={PASSAGE_TRANSLATIONS[passage.id]}
+        wordAudio={wordAudio}
+      />,
+    );
+    await user.click(screen.getByRole("button", { name: "Conferir com ajuda" }));
+
+    await user.click(screen.getAllByRole("button", { name: /vayomer/ })[0]);
+
+    expect(screen.queryByRole("button", { name: /Ouvir a pronúncia/ })).not.toBeInTheDocument();
+  });
+});
