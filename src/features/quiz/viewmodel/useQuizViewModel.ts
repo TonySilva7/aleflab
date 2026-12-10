@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useMistakesRepository } from "@/features/flashcards/viewmodel/MistakesRepositoryContext";
 import { mergeMistakeCards } from "@/features/flashcards/model/mistakesDeck";
 import type { MistakesRepository } from "@/features/flashcards/model/MistakesRepository";
+import { useActivityRecorder } from "@/features/progress/viewmodel/useActivityRecorder";
 import type { Answer } from "../model/Answer";
 import { buildMistakeCards } from "../model/mistakeCards";
 import type { Quiz } from "../model/Question";
@@ -72,6 +73,7 @@ function describeQuiz({ session, mistakesAdded, hasSaveError }: QuizState) {
 /** State and actions of the quiz screen. Wrong answers become flashcards when the quiz finishes. */
 export function useQuizViewModel(quiz: Quiz) {
   const repository = useMistakesRepository();
+  const activity = useActivityRecorder();
   const [state, setState] = useState(() => freshState(quiz));
 
   const submit = (answer: Answer) => {
@@ -81,6 +83,10 @@ export function useQuizViewModel(quiz: Quiz) {
   const next = () => {
     const session = advance(state.session);
     const justFinished = isFinished(session) && !isFinished(state.session);
+    if (justFinished) {
+      const { correct, total } = scoreOf(session);
+      activity.recordQuiz({ quizId: session.quiz.id, correct, total });
+    }
     setState({ ...state, session, ...(justFinished ? saveMistakes(session, repository) : {}) });
   };
 

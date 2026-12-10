@@ -7,22 +7,37 @@ const FOCUS_RING =
 export function SiteHeader() {
   return (
     <header className="border-b border-border">
-      <div className="mx-auto flex h-14 w-full max-w-3xl items-center justify-between px-4">
-        <div className="flex items-center gap-6">
+      <div className="mx-auto flex min-h-14 w-full max-w-3xl flex-wrap items-center justify-between gap-x-6 gap-y-1 px-4 py-2">
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-1">
           <Link href="/" className={`text-lg font-semibold tracking-tight ${FOCUS_RING}`}>
             AlefLab
           </Link>
-          <nav aria-label="Principal" className="flex items-center gap-4">
-            <Link href="/" className={`text-sm hover:underline ${FOCUS_RING}`}>
+          <nav aria-label="Principal" className="flex flex-wrap items-center gap-x-4 gap-y-1">
+            <Link href="/" className={`text-sm whitespace-nowrap hover:underline ${FOCUS_RING}`}>
               Trilha
             </Link>
-            <Link href="/flashcards" className={`text-sm hover:underline ${FOCUS_RING}`}>
+            <Link
+              href="/flashcards"
+              className={`text-sm whitespace-nowrap hover:underline ${FOCUS_RING}`}
+            >
               Flash cards
             </Link>
-            <Link href="/quiz" className={`text-sm hover:underline ${FOCUS_RING}`}>
+            <Link
+              href="/quiz"
+              className={`text-sm whitespace-nowrap hover:underline ${FOCUS_RING}`}
+            >
               Quiz
             </Link>
-            <Link href="/glossario" className={`text-sm hover:underline ${FOCUS_RING}`}>
+            <Link
+              href="/progresso"
+              className={`text-sm whitespace-nowrap hover:underline ${FOCUS_RING}`}
+            >
+              Progresso
+            </Link>
+            <Link
+              href="/glossario"
+              className={`text-sm whitespace-nowrap hover:underline ${FOCUS_RING}`}
+            >
               Glossário
             </Link>
           </nav>

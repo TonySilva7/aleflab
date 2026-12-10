@@ -77,7 +77,7 @@ Siga a ordem. Cada fase começa com um plano e termina com os critérios de acei
 **Aceite (leitura):** todos os destaques da tabela 6.4 da spec presentes e com rótulo/forma além da cor.
 
 ## Fase 9: Progresso (+ opcional)
-- [ ] Painel de progresso por nível e módulo (caixas, acertos, sequência de dias, pontos fracos)
+- [x] Painel de progresso por nível e módulo (caixas, acertos, sequência de dias, pontos fracos)
 - [ ] Linha do tempo só com fatos da aula (6.7); demais fatos só com fonte citada
 - [ ] *Opcional:* divisor automático de sílabas, validado contra a tabela 6.1 (dados curados vencem)
 

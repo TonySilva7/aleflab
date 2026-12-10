@@ -6,12 +6,16 @@ import { InMemoryMistakesRepository } from "@/features/flashcards/model/InMemory
 import type { MistakesRepository } from "@/features/flashcards/model/MistakesRepository";
 import { MistakesRepositoryContext } from "@/features/flashcards/viewmodel/MistakesRepositoryContext";
 import type { ProgressRepository } from "@/features/progress/model/ProgressRepository";
+import { InMemoryActivityRepository } from "@/features/progress/model/InMemoryActivityRepository";
+import type { ActivityRepository } from "@/features/progress/model/ActivityRepository";
+import { ActivityRepositoryContext } from "@/features/progress/viewmodel/ActivityRepositoryContext";
 import { ProgressRepositoryContext } from "@/features/progress/viewmodel/ProgressRepositoryContext";
 import { ClockContext } from "@/shared/hooks/ClockContext";
 import {
   LocalStorageProgressRepository,
   type KeyValueStorage,
 } from "@/shared/infra/LocalStorageProgressRepository";
+import { LocalStorageActivityRepository } from "@/shared/infra/LocalStorageActivityRepository";
 import { LocalStorageMistakesRepository } from "@/shared/infra/LocalStorageMistakesRepository";
 import { systemClock } from "@/shared/infra/SystemClock";
 
@@ -37,6 +41,7 @@ function browserStorage(): KeyValueStorage {
 interface Repositories {
   readonly progress: ProgressRepository;
   readonly mistakes: MistakesRepository;
+  readonly activity: ActivityRepository;
 }
 
 function createRepositories(): Repositories {
@@ -46,12 +51,14 @@ function createRepositories(): Repositories {
     return {
       progress: new InMemoryProgressRepository(),
       mistakes: new InMemoryMistakesRepository(),
+      activity: new InMemoryActivityRepository(),
     };
   }
   const storage = browserStorage();
   return {
     progress: new LocalStorageProgressRepository(storage),
     mistakes: new LocalStorageMistakesRepository(storage),
+    activity: new LocalStorageActivityRepository(storage),
   };
 }
 
@@ -62,7 +69,9 @@ export function AppProviders({ children }: { children: ReactNode }) {
     <ClockContext value={systemClock}>
       <ProgressRepositoryContext value={repositories.progress}>
         <MistakesRepositoryContext value={repositories.mistakes}>
-          {children}
+          <ActivityRepositoryContext value={repositories.activity}>
+            {children}
+          </ActivityRepositoryContext>
         </MistakesRepositoryContext>
       </ProgressRepositoryContext>
     </ClockContext>

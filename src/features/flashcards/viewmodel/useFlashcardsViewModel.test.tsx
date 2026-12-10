@@ -1,5 +1,8 @@
 import { act, renderHook } from "@testing-library/react";
+import type { ReactNode } from "react";
 import { beforeEach, describe, expect, it } from "vitest";
+import { InMemoryActivityRepository } from "@/features/progress/model/InMemoryActivityRepository";
+import { ActivityRepositoryContext } from "@/features/progress/viewmodel/ActivityRepositoryContext";
 import { InMemoryProgressRepository } from "@/features/progress/model/InMemoryProgressRepository";
 import type { ProgressRepository } from "@/features/progress/model/ProgressRepository";
 import { aCardProgress, aSnapshotOf } from "@/features/progress/model/testing/aCardProgress";
@@ -143,5 +146,24 @@ describe("useFlashcardsViewModel", () => {
 
     expect(result.current.hasSaveError).toBe(true);
     expect(result.current.currentCard?.id).toBe("b");
+  });
+});
+
+describe("useFlashcardsViewModel activity", () => {
+  it("counts the day as a day of study when a card is rated", () => {
+    const activity = new InMemoryActivityRepository();
+    const Base = createWrapper(repository, clock);
+    const wrapper = ({ children }: { children: ReactNode }) => (
+      <Base>
+        <ActivityRepositoryContext value={activity}>{children}</ActivityRepositoryContext>
+      </Base>
+    );
+    const { result } = renderHook(() => useFlashcardsViewModel(deck), { wrapper });
+    expect(activity.load().studyDays).toEqual([]);
+
+    act(() => result.current.flip());
+    act(() => result.current.rate("good"));
+
+    expect(activity.load().studyDays).toEqual(["2026-01-10"]);
   });
 });

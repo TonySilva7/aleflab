@@ -4,6 +4,9 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { InMemoryMistakesRepository } from "@/features/flashcards/model/InMemoryMistakesRepository";
 import type { MistakesRepository } from "@/features/flashcards/model/MistakesRepository";
 import { MistakesRepositoryContext } from "@/features/flashcards/viewmodel/MistakesRepositoryContext";
+import { InMemoryActivityRepository } from "@/features/progress/model/InMemoryActivityRepository";
+import { ActivityRepositoryContext } from "@/features/progress/viewmodel/ActivityRepositoryContext";
+import { ClockContext } from "@/shared/hooks/ClockContext";
 import { aMcq, aQuiz, aTrueFalse } from "../model/testing/builders";
 import { useQuizViewModel } from "./useQuizViewModel";
 
@@ -151,5 +154,28 @@ describe("useQuizViewModel", () => {
 
     expect(result.current.hasSaveError).toBe(true);
     expect(result.current.isFinished).toBe(true);
+  });
+});
+
+describe("useQuizViewModel activity", () => {
+  it("records the score when the quiz finishes, and not before", () => {
+    const activity = new InMemoryActivityRepository();
+    const wrapper = ({ children }: { children: ReactNode }) => (
+      <ClockContext value={{ now: () => new Date(2026, 2, 10, 9) }}>
+        <ActivityRepositoryContext value={activity}>
+          <MistakesRepositoryContext value={repository}>{children}</MistakesRepositoryContext>
+        </ActivityRepositoryContext>
+      </ClockContext>
+    );
+    const { result } = renderHook(() => useQuizViewModel(quiz), { wrapper });
+
+    act(() => result.current.submit(right));
+    act(() => result.current.next());
+    expect(activity.load().quizResults).toEqual([]);
+    act(() => result.current.submit({ type: "tf", value: false }));
+    act(() => result.current.next());
+
+    expect(activity.load().quizResults).toMatchObject([{ quizId: quiz.id, correct: 1, total: 2 }]);
+    expect(activity.load().studyDays).toEqual(["2026-03-10"]);
   });
 });

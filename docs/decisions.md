@@ -233,3 +233,11 @@ A tradução livre do versículo existe só para Gênesis 1:14-15 e vem da spec 
 ### D-058 · Defeitos achados na verificação
 O lint pegou uma mutação de variável durante a renderização no ViewModel (corrigido com funções puras); a legenda dos destaques tinha o sublinhado cruzando o texto da linha seguinte (corrigido com uma grade de duas colunas).
 
+## Decisões da Fase 9
+
+### D-059 · Painel de progresso e registro de atividade
+`/progresso` mostra, por nível e módulo, cartões estudados e bem aprendidos (caixa 4 ou mais), acertos nos cartões, quizzes feitos e a melhor nota de cada quiz, a sequência de dias e os "pontos fracos" (menos de 70% de acertos, com ao menos 5 respostas, ou quiz abaixo de 70%). Os dias de estudo e os resultados dos quizzes ficam em `aleflab:activity` (`ActivityLog`, repositório injetado, mesmo contrato de teste dos outros). Estudar um cartão ou terminar um quiz conta o dia. Sem o provedor de atividade, as telas funcionam sem registrar (`useActivityRecorder`).
+
+### D-060 · Fora da Fase 9
+A linha do tempo não foi feita: só confirmei uma fato com fonte (Gesenius §7: os sinais de vogal foram desenvolvidos entre os séculos VI e VII d.C.), pouco para uma linha do tempo. O divisor automático de sílabas (opcional) também ficou de fora.
+

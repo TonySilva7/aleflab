@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { SaveResult } from "@/features/progress/model/ProgressRepository";
 import type { ProgressSnapshot } from "@/features/progress/model/ProgressSnapshot";
+import { useActivityRecorder } from "@/features/progress/viewmodel/useActivityRecorder";
 import { useProgressRepository } from "@/features/progress/viewmodel/ProgressRepositoryContext";
 import { useClock } from "@/shared/hooks/ClockContext";
 import type { Card, Deck } from "../model/Card";
@@ -73,6 +74,7 @@ function describeSession(deck: Deck, state: SessionState) {
 export function useFlashcardsViewModel(deck: Deck, scheduler: ReviewScheduler = leitnerScheduler) {
   const repository = useProgressRepository();
   const clock = useClock();
+  const activity = useActivityRecorder();
   const [state, setState] = useState(() =>
     beginSession({ deck, snapshot: repository.load(), startedAt: clock.now(), mode: "due" }),
   );
@@ -92,6 +94,7 @@ export function useFlashcardsViewModel(deck: Deck, scheduler: ReviewScheduler = 
       scheduler,
     });
     setState(afterRating(state, snapshot, repository.save(snapshot)));
+    activity.recordStudy();
   };
 
   const startSession = (mode: StudyMode) => {
