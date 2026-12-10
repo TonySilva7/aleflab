@@ -11,19 +11,33 @@ function DeckCard({ deck, summary, accent }: DeckListItem & { accent: Accent }) 
   return (
     <Link
       href={`/flashcards/${deck.id}`}
-      className={`block h-full space-y-3 rounded-3xl border-2 border-b-8 border-border bg-card p-5 shadow-sm transition-transform hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none ${accent.edge}`}
+      className="group flex h-full flex-col gap-4 rounded-3xl border border-border bg-card p-6 shadow-[0_1px_2px_rgb(0_0_0/0.04)] transition hover:-translate-y-0.5 hover:shadow-[0_16px_32px_-18px_rgb(0_0_0/0.25)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none"
     >
-      <h3 className="text-lg font-bold">{deck.title}</h3>
-      <p className="text-sm text-muted-foreground">{deck.description}</p>
+      <span
+        aria-hidden="true"
+        className={`flex size-11 items-center justify-center rounded-2xl text-lg font-semibold text-tone-ink ${accent.tint}`}
+      >
+        {summary.total}
+      </span>
+      <div className="space-y-1">
+        <h3 className="text-lg font-semibold tracking-tight">{deck.title}</h3>
+        <p className="text-sm leading-relaxed text-muted-foreground">{deck.description}</p>
+      </div>
       {summary.total === 0 ? (
-        <p className="text-sm">Nenhum cartão ainda</p>
+        <p className="mt-auto text-sm text-muted-foreground">Nenhum cartão ainda</p>
       ) : (
-        <p className="flex flex-wrap gap-2 text-sm font-semibold">
-          <span className={`rounded-full px-3 py-1 text-tone-ink ${accent.tint}`}>
+        <p className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
+          <span
+            className={
+              summary.reviewCount > 0
+                ? `rounded-full px-3 py-0.5 font-medium text-tone-ink ${accent.tint}`
+                : undefined
+            }
+          >
             {summary.reviewCount} para revisar
           </span>
-          <span className="rounded-full bg-muted px-3 py-1">{summary.newCount} novos</span>
-          <span className="rounded-full bg-muted px-3 py-1">{summary.total} cartões</span>
+          <span>{summary.newCount} novos</span>
+          <span>{summary.total} cartões</span>
         </p>
       )}
     </Link>
