@@ -1,7 +1,8 @@
-import type { Lesson } from "@/features/lessons/model/Lesson";
+import type { Lesson, LessonBlock } from "@/features/lessons/model/Lesson";
 import { LETTERS } from "../level1/alphabet";
 import { CONSONANT_FAMILIES } from "../level1/families";
 import { SPEC_WORDS, GAVOAH } from "../level1/specWords";
+import { DAGESH_EXAMPLES, type DageshExampleKind } from "../level1/dageshExamples";
 import { MARKERS, VOWEL_SIGNS } from "../level1/signs";
 
 // TODO(conteúdo): draft written for children from Gesenius' Hebrew Grammar (S-004) and the Unicode
@@ -136,10 +137,26 @@ export const VOWELS_LESSON: Lesson = {
   ],
 };
 
+const SHORT_REFERENCE = (reference: string): string => reference.replace("Gênesis", "Gn");
+
+/** A table of the examples of one kind, with the word before each one when it decides the answer. */
+function dageshTable(kind: DageshExampleKind, caption: string): LessonBlock {
+  return {
+    type: "table",
+    caption,
+    headers: ["Palavra de antes", "Palavra", "Por quê"],
+    rows: DAGESH_EXAMPLES.filter((example) => example.kind === kind).map((example) => [
+      example.previous?.text ?? "—",
+      example.word.text,
+      `${example.why} (${SHORT_REFERENCE(example.reference)})`,
+    ]),
+  };
+}
+
 export const MARKERS_LESSON: Lesson = {
   id: "markers",
   title: "Marcadores: pontinhos e tracinhos",
-  references: ["Gesenius' Hebrew Grammar, §6, §12, §13, §14 e §16", "Gênesis 1:14-15 (exemplos)"],
+  references: ["Gesenius' Hebrew Grammar, §6, §12, §13, §14, §16, §20 e §21", "Gênesis 1:1-5, 1:14-15 e 1:26-27 (exemplos, texto do Open Scriptures Hebrew Bible)"],
   blocks: [
     {
       type: "paragraph",
@@ -148,14 +165,41 @@ export const MARKERS_LESSON: Lesson = {
     { type: "heading", text: "Dagesh: o pontinho dentro da letra" },
     {
       type: "paragraph",
-      text: "O dagesh é um ponto no meio de uma consoante. Ele tem dois usos. O dagesh forte fortalece a letra: ela é lida como se fosse dobrada, e a sílaba se divide ali. O dagesh leve só aparece nas letras begadkefat e mostra o som duro.",
+      text: "O dagesh é um ponto no meio de uma consoante. O ponto é sempre igual, mas existem dois dageshes diferentes: o forte e o leve. O ponto sozinho não diz qual é. Para saber, é preciso olhar as letras e as palavras ao redor dele.",
+    },
+    {
+      type: "list",
+      items: [
+        "Dagesh forte: a letra é lida como se fosse dobrada, e a sílaba se divide ali. Pode aparecer em quase qualquer letra e sempre vem depois de uma vogal.",
+        "Dagesh leve: só aparece nas seis letras bet, gimel, dalet, kaf, pe e tav, e mostra o som duro. Nunca vem depois de uma vogal.",
+        "Sem dagesh: depois de uma vogal, essas seis letras ficam sem ponto e soam suaves. Por exemplo, o bet soa como v.",
+      ],
+    },
+    { type: "heading", text: "Como descobrir qual é: olhe os vizinhos" },
+    {
+      type: "list",
+      items: [
+        "1. Veja a letra do ponto. Se ela não for bet, gimel, dalet, kaf, pe ou tav, o ponto é dagesh forte.",
+        "2. Se for uma das seis, olhe a letra de antes, na mesma palavra. Se ela tem uma vogal, o ponto é dagesh forte.",
+        "3. Se a letra de antes tem só um shevá parado (sem vogal), o ponto é dagesh leve.",
+        "4. Se a letra é a primeira da palavra, não há letra de antes. Olhe, então, a palavra de antes: se ela termina numa consoante sem vogal, ou se a letra abre o texto, o ponto é dagesh leve.",
+        "5. Se a palavra de antes termina numa vogal e as duas palavras se leem juntas, a letra costuma ficar sem ponto e suave. Quando há um ponto mesmo assim, ele depende de um sinal de pausa na palavra de antes, que este curso não mostra. Nesse caso, não tente adivinhar.",
+      ],
     },
     {
       type: "callout",
-      kind: "dica",
-      text: "Como saber qual é qual? O dagesh forte sempre vem depois de uma vogal. O dagesh leve nunca tem vogal antes dele, e fica no começo de palavras e de sílabas.",
+      kind: "atencao",
+      text: "Não confunda: um vav com um ponto no meio e sem vogal é o shureq, que se lê u. E um ponto dentro do he no fim da palavra é o mapik, explicado mais abaixo. Nenhum dos dois é dagesh.",
     },
-    { type: "example", hebrew: SPEC_WORDS.hashamayim, translit: "hash·sha·ma·yim", meaning: "os céus (dagesh forte no shin)", reference: "Gênesis 1:14" },
+    {
+      type: "callout",
+      kind: "excecao",
+      text: "Há poucas exceções. Às vezes uma das seis letras leva dagesh mesmo depois de uma vogal, só para não juntar sons suaves demais (Gesenius, §21). Essas exceções não entram nas regras acima.",
+    },
+    { type: "heading", text: "Exemplos com as palavras ao lado" },
+    dageshTable("forte", "Dagesh forte"),
+    dageshTable("leve", "Dagesh leve"),
+    dageshTable("suave", "Sem dagesh: a letra suave"),
     { type: "heading", text: "Mapik: o ponto no he do fim" },
     {
       type: "paragraph",

@@ -1,6 +1,7 @@
 import type { Quiz } from "@/features/quiz/model/Question";
 import { LETTERS } from "../level1/alphabet";
 import { CONSONANT_FAMILIES } from "../level1/families";
+import { DAGESH_EXAMPLES, DAGESH_KIND_LABELS } from "../level1/dageshExamples";
 import { MARKERS, VOWEL_SIGNS } from "../level1/signs";
 import { buildChoiceQuiz, type ChoiceItem } from "./choiceQuiz";
 
@@ -47,3 +48,19 @@ export const MARKERS_QUIZ: Quiz = buildChoiceQuiz(
   { id: "markers", title: "Quiz dos marcadores", description: "Descubra para que serve cada marcador.", idPrefix: "marcadores" },
   MARKERS.map(({ id, sign, name, role }) => ({ id, prompt: `Para que serve o ${name} (${sign})?`, answer: role, explanation: `O ${name}: ${role}` })),
 );
+
+const DAGESH_CHOICES = Object.values(DAGESH_KIND_LABELS);
+
+// TODO(conteúdo): draft. Each question names the letter and shows the neighbors that decide the
+// answer; the answers are computed by features/hebrew/model/dagesh.ts from Gesenius §12 to §21.
+export const DAGESH_QUIZ: Quiz = buildChoiceQuiz(
+  { id: "dagesh", title: "Quiz: que dagesh é este?", description: "Olhe a letra de antes e a palavra de antes para decidir.", idPrefix: "dagesh" },
+  DAGESH_EXAMPLES.map((example) => ({
+    id: example.id,
+    prompt: `Olhe a letra ${example.letterName} (${example.letter}) na palavra ${example.word.text} (${example.reference}).${example.previous ? ` A palavra de antes é ${example.previous.text}.` : ""}${example.startsText ? " É a primeira palavra do texto." : ""} Que ponto ela tem, se tiver algum?`,
+    answer: DAGESH_KIND_LABELS[example.kind],
+    explanation: `${DAGESH_KIND_LABELS[example.kind]}. ${example.why}`,
+    candidates: DAGESH_CHOICES,
+  })),
+);
+

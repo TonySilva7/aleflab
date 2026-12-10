@@ -48,6 +48,8 @@ O conteúdo inicial foi reconstituído a partir da transcrição de uma aula (se
 
 - [ ] **Implantação:** executar `docker build`/`docker compose up` e conferir as receitas de `docs/deploy.md` (Netlify, GitHub Pages, AWS, Google Cloud) na documentação oficial; rodar Lighthouse mobile (meta ≥ 95)
 
+- [ ] **Dagesh (Marcadores):** revisar a lição, os 17 exemplos (`src/content/level1/dageshExamples.ts`, `geseniusDagesh.ts`), o baralho `dagesh-context`, o quiz `dagesh` e o fluxograma `dagesh-kind`. Falta cobrir o dagesh depois de palavra que termina em vogal (depende do acento) e as exceções de §21 d
+
 ## Lacunas conhecidas
 - Áudio de pronúncia: fora do escopo desta versão.
 - Versículos seguintes ao 1:15 (marcadores de objeto direto, lista de palavras com artigo): ainda sem texto.

@@ -1,6 +1,7 @@
 import type { Card, Deck } from "@/features/flashcards/model/Card";
 import { LETTERS } from "../level1/alphabet";
 import { CONSONANT_FAMILIES } from "../level1/families";
+import { DAGESH_EXAMPLES, DAGESH_KIND_LABELS } from "../level1/dageshExamples";
 import { MARKERS, VOWEL_SIGNS } from "../level1/signs";
 
 // TODO(conteúdo): draft (docs/content-todo.md). Every card is built from the data of
@@ -52,5 +53,24 @@ export const MARKERS_DECK: Deck = {
   id: "markers",
   title: "Marcadores",
   description: "Pontos e tracinhos que mudam como a letra é lida.",
-  cards: MARKERS.map(({ id, sign, name, role }) => card("markers", id, { front: sign, back: `${name} · ${role}` })),
+  cards: MARKERS.map(({ id, sign, name, role }) =>
+    // Both dageshes are the same dot, so their cards ask how to tell them apart instead of showing it.
+    id.startsWith("dagesh")
+      ? { id: `markers-${id}`, deckId: "markers", kind: "concept" as const, front: `Como saber que o ponto dentro da letra é o ${name}?`, back: role }
+      : card("markers", id, { front: sign, back: `${name} · ${role}` }),
+  ),
+};
+
+/** Is the dot a strong or a light dagesh, or is the letter soft? Each card shows the neighbors that decide it. */
+export const DAGESH_CONTEXT_DECK: Deck = {
+  id: "dagesh-context",
+  title: "Que dagesh é este?",
+  description: "Palavras da Bíblia com o ponto dentro da letra. Olhe a letra de antes e a palavra de antes para decidir.",
+  cards: DAGESH_EXAMPLES.map((example) => ({
+    id: `dagesh-context-${example.id}`,
+    deckId: "dagesh-context",
+    kind: "concept" as const,
+    front: `Olhe a letra ${example.letterName} (${example.letter}) na palavra ${example.word.text} (${example.reference}).${example.previous ? ` A palavra de antes é ${example.previous.text}.` : ""}${example.startsText ? " É a primeira palavra do texto." : ""} Que ponto ela tem?`,
+    back: `${DAGESH_KIND_LABELS[example.kind]}. ${example.why}`,
+  })),
 };

@@ -9,7 +9,7 @@ import {
   PREPOSITIONS_QUIZ,
   VOCABULARY_QUIZ,
 } from "./level2Quizzes";
-import { ALPHABET_QUIZ, CONSONANTS_QUIZ, MARKERS_QUIZ, VOWELS_QUIZ } from "./level1Quizzes";
+import { ALPHABET_QUIZ, CONSONANTS_QUIZ, DAGESH_QUIZ, MARKERS_QUIZ, VOWELS_QUIZ } from "./level1Quizzes";
 import { LESSON_QUIZ } from "./lessonQuiz";
 
 /** Every quiz offered to the learner; a new quiz is a new file added to this list. */
@@ -18,6 +18,7 @@ export const QUIZZES: readonly Quiz[] = [
   CONSONANTS_QUIZ,
   VOWELS_QUIZ,
   MARKERS_QUIZ,
+  DAGESH_QUIZ,
   LESSON_QUIZ,
   VOCABULARY_QUIZ,
   ARTICLE_QUIZ,

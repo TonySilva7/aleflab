@@ -7,6 +7,7 @@ it("lists every quiz with the title of its module, in the order of the trail", (
     ["consonants", "Tipos de consoantes"],
     ["vowels", "Vogais"],
     ["markers", "Marcadores"],
+    ["dagesh", "Marcadores"],
     ["lesson", "Sílabas e guturais"],
     ["vocabulary-words", "Vocabulário"],
     ["article", "Artigo"],
@@ -24,4 +25,13 @@ it("lists every quiz with the title of its module, in the order of the trail", (
 
 it("marks quizzes of draft modules as drafts", () => {
   expect(QUIZ_ENTRIES.every((entry) => entry.isDraft)).toBe(true);
+});
+
+it("asks about the dagesh with the letter and its neighbors, and a right answer that follows the rules", () => {
+  const quiz = QUIZ_ENTRIES.find((entry) => entry.quiz.id === "dagesh")?.quiz;
+  const first = quiz?.questions[0];
+
+  expect(quiz?.questions).toHaveLength(17);
+  expect(first?.type === "mcq" && first.prompt.includes("Olhe a letra")).toBe(true);
+  expect(quiz?.questions.every((question) => question.type === "mcq" && question.options.length === 3)).toBe(true);
 });

@@ -70,4 +70,25 @@ export const FURTIVE_PATACH: Flowchart = {
   ],
 };
 
-export const SYLLABLE_FLOWCHARTS: readonly Flowchart[] = [SYLLABLE_DIVISION, SHEVA_SILENT_OR_VOCAL, GUTTURAL_RULES, FURTIVE_PATACH];
+const begadkefat = ["bet", "gimel", "dalet", "kaf", "pe", "tav"].map(letter).join(" ");
+
+export const DAGESH_KIND: Flowchart = {
+  id: "dagesh-kind",
+  title: "Que dagesh é este?",
+  description: "Uma regra simples para começar. Ela não cobre todos os casos.",
+  startId: "start",
+  nodes: [
+    { id: "start", kind: "start", text: "Ache o ponto dentro da letra.", next: "is-bgdkpt" },
+    { id: "is-bgdkpt", kind: "question", text: `A letra é uma destas seis: ${begadkefat} (bet, gimel, dalet, kaf, pe, tav)?`, yes: "vowel-before", no: "forte-other" },
+    { id: "vowel-before", kind: "question", text: "A letra de antes, na mesma palavra, tem uma vogal?", yes: "forte-vowel", no: "first-letter" },
+    { id: "first-letter", kind: "question", text: "A letra do ponto é a primeira da palavra?", yes: "word-before", no: "leve-sheva" },
+    { id: "word-before", kind: "question", text: "A palavra de antes termina numa consoante sem vogal, ou esta palavra abre o texto?", yes: "leve-start", no: "unsure" },
+    { id: "forte-other", kind: "end", text: "É dagesh forte. Nas outras letras, o ponto só pode ser forte: a letra é dobrada e a sílaba se divide nela." },
+    { id: "forte-vowel", kind: "end", text: "É dagesh forte. Um ponto depois de uma vogal dobra a letra e divide a sílaba nela." },
+    { id: "leve-sheva", kind: "end", text: "É dagesh leve. Antes da letra há só um shevá parado, e a letra soa dura." },
+    { id: "leve-start", kind: "end", text: "É dagesh leve. A letra começa uma sílaba depois de uma consoante sem vogal (ou no começo do texto), e soa dura." },
+    { id: "unsure", kind: "end", text: "Aqui o ponto depende de um sinal de pausa na palavra de antes, que este curso não mostra. Não tente adivinhar. Sem ponto, a letra depois de uma vogal é suave." },
+  ],
+};
+
+export const SYLLABLE_FLOWCHARTS: readonly Flowchart[] = [SYLLABLE_DIVISION, SHEVA_SILENT_OR_VOCAL, GUTTURAL_RULES, FURTIVE_PATACH, DAGESH_KIND];

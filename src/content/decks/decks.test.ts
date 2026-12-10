@@ -59,7 +59,7 @@ describe("DECKS", () => {
   });
 });
 
-const LEVEL1_IDS = ["alphabet", "alphabet-finals", "consonant-families", "vowel-signs", "markers"];
+const LEVEL1_IDS = ["alphabet", "alphabet-finals", "consonant-families", "vowel-signs", "markers", "dagesh-context"];
 const LEVEL2_IDS = ["vocab-pessoas", "vocab-natureza", "vocab-corpo", "vocab-lugares", "vocab-ideias", "vocab-acoes", "article", "object-marker", "prepositions", "conjunctions", "gender-number"];
 const LEVEL3_IDS = ["noun-states", "construct-chains", "verb-forms", "roots", "verbal-clauses"];
 const LEVEL4_IDS = ["passage-words"];
@@ -70,8 +70,8 @@ describe("decks built from the Level 1 and Level 2 data", () => {
     expect(builtDecks.map((deck) => deck.id)).toEqual([...LEVEL1_IDS, ...LEVEL2_IDS, ...LEVEL3_IDS, ...LEVEL4_IDS]);
   });
 
-  it("show only Hebrew letters, signs, spaces and the dotted circle on the front", () => {
-    const fronts = builtDecks.flatMap((deck) => deck.cards.map((card) => card.front));
+  it("show only Hebrew letters, signs, spaces and the dotted circle on the front of the word cards", () => {
+    const fronts = builtDecks.flatMap((deck) => deck.cards.filter((card) => card.kind === "vocab").map((card) => card.front));
 
     expect(fronts.every((front) => /^[\u0590-\u05FF\u25CC ]+$/.test(front))).toBe(true);
   });
@@ -98,5 +98,24 @@ describe("decks built from the Level 1 and Level 2 data", () => {
 
   it("explains every card in Portuguese, never leaving the back empty", () => {
     expect(builtDecks.every((deck) => deck.cards.every((card) => card.back.trim().length > 3))).toBe(true);
+  });
+});
+
+describe("the dagesh cards", () => {
+  const dagesh = DECKS.find((deck) => deck.id === "dagesh-context");
+  const markers = DECKS.find((deck) => deck.id === "markers");
+
+  it("name the letter and the neighbors on the front, so the answer can be worked out", () => {
+    expect(dagesh?.cards.length).toBe(17);
+    expect(dagesh?.cards.every((card) => card.front.includes("Olhe a letra"))).toBe(true);
+    expect(dagesh?.cards.filter((card) => card.front.includes("A palavra de antes é")).length).toBeGreaterThanOrEqual(5);
+  });
+
+  it("never ask about the two dageshes by showing the same dot twice", () => {
+    const cards = markers?.cards.filter((card) => card.id.startsWith("markers-dagesh")) ?? [];
+
+    expect(cards.map((card) => card.id)).toEqual(["markers-dagesh-forte", "markers-dagesh-leve"]);
+    expect(new Set(cards.map((card) => card.front)).size).toBe(2);
+    expect(cards.every((card) => card.kind === "concept")).toBe(true);
   });
 });

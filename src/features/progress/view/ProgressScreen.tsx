@@ -87,7 +87,9 @@ function Dashboard({ curriculum, decks }: { curriculum: Curriculum; decks: reado
         <p className="text-sm text-muted-foreground">
           {overview.studyDays === 0
             ? "Estude um cartão ou termine um quiz para começar a sua sequência."
-            : overview.studyDays === 1 ? "Você já estudou em 1 dia." : `Você já estudou em ${overview.studyDays} dias diferentes.`}
+            : overview.studyDays === 1
+              ? "Você já estudou em 1 dia."
+              : `Você já estudou em ${overview.studyDays} dias diferentes.`}
         </p>
       </section>
       <section aria-labelledby="weak-title" className="space-y-2">
