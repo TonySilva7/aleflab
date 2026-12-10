@@ -13,7 +13,7 @@ export const MODULES: readonly Module[] = [
     sourceIds: ["S-004", "S-005"],
     deckIds: ["alphabet", "alphabet-finals"],
     quizIds: ["alphabet"],
-    lessonIds: ["alphabet"],
+    lessonIds: ["alphabet", "history"],
     flowchartIds: [],
     passageIds: [],
   },

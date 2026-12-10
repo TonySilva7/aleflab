@@ -78,7 +78,7 @@ Siga a ordem. Cada fase começa com um plano e termina com os critérios de acei
 
 ## Fase 9: Progresso (+ opcional)
 - [x] Painel de progresso por nível e módulo (caixas, acertos, sequência de dias, pontos fracos)
-- [ ] Linha do tempo só com fatos da aula (6.7); demais fatos só com fonte citada
+- [x] Linha do tempo só com fatos da aula (6.7); demais fatos só com fonte citada (lição "Um pouco de história", D-072)
 - [ ] *Opcional:* divisor automático de sílabas, validado contra a tabela 6.1 (dados curados vencem)
 
 ## Fase 10: Acabamento e portabilidade
