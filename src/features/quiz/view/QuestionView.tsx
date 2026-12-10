@@ -27,7 +27,7 @@ function Heading({ question, id }: { question: Question; id: string }) {
   })();
   // Takes focus when a new question appears, so keyboard and screen reader users start here.
   return (
-    <h2 id={id} ref={focusOnMount} tabIndex={-1} className="text-xl font-medium outline-none">
+    <h2 id={id} ref={focusOnMount} tabIndex={-1} className="font-hand text-xl outline-none">
       {text}
     </h2>
   );

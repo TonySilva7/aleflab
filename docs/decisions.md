@@ -266,3 +266,6 @@ Os tons ficaram em `src/shared/ui/tones.ts` (`toneAt`) e o visual limpo dos bara
 ### D-067 · Começar do zero
 No fim de `/progresso` há a seção "Começar do zero": o botão "Zerar meu progresso" abre uma confirmação (`role="alertdialog"`, foco em "Cancelar") antes de apagar. Ao confirmar, os três repositórios (`aleflab:progress`, `aleflab:mistakes` e `aleflab:activity`) são salvos vazios, sem mudar as interfaces, e o painel recarrega do armazenamento. Se o navegador não deixar gravar, a tela avisa. A preferência de tema não é apagada.
 
+### D-068 · Fonte manuscrita (Kalam) nos cartões e nos quizzes
+A **Kalam** (Indian Type Foundry, licença SIL OFL 1.1, conferida no repositório `google/fonts`, `ofl/kalam`) é usada só no texto curto em português: frente e verso dos cartões, e a pergunta e as opções de cada questão do quiz. Fica de fora: o hebraico (continua em Cardo; o componente `<Hebrew>` define a própria fonte, então um trecho hebraico dentro de uma frase em Kalam não muda), as explicações e o feedback, as lições, os botões e os rótulos. Carregada por `next/font/google` (peso 400, subconjunto `latin`, `display: swap`): o arquivo é baixado no build e servido junto com o site, sem chamada ao Google em produção; se falhar, cai para a fonte atual. Escolhida entre Patrick Hand, Kalam, Schoolbell e Caveat numa página de comparação. Classe `font-hand`.
+

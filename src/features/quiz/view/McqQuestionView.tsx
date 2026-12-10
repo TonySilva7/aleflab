@@ -60,7 +60,7 @@ export function McqQuestionView({ question, headingId, given, onSubmit }: McqQue
               onChange={() => setChoice(index)}
               className="mt-1"
             />
-            <span>
+            <span className="font-hand text-lg">
               <MixedText>{option}</MixedText>
               {isAnswered && (
                 <AnswerMark

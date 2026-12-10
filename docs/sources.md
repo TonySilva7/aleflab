@@ -16,6 +16,12 @@ Todo conteúdo em hebraico dos níveis 1 a 4, além da aula (spec 6.1 a 6.8), ve
 | S-005 | **Unicode Character Database** (nomes dos caracteres hebraicos), https://www.unicode.org/license.txt | **Unicode License V3** (permissiva; exige manter o aviso de direitos "Copyright © 1991-2026 Unicode, Inc." junto da documentação) | Manter o aviso de direitos (este arquivo o referencia) | Nomes das letras e dos sinais, e os próprios caracteres (gerados dos pontos de código, nunca digitados) |
 | S-004 | **Gesenius' Hebrew Grammar** (ed. Kautzsch, trad. Cowley, 2ª ed. inglesa, 1910), https://en.wikisource.org/wiki/Gesenius%27_Hebrew_Grammar | Domínio público, segundo a página (a obra é de 1910; **confirmar o texto exato da página antes de citar literalmente**). As seções usadas até agora (§5, §6, §8, §12 a §14, §16, §20, §21, §26, §30, §35, §39, §40, §79, §80, §87, §89, §101, §102, §104, §111, §117, §119, §126, §128, §142) estão completas na Wikisource. | Citar obra, edição e seção | Conferir regras gramaticais. É texto acadêmico: serve para **verificar a exatidão**, não para o tom (o texto do site é reescrito em linguagem simples) |
 
+## Fontes tipográficas (não são conteúdo)
+| Fonte | Licença | Uso |
+|---|---|---|
+| **Kalam** (Indian Type Foundry), via Google Fonts | SIL Open Font License 1.1 (`google/fonts`, `ofl/kalam`) | Texto curto em português dos cartões e dos quizzes (D-068) |
+| **Cardo** | SIL Open Font License 1.1 | Hebraico (D-014) |
+
 ## Ressalvas
 - **Significados em inglês → pt-BR:** léxicos como S-003 trazem glosas em inglês. A tradução para o português é nossa, portanto **rascunho**, e a glosa original é citada no item.
 - **Dados gerados por IA:** o README do S-002 informa que seus conjuntos de nomes próprios e de conceitos foram criados com IA. **Não usar esses conjuntos** sem verificar cada item em outra fonte.

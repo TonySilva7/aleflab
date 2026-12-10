@@ -20,7 +20,7 @@ function Front({ card }: { card: Card }) {
     return <Hebrew className="text-center text-6xl">{card.front}</Hebrew>;
   }
   return (
-    <span className="block text-center text-xl">
+    <span className="block text-center font-hand text-xl">
       <MixedText>{card.front}</MixedText>
     </span>
   );
@@ -28,7 +28,7 @@ function Front({ card }: { card: Card }) {
 
 function Back({ card }: { card: Card }) {
   return (
-    <span className="block text-center text-xl leading-relaxed font-normal">
+    <span className="block text-center font-hand text-xl leading-relaxed font-normal">
       <MixedText>{card.back}</MixedText>
     </span>
   );

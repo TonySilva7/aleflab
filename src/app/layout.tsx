@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Cardo, Geist } from "next/font/google";
+import { Cardo, Geist, Kalam } from "next/font/google";
 import { AppProviders } from "./AppProviders";
 import { SiteHeader } from "@/shared/components/SiteHeader";
 import { ThemeProvider } from "@/shared/components/ThemeProvider";
@@ -18,6 +18,15 @@ const hebrew = Cardo({
   display: "swap",
 });
 
+// Handwriting face for the short Portuguese texts of flashcards and quizzes (never for Hebrew).
+// Only the "latin" subset: it covers Portuguese accents, the middle dot and curly quotes.
+const hand = Kalam({
+  variable: "--font-kalam",
+  weight: "400",
+  subsets: ["latin"],
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: {
     default: "AlefLab",
@@ -30,7 +39,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="pt-BR"
-      className={`${sans.variable} ${hebrew.variable} h-full antialiased`}
+      className={`${sans.variable} ${hebrew.variable} ${hand.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <body className="flex min-h-full flex-col">
