@@ -46,35 +46,38 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
-  --color-duo-green: var(--duo-green);
-  --color-duo-green-edge: var(--duo-green-edge);
-  --color-duo-blue: var(--duo-blue);
-  --color-duo-blue-edge: var(--duo-blue-edge);
-  --color-duo-orange: var(--duo-orange);
-  --color-duo-orange-edge: var(--duo-orange-edge);
-  --color-duo-red: var(--duo-red);
-  --color-duo-red-edge: var(--duo-red-edge);
-  --color-duo-purple: var(--duo-purple);
-  --color-duo-purple-edge: var(--duo-purple-edge);
+  --color-tone-sage: var(--tone-sage);
+  --color-tone-sage-edge: var(--tone-sage-edge);
+  --color-tone-straw: var(--tone-straw);
+  --color-tone-straw-edge: var(--tone-straw-edge);
+  --color-tone-peach: var(--tone-peach);
+  --color-tone-peach-edge: var(--tone-peach-edge);
+  --color-tone-clay: var(--tone-clay);
+  --color-tone-clay-edge: var(--tone-clay-edge);
+  --color-tone-cotton: var(--tone-cotton);
+  --color-tone-cotton-edge: var(--tone-cotton-edge);
+  --color-tone-ink: var(--tone-ink);
 }
 
 :root {
-  /* Playful accents for flashcards and deck tiles. Each is dark enough for white text (contrast
-     of at least 4.5:1); the "edge" is the darker shade of the chunky bottom border. */
-  --duo-green: oklch(0.55 0.15 145);
-  --duo-green-edge: oklch(0.42 0.13 145);
-  --duo-blue: oklch(0.54 0.18 250);
-  --duo-blue-edge: oklch(0.42 0.16 250);
-  --duo-orange: oklch(0.55 0.15 50);
-  --duo-orange-edge: oklch(0.43 0.13 50);
-  --duo-red: oklch(0.55 0.21 27);
-  --duo-red-edge: oklch(0.43 0.18 27);
-  --duo-purple: oklch(0.52 0.19 300);
-  --duo-purple-edge: oklch(0.41 0.17 300);
-  --background: oklch(1 0 0);
+  /* Soft tones of the "Tranquilidade" palette (cotton, peach, straw and the sage of the bed
+     linen) for flashcards and deck tiles. "edge" is the slightly deeper shade of the thick bottom
+     border; "ink" is the warm dark brown used for text on the tones (strong contrast). */
+  --tone-sage: oklch(0.86 0.05 140);
+  --tone-sage-edge: oklch(0.74 0.06 140);
+  --tone-straw: oklch(0.91 0.045 120);
+  --tone-straw-edge: oklch(0.8 0.055 120);
+  --tone-peach: oklch(0.9 0.055 65);
+  --tone-peach-edge: oklch(0.78 0.075 60);
+  --tone-clay: oklch(0.85 0.06 40);
+  --tone-clay-edge: oklch(0.73 0.07 40);
+  --tone-cotton: oklch(0.9 0.01 60);
+  --tone-cotton-edge: oklch(0.78 0.015 60);
+  --tone-ink: oklch(0.3 0.02 60);
+  --background: oklch(0.985 0.006 85);
   --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
+  --card: oklch(0.997 0.004 85);
+  --card-foreground: oklch(0.25 0.015 60);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
   --primary: oklch(0.205 0 0);
@@ -167,4 +170,21 @@
   .card-pop {
     animation: card-pop 300ms ease-out;
   }
+}
+
+/* Dark theme: the same tones, deep and muted, with light text. */
+.dark {
+  --tone-sage: oklch(0.4 0.035 140);
+  --tone-sage-edge: oklch(0.31 0.035 140);
+  --tone-straw: oklch(0.42 0.035 115);
+  --tone-straw-edge: oklch(0.33 0.035 115);
+  --tone-peach: oklch(0.45 0.05 60);
+  --tone-peach-edge: oklch(0.35 0.05 60);
+  --tone-clay: oklch(0.42 0.045 40);
+  --tone-clay-edge: oklch(0.33 0.045 40);
+  --tone-cotton: oklch(0.38 0.01 60);
+  --tone-cotton-edge: oklch(0.3 0.01 60);
+  --tone-ink: oklch(0.95 0.01 80);
+  --background: oklch(0.175 0.005 70);
+  --card: oklch(0.225 0.006 70);
 }

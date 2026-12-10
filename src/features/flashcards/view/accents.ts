@@ -1,6 +1,6 @@
 /**
  * The colors of the cards. Class names are written out in full so that Tailwind finds them.
- * `solid` is a filled surface with white text; `edge` is the chunky bottom border.
+ * `solid` is a soft filled surface with dark warm text; `edge` is the chunky bottom border.
  */
 export interface Accent {
   readonly solid: string;
@@ -11,41 +11,41 @@ export interface Accent {
 
 export const ACCENTS: readonly Accent[] = [
   {
-    solid: "bg-duo-green text-white border-duo-green-edge",
-    edge: "border-b-duo-green-edge",
-    frontEdge: "border-b-duo-green",
-    tint: "bg-duo-green",
+    solid: "bg-tone-sage text-tone-ink border-tone-sage-edge",
+    edge: "border-b-tone-sage-edge",
+    frontEdge: "border-b-tone-sage",
+    tint: "bg-tone-sage",
   },
   {
-    solid: "bg-duo-blue text-white border-duo-blue-edge",
-    edge: "border-b-duo-blue-edge",
-    frontEdge: "border-b-duo-blue",
-    tint: "bg-duo-blue",
+    solid: "bg-tone-peach text-tone-ink border-tone-peach-edge",
+    edge: "border-b-tone-peach-edge",
+    frontEdge: "border-b-tone-peach",
+    tint: "bg-tone-peach",
   },
   {
-    solid: "bg-duo-orange text-white border-duo-orange-edge",
-    edge: "border-b-duo-orange-edge",
-    frontEdge: "border-b-duo-orange",
-    tint: "bg-duo-orange",
+    solid: "bg-tone-straw text-tone-ink border-tone-straw-edge",
+    edge: "border-b-tone-straw-edge",
+    frontEdge: "border-b-tone-straw",
+    tint: "bg-tone-straw",
   },
   {
-    solid: "bg-duo-purple text-white border-duo-purple-edge",
-    edge: "border-b-duo-purple-edge",
-    frontEdge: "border-b-duo-purple",
-    tint: "bg-duo-purple",
+    solid: "bg-tone-clay text-tone-ink border-tone-clay-edge",
+    edge: "border-b-tone-clay-edge",
+    frontEdge: "border-b-tone-clay",
+    tint: "bg-tone-clay",
   },
   {
-    solid: "bg-duo-red text-white border-duo-red-edge",
-    edge: "border-b-duo-red-edge",
-    frontEdge: "border-b-duo-red",
-    tint: "bg-duo-red",
+    solid: "bg-tone-cotton text-tone-ink border-tone-cotton-edge",
+    edge: "border-b-tone-cotton-edge",
+    frontEdge: "border-b-tone-cotton",
+    tint: "bg-tone-cotton",
   },
 ];
 
-/** Word cards are blue and question cards are purple, so a learner can tell them apart at a glance. */
+/** Word cards are sage and question cards are peach, so a learner can tell them apart at a glance. */
 export const CARD_ACCENT: Readonly<Record<"vocab" | "concept", Accent>> = {
-  vocab: ACCENTS[1],
-  concept: ACCENTS[3],
+  vocab: ACCENTS[0],
+  concept: ACCENTS[1],
 };
 
 export function accentAt(index: number): Accent {

@@ -19,7 +19,7 @@ function DeckCard({ deck, summary, accent }: DeckListItem & { accent: Accent }) 
         <p className="text-sm">Nenhum cartão ainda</p>
       ) : (
         <p className="flex flex-wrap gap-2 text-sm font-semibold">
-          <span className={`rounded-full px-3 py-1 text-white ${accent.tint}`}>
+          <span className={`rounded-full px-3 py-1 text-tone-ink ${accent.tint}`}>
             {summary.reviewCount} para revisar
           </span>
           <span className="rounded-full bg-muted px-3 py-1">{summary.newCount} novos</span>
