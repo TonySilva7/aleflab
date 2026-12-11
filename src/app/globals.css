@@ -152,6 +152,8 @@
   }
   html {
     @apply font-sans;
+    /* The header stays at the top, so a link to a part of a page or a focused element must not hide under it. */
+    scroll-padding-top: 6rem;
   }
 }
 
