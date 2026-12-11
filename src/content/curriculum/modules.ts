@@ -118,7 +118,7 @@ export const MODULES: readonly Module[] = [
     deckIds: ["prepositions"],
     quizIds: ["prepositions"],
     lessonIds: ["prepositions"],
-    flowchartIds: [],
+    flowchartIds: ["inseparable-prepositions"],
     passageIds: [],
   },
   {

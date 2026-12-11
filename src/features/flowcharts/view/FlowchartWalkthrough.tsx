@@ -24,7 +24,7 @@ export function FlowchartWalkthrough({ flowchart }: { flowchart: Flowchart }) {
 
   return (
     // One box for the map, the step the reader is at and the buttons: they work together.
-    <div className="space-y-4 rounded-2xl border border-border bg-card/50 p-4">
+    <div className="space-y-4 rounded-2xl border border-border bg-card/50 p-2.5 sm:p-4">
       <p className="text-sm text-muted-foreground">
         O mapa nasce com os ramos fechados e se abre conforme você decide. Toque num ramo fechado
         para seguir por ele, ou num aberto para fechá-lo.

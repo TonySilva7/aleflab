@@ -57,6 +57,8 @@ O conteúdo inicial foi reconstituído a partir da transcrição de uma aula (se
 
 - [x] **Áudios** (`public/audio/`): ouvidos e aprovados pelo responsável em 10/12/2026; autorização por escrito do autor registrada em `docs/sources.md`. Fica em aberto só a licença para terceiros e o crédito no site, se o autor quiser (hoje: nenhum). As vogais, os verbos, os substantivos e o vocabulário foram cortados de listas únicas na ordem da gravação, conferida contra os textos do site; o shevá toca o áudio do hatef segol por escolha do autor.
 
+- [ ] **Preposições (módulo revisado):** revisar o fluxograma `inseparable-prepositions` (`src/content/flowcharts/prepositionFlowcharts.ts`, `prepositionCases.ts`): os textos; as regras da vogal (shevá, hiriq, hatef, artigo escondido: Gesenius §102 d-e, §28 a, §35 n) e as três divergências em relação às anotações de estudo (D-080); a dica "tire a letra e veja se sobra uma palavra" (recurso didático, não é regra do Gesenius); a decisão de deixar o "de" (mem) e o qamets de exceção (§102 f-l) de fora; e conseguir uma palavra real com hatef (os trechos de Gênesis do site não têm)
+
 ## Lacunas conhecidas
 - Áudio de pronúncia: fora do escopo desta versão.
 - Versículos seguintes ao 1:15 (marcadores de objeto direto, lista de palavras com artigo): ainda sem texto.
