@@ -11,7 +11,7 @@ Curso didático de **hebraico bíblico** em 4 níveis, pensado para que qualquer
 | **3. Gramática bíblica** | Substantivos, Verbos, Raízes, Construções sintáticas |
 | **4. Leitura e interpretação** | Leitura com camadas (`/leitura/<id>`), Análise palavra por palavra, Mais passagens |
 
-- **Trilha** (`/`) e uma página por módulo (`/modulos/<id>`), com lições, fluxogramas, baralhos, quizzes e fontes.
+- **Trilha** (`/`) e uma página por módulo (`/modulos/<id>`), com lições, fluxogramas como mapas mentais que se abrem conforme você decide (com exemplos de palavras reais no dagesh), baralhos, quizzes e fontes.
 - **Flash cards** (`/flashcards`): cartões que viram, repetição espaçada Leitner de 5 caixas, fila do dia e "estudar tudo". Teclado: clique, Espaço ou Enter viram o cartão; as teclas 1 a 4 avaliam.
 - **Quiz** (`/quiz`): múltipla escolha, verdadeiro ou falso, dividir em sílabas e contar vogais, com feedback imediato. O que você erra vira cartões em **Meus erros**.
 - **Progresso** (`/progresso`): cartões estudados e aprendidos, notas dos quizzes, sequência de dias, pontos para reforçar e o botão **Zerar meu progresso**.

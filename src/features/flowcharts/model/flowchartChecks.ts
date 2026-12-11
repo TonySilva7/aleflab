@@ -1,4 +1,5 @@
 import type { FlowNode, Flowchart } from "./Flowchart";
+import { targetOf, type Choice } from "./walkthrough";
 
 export function targetsOf(node: FlowNode): readonly string[] {
   return [node.next, node.yes, node.no].filter((target): target is string => target !== undefined);
@@ -40,4 +41,25 @@ export function findFlowchartProblems(flowchart: Flowchart): readonly string[] {
       .filter((node) => !reached.has(node.id))
       .map((node) => `"${node.id}" cannot be reached`),
   ];
+}
+
+/** Problems of a worked example: a step that is not where the path is, an answer that does not exist, or a path that does not end. */
+export function findCaseProblems(
+  flowchart: Flowchart,
+  steps: readonly { nodeId: string; choice: Choice }[],
+): readonly string[] {
+  const problems: string[] = [];
+  let nodeId: string | undefined = flowchart.startId;
+  for (const step of steps) {
+    const node: FlowNode | undefined = flowchart.nodes.find((candidate) => candidate.id === nodeId);
+    if (!node || step.nodeId !== nodeId)
+      problems.push(`expected "${nodeId}" but the example is at "${step.nodeId}"`);
+    nodeId = node && targetOf(node, step.choice);
+    if (nodeId === undefined) problems.push(`"${step.nodeId}" has no answer "${step.choice}"`);
+    if (nodeId === undefined) break;
+  }
+  const last = flowchart.nodes.find((candidate) => candidate.id === nodeId);
+  if (nodeId !== undefined && last?.kind !== "end")
+    problems.push(`the example stops at "${nodeId}", which is not an end`);
+  return problems;
 }

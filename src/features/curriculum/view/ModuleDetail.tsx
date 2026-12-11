@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { FlowchartView } from "@/features/flowcharts/view/FlowchartView";
 import type { Flowchart } from "@/features/flowcharts/model/Flowchart";
+import type { FlowchartCase } from "@/features/flowcharts/model/FlowchartCase";
 import type { Lesson } from "@/features/lessons/model/Lesson";
 import { LessonView } from "@/features/lessons/view/LessonView";
 import { DraftNotice } from "@/shared/components/DraftNotice";
@@ -19,6 +20,8 @@ interface ModuleDetailProps {
   levelTitle: string;
   lessons: readonly Lesson[];
   flowcharts: readonly Flowchart[];
+  /** Worked examples, by the id of the flowchart they go through. */
+  flowchartCases?: Readonly<Record<string, readonly FlowchartCase[]>>;
   decks: readonly ContentLink[];
   quizzes: readonly ContentLink[];
   passages: readonly ContentLink[];
@@ -60,6 +63,7 @@ export function ModuleDetail({
   levelTitle,
   lessons,
   flowcharts,
+  flowchartCases = {},
   decks,
   quizzes,
   passages,
@@ -85,7 +89,11 @@ export function ModuleDetail({
             <section className="space-y-6">
               <h2 className="text-2xl font-semibold">Fluxogramas</h2>
               {flowcharts.map((flowchart) => (
-                <FlowchartView key={flowchart.id} flowchart={flowchart} />
+                <FlowchartView
+                  key={flowchart.id}
+                  flowchart={flowchart}
+                  cases={flowchartCases[flowchart.id]}
+                />
               ))}
             </section>
           )}

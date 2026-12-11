@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CURRICULUM } from "@/content/curriculum";
 import { findDeck } from "@/content/decks";
-import { findFlowchart } from "@/content/flowcharts";
+import { findFlowchart, findFlowchartCases } from "@/content/flowcharts";
 import { findLesson } from "@/content/lessons";
 import { findPassage } from "@/content/passages";
 import { findQuiz } from "@/content/quiz";
@@ -37,6 +37,12 @@ export default async function ModulePage({ params }: PageProps<"/modulos/[module
       lessons={courseModule.lessonIds.flatMap((lessonId) => findLesson(lessonId) ?? [])}
       flowcharts={courseModule.flowchartIds.flatMap(
         (flowchartId) => findFlowchart(flowchartId) ?? [],
+      )}
+      flowchartCases={Object.fromEntries(
+        courseModule.flowchartIds.map((flowchartId) => [
+          flowchartId,
+          findFlowchartCases(flowchartId),
+        ]),
       )}
       passages={courseModule.passageIds.flatMap((passageId) => {
         const passage = findPassage(passageId);
