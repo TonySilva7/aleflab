@@ -1,14 +1,7 @@
 import Link from "next/link";
 import { NavLink } from "./NavLink";
+import { SITE_MENU } from "./siteMenu";
 import { ThemeToggle } from "./ThemeToggle";
-
-const MENU = [
-  { href: "/", label: "Trilha" },
-  { href: "/flashcards", label: "Flash cards" },
-  { href: "/quiz", label: "Quiz" },
-  { href: "/progresso", label: "Progresso" },
-  { href: "/glossario", label: "Glossário" },
-] as const;
 
 /**
  * The header stays at the top while the page scrolls (its background is solid, so the page does not
@@ -32,7 +25,7 @@ export function SiteHeader() {
           aria-label="Principal"
           className="order-3 flex w-full flex-wrap items-center gap-x-4 gap-y-1 pb-1.5 sm:order-2 sm:w-auto sm:flex-1 sm:pb-0"
         >
-          {MENU.map(({ href, label }) => (
+          {SITE_MENU.map(({ href, label }) => (
             <NavLink key={href} href={href}>
               {label}
             </NavLink>
